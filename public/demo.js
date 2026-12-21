@@ -3,7 +3,7 @@
    Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
 (() => {
   if (window.TK_DEMO === false) return;
-  const KEY = 'tk_demo_db_v9';
+  const KEY = 'tk_demo_db_v10';
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
 
@@ -33,7 +33,8 @@
       it(tune, 'video', 'The Mirror', { url: 'https://www.youtube.com/watch?v=ZBSy7bf9xDI', sort: 11 }),
       it(tune, 'text', 'This week\u2019s practice', { body: 'Choose one small moment each day to stop and listen before you answer. Notice what you want to say, and say it a little more slowly.', sort: 12 }),
       it(heart, 'video', 'The Heart Path, part one', { url: 'https://www.youtube.com/watch?v=oabY7gRpbBM', sort: 1 }),
-      it(heart, 'file', 'Part 1 reflection worksheet', { file_path: 'demo/heart-path-1.pdf', sort: 2 }),
+      it(heart, 'link', 'Part 1 worksheet: fill it in online', { url: 'worksheet.html?w=heart-path-1', sort: 2 }),
+      it(heart, 'file', 'Part 1 reflection worksheet (PDF)', { file_path: 'demo/heart-path-1.pdf', sort: 2.5 }),
       it(heart, 'video', 'The Heart Path, part two', { url: 'https://www.youtube.com/watch?v=s8n3b8jhzsU', sort: 3 }),
       it(heart, 'file', 'Part 2 reflection worksheet', { file_path: 'demo/heart-path-2.pdf', sort: 4 }),
       it(heart, 'video', 'The Heart Path, part three', { url: 'https://www.youtube.com/watch?v=mJ64pWOKKu8', sort: 5 }),
