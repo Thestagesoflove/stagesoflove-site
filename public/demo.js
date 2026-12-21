@@ -3,7 +3,7 @@
    Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
 (() => {
   if (window.TK_DEMO === false) return;
-  const KEY = 'tk_demo_db_v8';
+  const KEY = 'tk_demo_db_v9';
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
 
@@ -119,7 +119,7 @@
     items.forEach(i => { if (i.section === undefined) { i.section = ''; i.lesson = i.title; } });
     const C = (name, code, pids, note, last, active = true) => ({ id: uid(), name, code, active, note, last_seen: last, created_at: iso(40), pids });
     const clients = [
-      C('Maria and David', 'HEART-1234', [tune, pfl], 'Started in October. Meets Thursdays.', iso(1)),
+      C('Maria and David', 'HEART-1234', [heart, body, pfl, seven, ritual, tune, corner, ref], 'Started in October. Meets Thursdays.', iso(1)),
       C('Sam and Alex', 'LOVE-5821', [tune], 'Referred by a friend.', iso(6)),
       C('Priya and Tom', 'GRACE-3047', [tune, pfl, heart, corner, seven], 'Deluxe package.', iso(2)),
       C('Karen', 'BLOOM-7712', [heart, body, ritual], 'Individual client.', iso(20)),
