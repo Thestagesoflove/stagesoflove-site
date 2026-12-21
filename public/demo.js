@@ -3,7 +3,7 @@
    Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
 (() => {
   if (window.TK_DEMO === false) return;
-  const KEY = 'tk_demo_db_v10';
+  const KEY = 'tk_demo_db_v13';
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
 
@@ -11,13 +11,14 @@
   function seed() {
     const P = (title, description, sort) => ({ id: uid(), title, description, sort });
     const heart = P('The Heart Path Webinar', 'A four-part webinar series. Watch each part, then complete its reflection worksheet.', 1);
-    const body = P('The Emotional Body Webinar Series', 'A series of recorded webinars.', 4);
+    const body = P('The Emotional Body Webinar Series', 'A series of recorded webinars.', 6);
+    const ls = P('Love Sparks Webinars', 'Seventeen short webinars from Thomas\u2019s book Love Sparks. Watch each one, then fill in its reflection worksheet right here.', 4);
     const pfl = P('Partners for Life', 'Have a binder ready. Print the 27-page workbook, one for each person. Watch the webinars in order, one week apart, then book your private one-on-one session.', 2);
     const seven = P('The 7 Stages of Love Training Program', 'An eight-week program: explore the seven stages of love as a framework for understanding yourself and your relationship. About one hour a week, together.', 5);
-    const ritual = P('The Ritual Book', 'Your guide to creating rituals together.', 6);
-    const tune = P('The Couples Tune Up', 'Short video lessons for the two of you. Start with the introduction.', 7);
-    const corner = P('The Couples Coaching Corner', 'Recordings of the live Thursday sessions, 5:30 to 6:00 PM Pacific.', 8);
-    const ref = P('Relationship ReFresh', 'Your 90-day program. Chapters appear here as they are ready.', 3);
+    const ritual = P('The Ritual Book', 'Your guide to creating rituals together.', 7);
+    const tune = P('The Couples Tune Up', 'Short video lessons for the two of you. Start with the introduction.', 8);
+    const corner = P('The Couples Coaching Corner', 'Recordings of the live Thursday sessions, 5:30 to 6:00 PM Pacific.', 9);
+    const ref = P('Relationship ReFresh', 'Your 90-day program. Seven modules, a manuscript and assignment for each, plus fillable reflection worksheets.', 3);
     const it = (p, kind, title, o = {}) => ({ id: uid(), program_id: p.id, kind, title, body: '', url: '', file_path: '', ...o });
     const items = [
       it(tune, 'video', 'Introduction and Welcome (Watch First)', { url: 'https://www.youtube.com/watch?v=nFIga8Phnws', sort: 1 }),
@@ -34,15 +35,17 @@
       it(tune, 'text', 'This week\u2019s practice', { body: 'Choose one small moment each day to stop and listen before you answer. Notice what you want to say, and say it a little more slowly.', sort: 12 }),
       it(heart, 'video', 'The Heart Path, part one', { url: 'https://www.youtube.com/watch?v=oabY7gRpbBM', sort: 1 }),
       it(heart, 'link', 'Part 1 worksheet: fill it in online', { url: 'worksheet.html?w=heart-path-1', sort: 2 }),
-      it(heart, 'file', 'Part 1 reflection worksheet (PDF)', { file_path: 'demo/heart-path-1.pdf', sort: 2.5 }),
       it(heart, 'video', 'The Heart Path, part two', { url: 'https://www.youtube.com/watch?v=s8n3b8jhzsU', sort: 3 }),
-      it(heart, 'file', 'Part 2 reflection worksheet', { file_path: 'demo/heart-path-2.pdf', sort: 4 }),
+      it(heart, 'link', 'Part 2 worksheet: fill it in online', { url: 'worksheet.html?w=heart-path-2', sort: 4 }),
       it(heart, 'video', 'The Heart Path, part three', { url: 'https://www.youtube.com/watch?v=mJ64pWOKKu8', sort: 5 }),
-      it(heart, 'file', 'Part 3 reflection worksheet', { file_path: 'demo/heart-path-3.pdf', sort: 6 }),
+      it(heart, 'link', 'Part 3 worksheet: fill it in online', { url: 'worksheet.html?w=heart-path-3', sort: 6 }),
       it(heart, 'video', 'The Heart Path, part four', { url: 'https://www.youtube.com/watch?v=IzNSTyfLhmM', sort: 7 }),
-      it(heart, 'file', 'Part 4 reflection worksheet', { file_path: 'demo/heart-path-4.pdf', sort: 8 }),
+      it(heart, 'link', 'Part 4 worksheet: fill it in online', { url: 'worksheet.html?w=heart-path-4', sort: 8 }),
       it(pfl, 'text', 'Before you begin', { body: 'Have a binder available. Print the 27-page workbook, one for each person in the couple. Watch the Partners for Life webinars in order, one week apart. After each webinar, book your private one-on-one session if it is not already scheduled.', sort: 1 }),
-      it(pfl, 'file', 'Partners for Life Workbook', { file_path: 'demo/workbook.pdf', sort: 2 }),
+      it(pfl, 'file', 'Partners for Life Workbook (27 pages)', { file_path: 'files/partners-for-life/workbook.pdf', sort: 2 }),
+      it(pfl, 'file', 'Partners for Life Manuscript', { file_path: 'files/partners-for-life/manuscript.pdf', sort: 3 }),
+      it(pfl, 'link', 'Partners for Life Assignment (fill it in online)', { url: 'worksheet.html?w=as-pfl-1', sort: 4 }),
+      it(pfl, 'file', 'Assessment Questions for Couples', { file_path: 'files/partners-for-life/assessment-questions-for-couples.pdf', sort: 5 }),
       it(body, 'text', 'Coming soon', { body: 'The recordings for this series will be added here.', sort: 1 }),
       it(seven, 'text', 'Week 1: Get Started', { body: '1. Complete the “Getting Started” video.\n2. Download and print the 3 worksheets, one copy for each partner.\n3. Complete all 3 worksheets and email a picture or scan to Thomas.\n4. Download and print the Ritual Book and develop two new rituals for you and your partner.', sort: 1 }),
       it(seven, 'video', 'Getting Started video (5 min)', { url: 'https://www.youtube.com/watch?v=GZoK2W2ibvA', sort: 1.25 }),
@@ -55,42 +58,42 @@
       it(seven, 'file', 'Stage 1 Manuscript (PDF)', { file_path: 'files/7-stages/week-2-stage-1-manuscript.pdf', sort: 6 }),
       it(seven, 'file', 'Stage 1 Manuscript (audio)', { file_path: 'demo/stage-1-manuscript-audio-.pdf', sort: 7 }),
       it(seven, 'file', 'Stage 1 Summary + Quiz', { file_path: 'files/7-stages/week-2-stage-1-summary-quiz.pdf', sort: 8 }),
-      it(seven, 'file', 'Stage 1 Assignment', { file_path: 'files/7-stages/week-2-stage-1-assignment.pdf', sort: 9 }),
+      it(seven, 'link', 'Stage 1 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-1', sort: 9 }),
       it(seven, 'file', 'Stage 1 Module Audio', { file_path: 'demo/stage-1-module-audio.pdf', sort: 10 }),
       it(seven, 'text', 'Week 3: The “Coming Down” or “Pulling Away” Stage (Stage 2)', { body: 'Print two sets of the Stage Two manuscript. Read it or listen on your own (13 minutes), then together (13 minutes). View the video (19 minutes). If you are in the Webinar Accelerator Series, do the first webinar this week. Print the assignment and complete the summary and quiz.\n\n“Like a home has a hallway or two, stage two is the hallway into you and your partner’s success.”', sort: 11 }),
       it(seven, 'video', 'Stage 2 video', { url: 'https://www.youtube.com/watch?v=9M57IeYz5Us', sort: 3.25 }),
       it(seven, 'file', 'Stage 2 Manuscript (PDF)', { file_path: 'files/7-stages/week-3-stage-2-manuscript.pdf', sort: 12 }),
       it(seven, 'file', 'Stage 2 Manuscript (audio)', { file_path: 'demo/stage-2-manuscript-audio-.pdf', sort: 13 }),
       it(seven, 'file', 'Stage 2 Summary + Quiz', { file_path: 'files/7-stages/week-3-stage-2-summary-quiz.pdf', sort: 14 }),
-      it(seven, 'file', 'Stage 2 Assignment', { file_path: 'files/7-stages/week-3-stage-2-assignment.pdf', sort: 15 }),
+      it(seven, 'link', 'Stage 2 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-2', sort: 15 }),
       it(seven, 'file', 'Stage 2 Module Audio', { file_path: 'demo/stage-2-module-audio.pdf', sort: 16 }),
       it(seven, 'text', 'Week 4: The “Reality” or “Choice” Stage (Stage 3)', { body: 'Print two sets of the Stage Three manuscript. Read it or listen on your own (24 minutes), then together (24 minutes). View the video (6 minutes). If you are in the Webinar Accelerator Series, do the second webinar this week. Print the assignment and complete the summary and quiz.\n\n“Our lives are full of choices, have you noticed? Stage three is the choice stage, the stage where you will fully choose your partner and the couple you are forming.”', sort: 17 }),
       it(seven, 'video', 'Stage 3 video', { url: 'https://www.youtube.com/watch?v=rYAQ0ghyLes', sort: 4.25 }),
       it(seven, 'file', 'Stage 3 Manuscript (PDF)', { file_path: 'files/7-stages/week-4-stage-3-manuscript.pdf', sort: 18 }),
       it(seven, 'file', 'Stage 3 Manuscript (audio)', { file_path: 'demo/stage-3-manuscript-audio-.pdf', sort: 19 }),
       it(seven, 'file', 'Stage 3 Summary + Quiz', { file_path: 'files/7-stages/week-4-stage-3-summary-quiz.pdf', sort: 20 }),
-      it(seven, 'file', 'Stage 3 Assignment', { file_path: 'files/7-stages/week-4-stage-3-assignment.pdf', sort: 21 }),
+      it(seven, 'link', 'Stage 3 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-3', sort: 21 }),
       it(seven, 'file', 'Stage 3 Module Audio', { file_path: 'demo/stage-3-module-audio.pdf', sort: 22 }),
       it(seven, 'text', 'Week 5: The Brain Dance (Stage 4)', { body: 'Print two sets of the Stage Four manuscript. Read it or listen on your own (14 minutes), then together (14 minutes). View the video (17 minutes). Print the assignment and complete the summary and quiz. This stage ties the first three together, so stay on point and note your questions for the Q and A.', sort: 23 }),
       it(seven, 'video', 'Stage 4 video', { url: 'https://www.youtube.com/watch?v=mXs8Tmlcwik', sort: 5.25 }),
       it(seven, 'file', 'Stage 4 Manuscript (PDF)', { file_path: 'files/7-stages/week-5-stage-4-manuscript.pdf', sort: 24 }),
       it(seven, 'file', 'Stage 4 Manuscript (audio)', { file_path: 'demo/stage-4-manuscript-audio-.pdf', sort: 25 }),
       it(seven, 'file', 'Stage 4 Summary + Quiz', { file_path: 'files/7-stages/week-5-stage-4-summary-quiz.pdf', sort: 26 }),
-      it(seven, 'file', 'Stage 4 Assignment', { file_path: 'files/7-stages/week-5-stage-4-assignment.pdf', sort: 27 }),
+      it(seven, 'link', 'Stage 4 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-4', sort: 27 }),
       it(seven, 'file', 'Stage 4 Module Audio', { file_path: 'demo/stage-4-module-audio.pdf', sort: 28 }),
       it(seven, 'text', 'Week 6: The Co-Creating Stage (Stage 5)', { body: 'Print two sets of the Stage Five manuscript. Read it or listen on your own (8 minutes), then together (8 minutes). View the video (12 minutes). If you are in the Webinar Accelerator Series, do the third webinar this week. Print the assignment and complete the summary and quiz.\n\n“Something is always occupying your time, we are always doing something. In this stage, you will have realizations of what matters to you most.”', sort: 29 }),
       it(seven, 'video', 'Stage 5 video', { url: 'https://www.youtube.com/watch?v=HxlqcrRdoiU', sort: 6.25 }),
       it(seven, 'file', 'Stage 5 Manuscript (PDF)', { file_path: 'files/7-stages/week-6-stage-5-manuscript.pdf', sort: 30 }),
       it(seven, 'file', 'Stage 5 Manuscript (audio)', { file_path: 'demo/stage-5-manuscript-audio-.pdf', sort: 31 }),
       it(seven, 'file', 'Stage 5 Summary + Quiz', { file_path: 'files/7-stages/week-6-stage-5-summary-quiz.pdf', sort: 32 }),
-      it(seven, 'file', 'Stage 5 Assignment', { file_path: 'files/7-stages/week-6-stage-5-assignment.pdf', sort: 33 }),
+      it(seven, 'link', 'Stage 5 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-5', sort: 33 }),
       it(seven, 'file', 'Stage 5 Module Audio', { file_path: 'demo/stage-5-module-audio.pdf', sort: 34 }),
       it(seven, 'text', 'Week 7: The Itch & The Awakening (Stages 6 and 7)', { body: 'Print two sets of the Stage Six and Seven manuscript. Read it or listen on your own (10 minutes), then together (10 minutes). View the video (12 minutes). If you are in the Webinar Accelerator Series, do the fourth webinar this week. Print the assignment and complete the summary and quiz.\n\n“Stage six is the internal battleground and stage seven is a new awakening.”', sort: 35 }),
       it(seven, 'video', 'Stages 6 and 7 video', { url: 'https://www.youtube.com/watch?v=nDJu538sKKE', sort: 7.25 }),
       it(seven, 'file', 'Stage 6 and 7 Manuscript (PDF)', { file_path: 'files/7-stages/week-7-stage-6-and-7-manuscript.pdf', sort: 36 }),
       it(seven, 'file', 'Stage 6 and 7 Manuscript (audio)', { file_path: 'demo/stage-6-and-7-manuscript-audio-.pdf', sort: 37 }),
       it(seven, 'file', 'Stage 6 and 7 Summary', { file_path: 'files/7-stages/week-7-stage-6-and-7-summary.pdf', sort: 38 }),
-      it(seven, 'file', 'Stage 6 and 7 Assignment', { file_path: 'files/7-stages/week-7-stage-6-and-7-assignment.pdf', sort: 39 }),
+      it(seven, 'link', 'Stage 6 and 7 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-6-7', sort: 39 }),
       it(seven, 'file', 'Stage 6 and 7 Module Audio', { file_path: 'demo/stage-6-and-7-module-audio.pdf', sort: 40 }),
       it(seven, 'text', 'Week 8: Completion', { body: 'Print all three worksheets, one copy for each partner. Complete them and send them to Thomas. You may want to review parts of the study program or revisit the webinars. Then book your included private session from the button at the bottom of the page.', sort: 41 }),
       it(seven, 'video', 'Week 8 video', { url: 'https://www.youtube.com/watch?v=ppLrO-j2OMA', sort: 8.25 }),
@@ -105,8 +108,25 @@
       it(corner, 'video', 'Coaching Corner, July 3, 2021', { url: 'https://www.youtube.com/watch?v=9QP-BScvZzc', sort: 4 }),
       it(corner, 'video', 'Coaching Corner, June 26, 2021', { url: 'https://www.youtube.com/watch?v=BCbRqh0CN0M', sort: 5 }),
       it(corner, 'video', 'Coaching Corner, June 19, 2021', { url: 'https://www.youtube.com/watch?v=SZ5FCz3Zxr0', sort: 6 }),
-      it(ref, 'text', 'Welcome', { body: 'Your chapters will appear here as Thomas adds them. Plan on about 45 to 90 minutes a week outside your sessions.', sort: 1 }),
+      it(ref, 'text', 'Welcome', { body: 'Plan on about 45 to 90 minutes a week outside your sessions. Each module has a manuscript to read and an assignment. The reflection worksheets are fillable right here.', sort: 1, section: '', lesson: 'Start here' }),
     ];
+    // ---- Love Sparks webinars: video + fillable worksheet, in Thomas's order ----
+    [['Trust', 'PoIRzuGMoyY', 'ls-trust'], ['Conscious Commitment', '1cGU3CVLnbA', 'ls-conscious-commitment'], ['Bad Relationship Habits', 'K9vahGHK4Z4', 'ls-bad-habits'], ['Underneath Our Stories', 'zrf6OZRG6Ws', 'ls-underneath-stories'], ['The Resentful Yes', 'estzssgpXjU', 'ls-resentful-yes'], ['The Power Pause', 'MTJQxp0r8Wo', 'ls-power-pause'], ['Protecting the Us', 'ZhbfTZTdjIU', 'ls-protecting-us'], ['True Love', '80e-izk0nko', 'ls-true-love'], ['The Language of Love', '6gUIfNYHjDw', 'ls-language-of-love'], ['The Feeling Habit', 'E0h1dcGzOcg', 'ls-feeling-habit'], ['Ask for What You Want', 'b7ZZ1mIhufM', 'ls-ask-for-what-you-want'], ['Why', 'vqHQ-PSDXMo', 'ls-why'], ['What We Step Over', 'c__EngTL-nM', 'ls-what-we-step-over'], ['The Do-Over Game', '_2RbqDVYSoM', 'ls-do-over-game'], ['Your Deepest Desire', '0_2H3XaLjt0', 'ls-deepest-desire'], ['The Mirror', 'ZBSy7bf9xDI', 'ls-the-mirror'], ['What They No Longer Tell You', 'RcmdmJU_jYA', 'ls-why-they-no-longer-tell-you']].forEach(([t, v, w], n) => {
+      items.push(it(ls, 'video', t, { url: 'https://www.youtube.com/watch?v=' + v, sort: n * 2 + 1, section: '', lesson: t }), it(ls, 'link', t + ' worksheet: fill it in online', { url: 'worksheet.html?w=' + w, sort: n * 2 + 2, section: '', lesson: t }));
+    });
+    // ---- Relationship ReFresh: seven modules, plus the Love Sparks lessons that belong to it ----
+    const RR = 'files/relationship-refresh/';
+    const rr = (section, lesson, list) => list.forEach(([kind, title, v], k) => items.push(it(ref, kind, title, { ...(kind === 'file' ? { file_path: RR + v } : kind === 'link' ? { url: v } : kind === 'video' ? { url: 'https://www.youtube.com/watch?v=' + v } : {}), sort: 10 + items.length, section, lesson })));
+    rr('Modules', 'Module 1', [['file', 'Module 1 manuscript', 'module-1-manuscript.pdf'], ['file', 'Relationship ReFresh Workbook', 'workbook.pdf'], ['link', 'Module 1 assignment (fill it in online)', 'worksheet.html?w=as-rr-1']]);
+    rr('Modules', 'Module 2', [['file', 'Module 2 manuscript', 'module-2-manuscript.pdf'], ['link', 'Module 2 assignment (fill it in online)', 'worksheet.html?w=as-rr-2']]);
+    rr('Modules', 'Module 3', [['link', 'Module 3 assignment (fill it in online)', 'worksheet.html?w=as-rr-3']]);
+    rr('Modules', 'Module 4', [['file', 'Module 4 manuscript', 'module-4-manuscript.pdf'], ['file', 'Full Moments', 'module-4-full-moments.pdf'], ['link', 'Module 4 assignment (fill it in online)', 'worksheet.html?w=as-rr-4']]);
+    rr('Modules', 'Module 5', [['file', 'Module 5 manuscript', 'module-5-manuscript.pdf'], ['link', 'Module 5 assignment (fill it in online)', 'worksheet.html?w=as-rr-5']]);
+    rr('Modules', 'Module 6', [['file', 'Module 6 manuscript', 'module-6-manuscript.pdf'], ['link', 'Module 6 assignment (fill it in online)', 'worksheet.html?w=as-rr-6']]);
+    rr('Modules', 'Module 7', [['file', 'Module 7 manuscript', 'module-7-manuscript.pdf'], ['file', 'Foundational worksheets', 'module-7-foundational-worksheets.pdf'], ['link', 'Module 7 assignment (fill it in online)', 'worksheet.html?w=as-rr-7']]);
+    rr('Reflections', 'The Language of Love', [['video', 'The Language of Love', '6gUIfNYHjDw'], ['file', 'Chapter 5 manuscript', 'chapter-5-manuscript.pdf'], ['file', 'The Language of Love participant workbook', 'language-of-love-workbook.pdf'], ['link', 'The Language of Love worksheet: fill it in online', 'worksheet.html?w=ls-language-of-love']]);
+    rr('Reflections', 'The Mirror', [['video', 'The Mirror', 'ZBSy7bf9xDI'], ['link', 'The Mirror worksheet: fill it in online', 'worksheet.html?w=ls-the-mirror']]);
+    rr('Week 10', 'Protecting the Us', [['video', 'Protecting the Us', 'ZhbfTZTdjIU'], ['link', 'Protecting the Us worksheet: fill it in online', 'worksheet.html?w=ls-protecting-us'], ['file', '10-week progress worksheet (completion)', 'program-completion-worksheet.pdf']]);
     // group items into lessons (like a course): section = the week or module, lesson = one page
     const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
     let sec = 'Week One', les = 'Get Started', n7 = 0;
@@ -120,7 +140,7 @@
     items.forEach(i => { if (i.section === undefined) { i.section = ''; i.lesson = i.title; } });
     const C = (name, code, pids, note, last, active = true) => ({ id: uid(), name, code, active, note, last_seen: last, created_at: iso(40), pids });
     const clients = [
-      C('Maria and David', 'HEART-1234', [heart, body, pfl, seven, ritual, tune, corner, ref], 'Started in October. Meets Thursdays.', iso(1)),
+      C('Maria and David', 'HEART-1234', [heart, body, pfl, seven, ritual, tune, corner, ref, ls], 'Started in October. Meets Thursdays.', iso(1)),
       C('Sam and Alex', 'LOVE-5821', [tune], 'Referred by a friend.', iso(6)),
       C('Priya and Tom', 'GRACE-3047', [tune, pfl, heart, corner, seven], 'Deluxe package.', iso(2)),
       C('Karen', 'BLOOM-7712', [heart, body, ritual], 'Individual client.', iso(20)),
@@ -133,7 +153,7 @@
     done(2, ['Introduction and Welcome (Watch First)', 'A Partner for Life', 'Honoring Life Unfolding', 'Conflict', 'Before you begin', 'Partners for Life Workbook']);
     progress.push({ client_id: clients[0].id, item_id: items.find(x => x.title === 'Your Superpower').id, opened_at: iso(1), done_at: null });
     const cp = []; clients.forEach(c => c.pids.forEach(pid => cp.push({ client_id: c.id, program_id: pid.id }))); clients.forEach(c => delete c.pids);
-    return { programs: [heart, body, pfl, seven, ritual, tune, corner, ref], items, clients, client_programs: cp, progress };
+    return { programs: [heart, body, pfl, seven, ritual, tune, corner, ref, ls], items, clients, client_programs: cp, progress };
   }
   const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.programs) return d; } catch { /* fresh */ } const d = seed(); save(d); return d; };
   const save = d => localStorage.setItem(KEY, JSON.stringify(d));

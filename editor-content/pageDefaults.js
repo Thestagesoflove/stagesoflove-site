@@ -900,90 +900,90 @@ export const pageDefaults = {
     "data": {
      "f7d1507": "Trust",
      "fc2709a": "Watch",
-     "fb650b2": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/trust.pdf"
+     "fc29d0e": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-trust"
      },
      "f96efdf": "Copy link",
      "f6f734c": "Conscious Commitment",
-     "f707bcc": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/conscious-commitment.pdf"
+     "fd8d815": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-conscious-commitment"
      },
      "fa2bed6": "Bad Relationship Habits",
-     "f18e885": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/bad-relationship-habits.pdf"
+     "fa18dca": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-bad-habits"
      },
      "f1a6152": "Underneath Our Stories",
-     "f85165d": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/underneath-our-stories.pdf"
+     "fb4d2be": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-underneath-stories"
      },
      "fc89211": "The Resentful Yes",
-     "f28c39f": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/the-resentful-yes.pdf"
+     "f77420b": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-resentful-yes"
      },
      "f01d7e5": "The Power Pause",
-     "f5fc7b2": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/the-power-pause.pdf"
+     "f8e57bd": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-power-pause"
      },
      "fb3ffb4": "Protecting The Us",
-     "f060c65": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/protecting-the-us.pdf"
+     "fc7eecc": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-protecting-us"
      },
      "f1ef4a2": "True Love",
+     "f2e2f7d": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-true-love"
+     },
      "ffb242c": "The Language of Love",
-     "fe30ff9": {
-      "label": "Participant workbook (PDF)",
-      "href": "files/webinars/the-language-of-love.pdf"
+     "fa8ddef": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-language-of-love"
      },
      "ff14b01": "The Feeling Habit",
-     "fd39ba9": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/the-feeling-habit-a.pdf"
-     },
-     "f170e29": {
-      "label": "Chapter 6 worksheet (PDF)",
-      "href": "files/webinars/the-feeling-habit-b.pdf"
+     "f157cff": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-feeling-habit"
      },
      "f223da4": "Ask For What You Want",
-     "fda78e0": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/ask-for-what-you-want.pdf"
+     "f000b77": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-ask-for-what-you-want"
      },
      "f91e2ea": "Why",
-     "f50420f": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/why.pdf"
+     "fe96d31": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-why"
      },
      "f5ff45c": "What We Step Over",
-     "fc04594": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/what-we-step-over.pdf"
+     "f8fb3fd": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-what-we-step-over"
      },
      "f24e6ac": "The Do-over Game",
-     "f159857": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/do-over-game.pdf"
+     "fb3c513": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-do-over-game"
      },
      "ff26af0": "Your Deepest Desire",
-     "f921e9a": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/your-deepest-desire.pdf"
+     "fc8cdc6": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-deepest-desire"
      },
      "f3959bb": "The Mirror",
-     "fa188e1": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/the-mirror.pdf"
+     "ff08e51": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-the-mirror"
      },
      "f4bd8a3": "Why They No Longer Tell You",
-     "fdfd6bb": {
-      "label": "Worksheet (PDF)",
-      "href": "files/webinars/why-they-no-longer-tell-you.pdf"
+     "facc245": {
+      "label": "Fill in the worksheet",
+      "href": "worksheet.html?w=ls-why-they-no-longer-tell-you"
      }
     }
    },
@@ -1006,12 +1006,12 @@ export const pageDefaults = {
  "emotional-resolution": {
   "blocks": [
    {
-    "id": "when-a-feeling-keeps-running-t",
-    "type": "emotional-resolution-when-a-feeling-keeps-running-t",
+    "id": "when-a-trigger-keeps-running-t",
+    "type": "emotional-resolution-when-a-trigger-keeps-running-t",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "ffa472f": "When a feeling keeps <em>running the show.</em>",
+     "f5ade64": "When a trigger keeps <em>running the show.</em>",
      "f276777": "Emotional Resolution (EmRes®) is a somatic, body-based practice. In a short, quiet session it deals directly with anxiety, grief, anger and some forms of depression, so you can have more peace and more love in your life, more often.",
      "ff3cac3": {
       "label": "Schedule a complimentary session",

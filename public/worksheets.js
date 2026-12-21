@@ -35,5 +35,45 @@ window.TK_WORKSHEETS = {
           { id: 'explore', kind: 'long', label: 'What would I like to explore in Part Two: The Open Heart & Letting Go?' }
         ] }
     ]
+  },
+  'heart-path-2': {
+    id: 'heart-path-2', eyebrow: 'The Heart Path · Part 2 of 4', title: 'Open or Closed?', sub: 'From awareness to allowance. Reflection and discovery.', pdf: '',
+    sections: [
+      { title: 'The distinction', intro: 'An open or closed heart is a felt experience, not a report card on your character. Pay attention to your body.', fields: [
+        { id: 'open', kind: 'long', label: "When I am open and present, what changes in my body, breathing, attention, or tone?" },
+        { id: 'closed', kind: 'long', label: "When I close down or defend, where do I feel it physically?" },
+        { id: 'moment', kind: 'long', label: "One recent moment when I closed: what actually happened?" },
+        { id: 'told', kind: 'long', label: "What did I tell myself? What did I do next?" } ] },
+      { title: 'Notice. Allow. Feel. Choose.', intro: 'Notice the sensation. Allow it for a moment. Feel one breath. Then choose your response. Letting go is not pushing away. Bring one real, manageable situation into the work.', fields: [
+        { id: 'notice', kind: 'long', label: "NOTICE: In that moment, what did I feel in my body?" },
+        { id: 'allow', kind: 'long', label: "ALLOW: What happens if I stop trying to make the feeling disappear?" },
+        { id: 'feel', kind: 'long', label: "FEEL: What changed, if anything, when I stayed with one easy breath?" },
+        { id: 'choose', kind: 'long', label: "CHOOSE: What could I say or do without punishing, snapping, or withdrawing?" },
+        { id: 'boundary', kind: 'long', label: "What boundary or clear request could I make while staying open?" } ] },
+      { title: 'Seven-day practice', intro: 'For seven days, notice one moment of closing. Allow the feeling for one breath, then choose a response.', fields: [
+        { id: 'week', kind: 'grid', label: 'Your seven days', rowLabel: 'Day', rows: ['1', '2', '3', '4', '5', '6', '7'], cols: ["When I closed","What I noticed / allowed","My response"] },
+        { id: 'learn', kind: 'long', label: "What did I learn about opening and closing?" },
+        { id: 'next', kind: 'long', label: "What resentment or grievance will I examine in Part Three, without forcing forgiveness?" } ] }
+    ]
+  },
+  'heart-path-3': {
+    id: 'heart-path-3', eyebrow: 'The Heart Path · Part 3 of 4', title: 'The Event, Story, and Grip', sub: 'From forgiveness as an act to a way of being. Reflection and discovery.', pdf: '',
+    sections: [
+      { title: 'The distinction', intro: 'Ordinary Forgiveness may involve apologies and repair. Quantum Forgiveness invites a different way of being; it does not excuse harm.', fields: [
+        { id: 'choose', kind: 'long', label: "Choose one small or moderate disappointment I am willing to examine:" },
+        { id: 'event', kind: 'long', label: "THE EVENT: What actually happened, without adding my conclusions?" },
+        { id: 'story', kind: 'long', label: "THE STORY: What do I keep replaying or prosecuting?" },
+        { id: 'grip', kind: 'long', label: "THE GRIP: What am I holding onto? What does holding on seem to give me?" } ] },
+      { title: 'Release the inner prosecution', intro: 'Letting go of inner prosecution does not mean saying what happened was okay. Repair, boundaries, and safety still matter. Bring one real, manageable situation into the work.', fields: [
+        { id: 'understand', kind: 'long', label: "What would I like this person to finally understand, admit, or validate?" },
+        { id: 'costs', kind: 'long', label: "What does replaying this story cost me in attention, peace, or connection?" },
+        { id: 'percent', kind: 'long', label: "What might ONE PERCENT less grip look like for me?" },
+        { id: 'repair', kind: 'long', label: "What apology, repair, boundary, or practical action is still needed?" },
+        { id: 'loosen1', kind: 'text', label: 'I can loosen my hold on…' }, { id: 'loosen2', kind: 'text', label: '…and still be clear about…' } ] },
+      { title: 'Seven-day practice', intro: 'Choose one manageable resentment. Notice the story and experiment with loosening your grip.', fields: [
+        { id: 'week', kind: 'grid', label: 'Your seven days', rowLabel: 'Day', rows: ['1', '2', '3', '4', '5', '6', '7'], cols: ["The story I noticed","One moment of less grip","Clear action, if any"] },
+        { id: 'changed', kind: 'long', label: "What changed inside me, if anything?" },
+        { id: 'picture', kind: 'long', label: "What picture do I keep insisting life must follow?", hint: "Bring this into Part Four." } ] }
+    ]
   }
 };

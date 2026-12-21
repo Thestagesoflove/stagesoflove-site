@@ -3399,9 +3399,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fb650b2": {
+   "fc29d0e": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f96efdf": {
@@ -3418,9 +3418,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f707bcc": {
+   "fd8d815": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "fa2bed6": {
@@ -3430,9 +3430,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f18e885": {
+   "fa18dca": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f1a6152": {
@@ -3442,9 +3442,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f85165d": {
+   "fb4d2be": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "fc89211": {
@@ -3454,9 +3454,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f28c39f": {
+   "f77420b": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f01d7e5": {
@@ -3466,9 +3466,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f5fc7b2": {
+   "f8e57bd": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "fb3ffb4": {
@@ -3478,9 +3478,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f060c65": {
+   "fc7eecc": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f1ef4a2": {
@@ -3490,6 +3490,11 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
+   "f2e2f7d": {
+    "type": "link",
+    "label": "Link: “Fill in the worksheet”",
+    "labelMax": 40
+   },
    "ffb242c": {
     "type": "text",
     "label": "Section heading: “The Language of Love”",
@@ -3497,10 +3502,10 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fe30ff9": {
+   "fa8ddef": {
     "type": "link",
-    "label": "Link: “Participant workbook (PDF)”",
-    "labelMax": 47
+    "label": "Link: “Fill in the worksheet”",
+    "labelMax": 40
    },
    "ff14b01": {
     "type": "text",
@@ -3509,15 +3514,10 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fd39ba9": {
+   "f157cff": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
-   },
-   "f170e29": {
-    "type": "link",
-    "label": "Link: “Chapter 6 worksheet (PDF)”",
-    "labelMax": 45
    },
    "f223da4": {
     "type": "text",
@@ -3526,9 +3526,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fda78e0": {
+   "f000b77": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f91e2ea": {
@@ -3538,9 +3538,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f50420f": {
+   "fe96d31": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f5ff45c": {
@@ -3550,9 +3550,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fc04594": {
+   "f8fb3fd": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f24e6ac": {
@@ -3562,9 +3562,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f159857": {
+   "fb3c513": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "ff26af0": {
@@ -3574,9 +3574,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f921e9a": {
+   "fc8cdc6": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f3959bb": {
@@ -3586,9 +3586,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fa188e1": {
+   "ff08e51": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    },
    "f4bd8a3": {
@@ -3598,99 +3598,99 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fdfd6bb": {
+   "facc245": {
     "type": "link",
-    "label": "Link: “Worksheet (PDF)”",
+    "label": "Link: “Fill in the worksheet”",
     "labelMax": 40
    }
   },
   "defaults": {
    "f7d1507": "Trust",
    "fc2709a": "Watch",
-   "fb650b2": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/trust.pdf"
+   "fc29d0e": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-trust"
    },
    "f96efdf": "Copy link",
    "f6f734c": "Conscious Commitment",
-   "f707bcc": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/conscious-commitment.pdf"
+   "fd8d815": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-conscious-commitment"
    },
    "fa2bed6": "Bad Relationship Habits",
-   "f18e885": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/bad-relationship-habits.pdf"
+   "fa18dca": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-bad-habits"
    },
    "f1a6152": "Underneath Our Stories",
-   "f85165d": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/underneath-our-stories.pdf"
+   "fb4d2be": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-underneath-stories"
    },
    "fc89211": "The Resentful Yes",
-   "f28c39f": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/the-resentful-yes.pdf"
+   "f77420b": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-resentful-yes"
    },
    "f01d7e5": "The Power Pause",
-   "f5fc7b2": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/the-power-pause.pdf"
+   "f8e57bd": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-power-pause"
    },
    "fb3ffb4": "Protecting The Us",
-   "f060c65": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/protecting-the-us.pdf"
+   "fc7eecc": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-protecting-us"
    },
    "f1ef4a2": "True Love",
+   "f2e2f7d": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-true-love"
+   },
    "ffb242c": "The Language of Love",
-   "fe30ff9": {
-    "label": "Participant workbook (PDF)",
-    "href": "files/webinars/the-language-of-love.pdf"
+   "fa8ddef": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-language-of-love"
    },
    "ff14b01": "The Feeling Habit",
-   "fd39ba9": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/the-feeling-habit-a.pdf"
-   },
-   "f170e29": {
-    "label": "Chapter 6 worksheet (PDF)",
-    "href": "files/webinars/the-feeling-habit-b.pdf"
+   "f157cff": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-feeling-habit"
    },
    "f223da4": "Ask For What You Want",
-   "fda78e0": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/ask-for-what-you-want.pdf"
+   "f000b77": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-ask-for-what-you-want"
    },
    "f91e2ea": "Why",
-   "f50420f": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/why.pdf"
+   "fe96d31": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-why"
    },
    "f5ff45c": "What We Step Over",
-   "fc04594": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/what-we-step-over.pdf"
+   "f8fb3fd": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-what-we-step-over"
    },
    "f24e6ac": "The Do-over Game",
-   "f159857": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/do-over-game.pdf"
+   "fb3c513": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-do-over-game"
    },
    "ff26af0": "Your Deepest Desire",
-   "f921e9a": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/your-deepest-desire.pdf"
+   "fc8cdc6": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-deepest-desire"
    },
    "f3959bb": "The Mirror",
-   "fa188e1": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/the-mirror.pdf"
+   "ff08e51": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-the-mirror"
    },
    "f4bd8a3": "Why They No Longer Tell You",
-   "fdfd6bb": {
-    "label": "Worksheet (PDF)",
-    "href": "files/webinars/why-they-no-longer-tell-you.pdf"
+   "facc245": {
+    "label": "Fill in the worksheet",
+    "href": "worksheet.html?w=ls-why-they-no-longer-tell-you"
    }
   }
  },
@@ -3729,15 +3729,15 @@ export const blockSchemas = {
    }
   }
  },
- "emotional-resolution-when-a-feeling-keeps-running-t": {
+ "emotional-resolution-when-a-trigger-keeps-running-t": {
   "label": "Top banner",
   "description": "3 texts, 2 buttons or links, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "ffa472f": {
+   "f5ade64": {
     "type": "richtext",
-    "label": "Main heading: “When a feeling keeps running…”",
+    "label": "Main heading: “When a trigger keeps running…”",
     "max": 300
    },
    "f276777": {
@@ -3771,7 +3771,7 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "ffa472f": "When a feeling keeps <em>running the show.</em>",
+   "f5ade64": "When a trigger keeps <em>running the show.</em>",
    "f276777": "Emotional Resolution (EmRes®) is a somatic, body-based practice. In a short, quiet session it deals directly with anxiety, grief, anger and some forms of depression, so you can have more peace and more love in your life, more often.",
    "ff3cac3": {
     "label": "Schedule a complimentary session",

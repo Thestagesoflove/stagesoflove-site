@@ -1,6 +1,6 @@
 (() => {
   const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? '/api/members' : (window.MEMBERS_ENDPOINT || '/api/members');
+    ? '/api/members' : (window.MEMBERS_ENDPOINT || 'https://creativelywedesign.com/api/members');
   const KEY = 'tk_members_token';
   const $ = id => document.getElementById(id);
   const gate = $('gate-wrap'), lib = $('library');
@@ -50,6 +50,8 @@
     });
     return out;
   }
+  const WS_RE = /worksheet\.html\?w=([\w-]+)/;
+  const wsId = i => i.kind === 'link' && i.url && ((i.url.match(WS_RE) || [])[1] || '');
   const lessonDone = l => l.items.length > 0 && l.items.every(i => i.done);
 
   async function load(keep) {
@@ -87,6 +89,7 @@
     $('eyebrow').textContent = ''; $('welcome').textContent = '';
     const box = $('programs'); box.replaceChildren(); box.className = '';
     if (!ls.length) { box.append(el('p', 'm-empty', 'Content is coming to this program soon.')); if (programs.length > 1) box.append(backBtn()); return; }
+    const viewOf = {}, wsOpen = {};
     let cur = ls.find(l => l.key === startKey) || ls.find(l => !lessonDone(l)) || ls[0];
 
     const wrap = el('div', 'cv'), side = el('aside', 'cv-side'), main = el('article', 'cv-main');
@@ -129,20 +132,33 @@
       const idx = ls.indexOf(cur);
       if (cur.section) main.append(el('p', 'eyebrow', cur.section));
       main.append(el('h2', 'cv-h', cur.title));
-      const texts = cur.items.filter(i => i.kind === 'text'), vids = cur.items.filter(i => i.kind === 'video' && ytId(i.url));
-      const audios = cur.items.filter(i => i.kind === 'audio' && i.url), rest = cur.items.filter(i => i.kind === 'file' || i.kind === 'link' || (i.kind === 'audio' && !i.url) || (i.kind === 'video' && !ytId(i.url)));
-      texts.forEach(i => { if (i.body) main.append(el('div', 'cv-text', i.body)); });
+      const sheets = cur.items.map(wsId).filter(id => id && window.TK_WORKSHEETS && window.TK_WORKSHEETS[id]);
+      const real = cur.items.filter(i => !wsId(i));
+      const texts = real.filter(i => i.kind === 'text'), vids = real.filter(i => i.kind === 'video' && ytId(i.url));
+      const audios = real.filter(i => i.kind === 'audio' && i.url), rest = real.filter(i => i.kind === 'file' || i.kind === 'link' || (i.kind === 'audio' && !i.url) || (i.kind === 'video' && !ytId(i.url)));
+      let view = viewOf[cur.key] || 'watch'; if (view === 'work' && !sheets.length) view = 'watch';
+      const watch = el('div', 'cv-watch'), work = el('div', 'cv-work');
+      if (sheets.length) {
+        const seg = el('div', 'cv-seg'); seg.setAttribute('role', 'tablist');
+        const bw = el('button', null, 'Watch'), bk = el('button'); bk.append('Worksheets', el('b', null, String(sheets.length)));
+        [bw, bk].forEach(x => { x.type = 'button'; x.setAttribute('role', 'tab'); });
+        bw.setAttribute('aria-selected', String(view === 'watch')); bk.setAttribute('aria-selected', String(view === 'work'));
+        bw.addEventListener('click', () => { viewOf[cur.key] = 'watch'; renderMain(); });
+        bk.addEventListener('click', () => { viewOf[cur.key] = 'work'; renderMain(); });
+        seg.append(bw, bk); main.append(seg);
+      }
       vids.forEach(i => {
         const f = document.createElement('iframe');
         f.src = `https://www.youtube-nocookie.com/embed/${ytId(i.url)}?rel=0`; f.title = i.title; f.allowFullscreen = true; f.loading = 'lazy';
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.className = 'item-video';
-        if (vids.length > 1) main.append(el('p', 'cv-cap', i.title));
-        main.append(f);
-        if (i.body) main.append(el('div', 'cv-text', i.body));
+        if (vids.length > 1) watch.append(el('p', 'cv-cap', i.title));
+        watch.append(f);
+        if (i.body) watch.append(el('div', 'cv-text', i.body));
       });
-      audios.forEach(i => { main.append(el('p', 'cv-cap', i.title)); const a = document.createElement('audio'); a.controls = true; a.src = i.url; a.className = 'item-audio'; main.append(a); });
+      audios.forEach(i => { watch.append(el('p', 'cv-cap', i.title)); const a = document.createElement('audio'); a.controls = true; a.src = i.url; a.className = 'item-audio'; watch.append(a); });
+      texts.forEach(i => { if (i.body) watch.append(el('div', 'cv-text', i.body)); });
       if (rest.length) {
-        main.append(el('h3', 'cv-dh', 'Downloads'));
+        watch.append(el('h3', 'cv-dh', 'Resources'));
         const ul = el('ul', 'cv-dl');
         rest.forEach(i => {
           const li = el('li'); const ic = el('span', 'cv-ic'); ic.innerHTML = FILE;
@@ -157,9 +173,40 @@
           });
           ul.append(li);
         });
-        main.append(ul);
+        watch.append(ul);
       }
-      if (!texts.some(i => i.body) && !vids.length && !audios.length && !rest.length) main.append(el('p', 'm-empty', 'Nothing has been added to this lesson yet.'));
+      if (!texts.some(i => i.body) && !vids.length && !audios.length && !rest.length && !sheets.length) watch.append(el('p', 'm-empty', 'Nothing has been added to this lesson yet.'));
+      if (sheets.length) {
+        const defs = sheets.map(id => window.TK_WORKSHEETS[id]);
+        const tabs = el('div', 'cv-wtabs'), cards = el('div', 'cv-wcards'), panel = el('div', 'cv-wpanel');
+        const got = id => { try { return JSON.parse(localStorage.getItem('tk_ws_' + id)) || {}; } catch { return {}; } };
+        const stat = d => { const a = got(d.id); if (a.__done) return ['done', 'Done']; const fs = d.sections.flatMap(s => s.fields).filter(f => f.kind !== 'info' && f.kind !== 'grid'); const n = fs.filter(f => (a[f.id] || '').trim()).length; return n ? ['prog', n + ' of ' + fs.length + ' answered'] : ['', 'Not started']; };
+        let open = defs.length === 1 ? 0 : (wsOpen[cur.key] != null ? wsOpen[cur.key] : -1), sel = open < 0 ? 0 : open;
+        const paint = () => {
+          tabs.replaceChildren(); cards.replaceChildren();
+          defs.forEach((d, n) => {
+            const [k, t] = stat(d);
+            const tb = el('button'); tb.type = 'button'; tb.setAttribute('role', 'tab'); tb.setAttribute('aria-selected', String(n === sel));
+            const sp = el('span'); sp.append(d.title, el('small', null, t)); tb.append(el('span', 'dot ' + k), sp); tb.addEventListener('click', () => { sel = n; wsOpen[cur.key] = n; show(); }); tabs.append(tb);
+            const c = el('button', 'cv-wcard'); c.type = 'button'; const cs = el('span'); cs.append(el('h4', null, d.title), el('p', null, d.eyebrow.split(' \u00b7 ')[1] + ' \u00b7 ' + t)); c.append(el('span', 'dot ' + k), cs, el('span', 'go', '\u203a'));
+            c.addEventListener('click', () => { sel = n; open = n; wsOpen[cur.key] = n; show(); window.scrollTo({ top: wrap.getBoundingClientRect().top + scrollY - 90 }); }); cards.append(c);
+          });
+        };
+        const fin = el('div', 'cv-wfin');
+        const show = () => {
+          paint(); panel.classList.toggle('is-open', open >= 0 || defs.length === 1);
+          [...panel.querySelectorAll('.cv-wsheet')].forEach((p, i) => { p.hidden = i !== sel; });
+          back.hidden = defs.length === 1;
+          cards.hidden = open >= 0 || defs.length === 1; tabs.hidden = defs.length === 1;
+          finPaint();
+        };
+        const back = el('button', 'cv-wback', '\u2190 All worksheets'); back.type = 'button'; back.addEventListener('click', () => { open = -1; wsOpen[cur.key] = -1; show(); });
+        const finPaint = () => { fin.replaceChildren(); const d = defs[sel], a = got(d.id); const b = el('button', a.__done ? 'btn-sm' : 'btn-sm solid', a.__done ? '\u2713 Marked finished (tap to undo)' : 'I am finished with this worksheet'); b.type = 'button'; b.addEventListener('click', () => { const x = got(d.id); x.__done = x.__done ? '' : new Date().toISOString(); localStorage.setItem('tk_ws_' + d.id, JSON.stringify(x)); show(); }); fin.append(b); };
+        defs.forEach(d => { const w = el('div', 'cv-wsheet'); const m = el('div', 'ws'); w.append(m); panel.append(w); window.TKWS.mount(m, d.id, { noBack: true, keepTitle: true }); m.addEventListener('input', () => setTimeout(() => { paint(); finPaint(); }, 700)); });
+        work.append(tabs, cards, back, panel, fin);
+        show();
+      }
+      main.append(view === 'work' ? work : watch);
 
       const nav = el('div', 'cv-nav');
       const prev = el('button', 'btn-sm', '← Previous'); prev.type = 'button'; prev.disabled = idx === 0;
