@@ -1,0 +1,29 @@
+.nav a[aria-current]:not(.nav-members){color:var(--ink);border-color:var(--coral)}
+main>section.k-hero{background:var(--cream);padding:clamp(3.5rem,8vw,6.5rem) 0 calc(44px + clamp(2.5rem,5vw,4rem))}
+.k-hero h1{max-width:18ch;margin-bottom:1.5rem}
+.k-lede{font-size:1.25rem;color:var(--ink-2);max-width:54ch;margin-bottom:2rem}
+.k-cta{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem}
+.k-hero h1,.k-lede{animation:rise 1s var(--ease) both}.k-lede{animation-delay:.1s}
+main>section.k-for{background:var(--paper)}
+main>section.k-how{background:var(--linen)}
+main>section.k-packages{background:var(--cream)}
+main>section.k-method{background:var(--paper)}
+main>section.k-faq{background:var(--linen)}
+.k-for h2,.k-how h2,.k-method h2,.k-faq h2{margin-bottom:1.5rem}
+.k-steps{list-style:none;padding:0;margin:2.25rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.25rem,3vw,2.5rem)}
+.k-steps li{background:#fff;border-radius:22px;padding:1.75rem;box-shadow:0 20px 36px -30px rgba(43,41,39,.45)}
+.k-steps .n{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--coral);color:#fff;font:700 1rem var(--sans);margin-bottom:1rem}
+.k-steps h3{font-size:1.7rem;margin-bottom:.5rem}.k-steps p{color:var(--ink-2)}
+.k-stages{list-style:none;padding:0;margin:1.75rem 0;display:flex;flex-wrap:wrap;gap:.6rem}
+.k-stages li{padding:.55rem 1.1rem;border-radius:999px;background:var(--linen);font-weight:600;font-size:.95rem}
+.k-stages li:nth-child(3n+1){background:#F3DDD9}.k-stages li:nth-child(3n+2){background:#DCEBD5}.k-stages li:nth-child(3n){background:#F6E7BD}
+.k-faq details{border-top:1px solid rgba(43,41,39,.18);padding:1.2rem 0}
+.k-faq details:last-child{border-bottom:1px solid rgba(43,41,39,.18)}
+.k-faq summary{cursor:pointer;font:400 1.5rem/1.3 var(--serif);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.k-faq summary::-webkit-details-marker{display:none}
+.k-faq summary::after{content:"+";font:400 1.8rem var(--sans);color:var(--coral);transition:transform .3s var(--ease)}
+.k-faq details[open] summary::after{transform:rotate(45deg)}
+.k-faq details p{margin-top:.8rem;color:var(--ink-2);max-width:62ch}
+@media (max-width:860px){.k-steps{grid-template-columns:1fr}}
+.k-packages .also{font:600 .85rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin:3rem 0 .5rem}
+.k-packages .plans li p a{color:var(--coral-d);font-weight:600;text-underline-offset:.2em;white-space:nowrap}

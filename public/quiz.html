@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where are the two of you right now? | The Stages of Love</title>
+<meta name="description" content="A warm, eight-question look at where the two of you are right now. This isn't a test. No score, no email needed.">
+<meta name="theme-color" content="#F6EFE4">
+<link rel="icon" href="assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="quiz.css">
+</head>
+<body class="quizpage">
+<header class="top">
+  <a class="brand" href="index.html" aria-label="The Stages of Love, home"><img class="brand-mark" src="assets/logo-icon.png" alt="" width="46" height="34"><img src="assets/wordmark.png" alt="The Stages of Love" width="190" height="34"></a>
+  <a class="textlink back-home" href="index.html">Back to the homepage</a>
+</header>
+
+<main id="main" class="q-main">
+  <div class="q-glow" aria-hidden="true"></div>
+
+  <!-- intro -->
+  <section class="q-screen" id="intro" aria-labelledby="intro-h">
+    <h1 id="intro-h">Where are the two of you <em>right now?</em></h1>
+    <p class="q-lede">Eight short questions, about five minutes. Answer for how things are lately, not how they were at their best or worst.</p>
+    <ul class="q-promises">
+      <li>This isn&rsquo;t a test. Nobody is graded.</li>
+      <li>There is no score. You will see which of three descriptions is closest to you.</li>
+      <li>You get your result right away. No email needed.</li>
+    </ul>
+    <button class="btn btn-lg" id="start" type="button">Begin</button>
+    <p class="fine">Answering alone is fine. If you can, your partner can take it too and you can compare.</p>
+  </section>
+
+  <!-- question -->
+  <section class="q-screen" id="quiz" hidden aria-live="polite">
+    <div class="q-top">
+      <button class="textlink q-back" id="prev" type="button">Back</button>
+      <p class="q-count" id="count">1 of 8</p>
+    </div>
+    <div class="q-bar" role="progressbar" aria-valuemin="1" aria-valuemax="8" id="bar"><i></i></div>
+    <fieldset class="q-field" id="field">
+      <legend id="qtext"></legend>
+      <div class="q-opts" id="opts"></div>
+    </fieldset>
+  </section>
+
+  <!-- result -->
+  <section class="q-screen result" id="result" hidden aria-labelledby="res-h">
+    <p class="q-closest">The description closest to you right now</p>
+    <h1 id="res-h"></h1>
+    <p class="q-lede" id="res-lede"></p>
+    <div class="res-body" id="res-body"></div>
+    <div class="res-next">
+      <h2>If you would like company with this</h2>
+      <p>Thomas offers a free first conversation. You talk about what is happening and whether working together feels right. No pressure, no obligation.</p>
+      <a class="btn btn-lg" href="https://thestagesoflove.as.me/?appointmentType=18096655">Schedule a complimentary session</a>
+    </div>
+    <div class="res-share">
+      <h3>Keep your result</h3>
+      <p>Want to save this, or share it with your partner? We can email you a link.</p>
+      <form class="res-mail" id="mail" novalidate>
+        <label for="em">Email it to yourself</label>
+        <div class="res-row"><input id="em" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn-ghost" type="submit" id="send">Email me my result link</button></div>
+        <p class="mail-note" id="mailnote" role="status">One email with your link. We do not store your address or add you to a list.</p>
+      </form>
+      <button class="textlink" id="retake" type="button">Start over</button>
+    </div>
+  </section>
+</main>
+
+<p class="q-foot">The Stages of Love offers coaching, not therapy. If you ever feel unsafe at home, the National Domestic Violence Hotline is open any time at 1-800-799-7233.</p>
+<script src="demo.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

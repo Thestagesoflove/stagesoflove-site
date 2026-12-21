@@ -1,0 +1,28 @@
+.nav a[aria-current]{color:var(--ink);border-color:var(--coral)}
+.t-hero{padding:clamp(3.5rem,8vw,6.5rem) 0 calc(44px + clamp(3rem,6vw,5rem))}
+@media (max-width:820px){.t-hero{padding-bottom:calc(28px + 3rem)}}
+.t-hero h1{margin-bottom:1.25rem}
+.t-lede{font-size:1.2rem;color:var(--ink-2);margin-bottom:2rem}
+.t-tabs{display:inline-flex;gap:.4rem;padding:.35rem;background:var(--linen);border-radius:999px}
+.t-tabs button{border:0;background:none;padding:.6rem 1.3rem;border-radius:999px;font:600 .95rem var(--sans);color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s}
+.t-tabs button[aria-pressed=true]{background:var(--coral);color:#fff}
+.t-tabs button:not([aria-pressed=true]):hover{color:var(--ink)}
+.t-hero h1,.t-lede,.t-tabs{animation:rise 1s var(--ease) both}.t-lede{animation-delay:.1s}.t-tabs{animation-delay:.2s}
+
+.t-videos{background:var(--paper)}
+.t-videos h2,.t-words h2{margin-bottom:2.5rem}
+.t-vgrid{margin:0;grid-template-columns:repeat(3,1fr)}
+[hidden]{display:none!important}
+
+.t-words{background:var(--cream)}
+.t-masonry{columns:3 300px;column-gap:1.5rem}
+.tq{break-inside:avoid;margin:0 0 1.5rem;background:#fff;border-radius:22px;padding:clamp(1.4rem,2.4vw,2rem);box-shadow:0 22px 38px -28px rgba(43,41,39,.4);position:relative}
+.tq blockquote{font:400 1.25rem/1.4 var(--serif);margin:0 0 1rem;font-style:italic}
+.tq figcaption{font-weight:600;font-size:.95rem;color:var(--ink-2)}
+.tq figcaption::before{content:"";display:inline-block;width:1.6rem;height:2px;background:var(--sun);vertical-align:middle;margin-right:.6rem}
+.tq-feature{column-span:all;background:linear-gradient(160deg,#fff,#FCEFE9);padding:clamp(2rem,4vw,3.25rem)}
+.tq-feature blockquote{font-size:clamp(1.6rem,3vw,2.3rem)}
+.tq-feature::before{content:"\201C";position:absolute;top:-.05em;left:1.25rem;font:400 9rem/1 var(--serif);color:var(--coral);opacity:.2;pointer-events:none}
+.tq-feature blockquote{position:relative}
+.t-cta{background:var(--ink)}
+@media (max-width:820px){.t-vgrid{grid-template-columns:1fr}.t-masonry{columns:1}}

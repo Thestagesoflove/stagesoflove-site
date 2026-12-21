@@ -1,0 +1,56 @@
+.quizpage .top{justify-content:space-between}
+.back-home{font-size:.9rem}
+.q-main{position:relative;min-height:calc(100svh - 8rem);display:grid;align-content:start;padding:clamp(2rem,6vw,4.5rem) 1.5rem 3rem}
+.q-glow{position:absolute;inset:0 0 auto auto;width:55%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(232,185,60,.22),transparent);pointer-events:none;z-index:-1}
+.q-screen{width:min(720px,100%);margin-inline:auto}
+.q-screen[hidden]{display:none}
+.q-screen h1{font-size:clamp(2.3rem,5.4vw,3.8rem);margin-bottom:1.25rem}
+.q-lede{font-size:1.2rem;color:var(--ink-2);margin-bottom:1.75rem}
+.q-promises{list-style:none;padding:0;margin:0 0 2.25rem;display:grid;gap:.7rem}
+.q-promises li{position:relative;padding-left:1.9rem}
+.q-promises li::before{content:"";position:absolute;left:0;top:.55em;width:.8rem;height:.8rem;border-radius:50%;background:var(--sun)}
+.q-promises li:nth-child(2)::before{background:var(--teal)}.q-promises li:nth-child(3)::before{background:var(--leaf)}
+.q-screen>.fine{margin-top:1.5rem}
+
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem}
+.q-back{background:none;border:0;cursor:pointer;font:500 .95rem var(--sans);color:var(--ink)}
+.q-back[disabled]{visibility:hidden}
+.q-count{font-size:.9rem;color:var(--ink-2)}
+.q-bar{height:4px;background:rgba(43,41,39,.12);border-radius:4px;overflow:hidden;margin-bottom:clamp(2rem,5vw,3rem)}
+.q-bar i{display:block;height:100%;width:100%;transform:scaleX(.125);transform-origin:left;background:var(--coral);border-radius:4px;transition:transform .6s var(--ease)}
+.q-field{border:0;padding:0;margin:0;min-width:0}
+.q-field legend{font:400 clamp(1.8rem,4vw,2.6rem)/1.15 var(--serif);margin-bottom:1.75rem;padding:0;text-wrap:balance}
+.q-opts{display:grid;gap:.8rem}
+.q-opt{position:relative}
+.q-opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.q-opt span{display:block;padding:1.1rem 1.4rem;background:var(--paper);border:1.5px solid rgba(43,41,39,.14);border-radius:16px;font-size:1.08rem;line-height:1.45;transition:border-color .2s,background .2s,transform .3s var(--ease)}
+.q-opt:hover span{border-color:var(--coral);transform:translateX(4px)}
+.q-opt input:focus-visible+span{outline:2px solid var(--teal);outline-offset:3px}
+.q-opt input:checked+span{border-color:var(--coral);background:#fff;box-shadow:0 8px 20px -14px rgba(151,65,59,.6)}
+.q-field.swap{animation:qin .5s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}}
+
+.q-closest{font-size:.95rem;color:var(--ink-2);margin-bottom:.8rem}
+.res-body p{margin-bottom:1.1rem;color:var(--ink-2)}
+.res-body strong{color:var(--ink)}
+.res-body h2,.res-next h2{font:400 1.7rem/1.2 var(--serif);margin:1.75rem 0 .6rem;color:var(--ink)}
+.res-body ul{margin:0 0 1.1rem 1.2rem;color:var(--ink-2)}
+.res-next{margin-top:2.5rem;padding:clamp(1.5rem,4vw,2.25rem);background:var(--ink);color:#F6EFE4;border-radius:20px}
+.res-next h2{margin-top:0;color:#F6EFE4}
+.res-next p{margin-bottom:1.5rem;color:#E6DCCB}
+.res-next .btn{background:#D8695F;color:#1F1D1B;box-shadow:none}.res-next .btn:hover{background:#E58077}
+.res-share{margin-top:2.5rem}
+.res-share h3{font-size:1.5rem;margin-bottom:.4rem}.res-share p{color:var(--ink-2);margin-bottom:1rem}
+.res-row{display:flex;gap:1rem;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap}
+.btn-ghost{background:none;border:1.5px solid var(--ink);color:var(--ink);padding:.7rem 1.3rem;border-radius:999px;font:600 .95rem var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+.copied{font-size:.9rem;color:var(--teal);font-weight:500}
+.res-share .textlink{background:none;border:0;cursor:pointer;font:500 .95rem var(--sans);padding:0}
+.q-foot{max-width:56ch;margin:0 auto;padding:0 1.5rem 3rem;text-align:center;font-size:.85rem;color:var(--ink-2)}
+.q-field.swap{}
+.res-mail{margin:0 0 1.25rem}
+.res-mail label{display:block;font-weight:600;margin-bottom:.5rem}
+.res-mail input{flex:1 1 240px;min-width:0;padding:.75rem 1.1rem;border:1.5px solid rgba(43,41,39,.3);border-radius:999px;font:1rem var(--sans);background:#fff;color:var(--ink)}
+.res-mail input:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-color:var(--teal)}
+.res-mail .btn-ghost[disabled]{opacity:.5;cursor:wait}
+.mail-note{font-size:.88rem;color:var(--ink-2);margin:0}.mail-note.bad{color:#9A3A33;font-weight:500}

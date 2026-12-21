@@ -1,0 +1,248 @@
+/* DEMO MODE: makes the quiz email, contact form, members area and admin page work with no server.
+   It answers the same /api calls in the browser and keeps fake data in this browser only (localStorage).
+   Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
+(() => {
+  if (window.TK_DEMO === false) return;
+  const KEY = 'tk_demo_db_v8';
+  const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
+
+  // ---------- fake starting data ----------
+  function seed() {
+    const P = (title, description, sort) => ({ id: uid(), title, description, sort });
+    const heart = P('The Heart Path Webinar', 'A four-part webinar series. Watch each part, then complete its reflection worksheet.', 1);
+    const body = P('The Emotional Body Webinar Series', 'A series of recorded webinars.', 4);
+    const pfl = P('Partners for Life', 'Have a binder ready. Print the 27-page workbook, one for each person. Watch the webinars in order, one week apart, then book your private one-on-one session.', 2);
+    const seven = P('The 7 Stages of Love Training Program', 'An eight-week program: explore the seven stages of love as a framework for understanding yourself and your relationship. About one hour a week, together.', 5);
+    const ritual = P('The Ritual Book', 'Your guide to creating rituals together.', 6);
+    const tune = P('The Couples Tune Up', 'Short video lessons for the two of you. Start with the introduction.', 7);
+    const corner = P('The Couples Coaching Corner', 'Recordings of the live Thursday sessions, 5:30 to 6:00 PM Pacific.', 8);
+    const ref = P('Relationship ReFresh', 'Your 90-day program. Chapters appear here as they are ready.', 3);
+    const it = (p, kind, title, o = {}) => ({ id: uid(), program_id: p.id, kind, title, body: '', url: '', file_path: '', ...o });
+    const items = [
+      it(tune, 'video', 'Introduction and Welcome (Watch First)', { url: 'https://www.youtube.com/watch?v=nFIga8Phnws', sort: 1 }),
+      it(tune, 'video', 'A Partner for Life', { url: 'https://www.youtube.com/watch?v=gA0iLLMjf8w', sort: 2 }),
+      it(tune, 'video', 'Honoring Life Unfolding', { url: 'https://www.youtube.com/watch?v=eKF39JtHugg', sort: 3 }),
+      it(tune, 'video', 'A Championship Game', { url: 'https://www.youtube.com/watch?v=2YOk-JuP61U', sort: 4 }),
+      it(tune, 'video', 'Conflict', { url: 'https://www.youtube.com/watch?v=2hJkB-ryD10', sort: 5 }),
+      it(tune, 'video', 'Your Superpower', { url: 'https://www.youtube.com/watch?v=nuABnfA7Ubc', sort: 6 }),
+      it(tune, 'video', 'Restoring Love', { url: 'https://www.youtube.com/watch?v=FrjnSPhoysI', sort: 7 }),
+      it(tune, 'video', 'Being Playful', { url: 'https://www.youtube.com/watch?v=48XKNKtJX0E', sort: 8 }),
+      it(tune, 'video', 'Aliveness', { url: 'https://www.youtube.com/watch?v=1-8XGJGL29A', sort: 9 }),
+      it(tune, 'video', 'Generosity', { url: 'https://www.youtube.com/watch?v=Q_9h8iXypkw', sort: 10 }),
+      it(tune, 'video', 'The Mirror', { url: 'https://www.youtube.com/watch?v=ZBSy7bf9xDI', sort: 11 }),
+      it(tune, 'text', 'This week\u2019s practice', { body: 'Choose one small moment each day to stop and listen before you answer. Notice what you want to say, and say it a little more slowly.', sort: 12 }),
+      it(heart, 'video', 'The Heart Path, part one', { url: 'https://www.youtube.com/watch?v=oabY7gRpbBM', sort: 1 }),
+      it(heart, 'file', 'Part 1 reflection worksheet', { file_path: 'demo/heart-path-1.pdf', sort: 2 }),
+      it(heart, 'video', 'The Heart Path, part two', { url: 'https://www.youtube.com/watch?v=s8n3b8jhzsU', sort: 3 }),
+      it(heart, 'file', 'Part 2 reflection worksheet', { file_path: 'demo/heart-path-2.pdf', sort: 4 }),
+      it(heart, 'video', 'The Heart Path, part three', { url: 'https://www.youtube.com/watch?v=mJ64pWOKKu8', sort: 5 }),
+      it(heart, 'file', 'Part 3 reflection worksheet', { file_path: 'demo/heart-path-3.pdf', sort: 6 }),
+      it(heart, 'video', 'The Heart Path, part four', { url: 'https://www.youtube.com/watch?v=IzNSTyfLhmM', sort: 7 }),
+      it(heart, 'file', 'Part 4 reflection worksheet', { file_path: 'demo/heart-path-4.pdf', sort: 8 }),
+      it(pfl, 'text', 'Before you begin', { body: 'Have a binder available. Print the 27-page workbook, one for each person in the couple. Watch the Partners for Life webinars in order, one week apart. After each webinar, book your private one-on-one session if it is not already scheduled.', sort: 1 }),
+      it(pfl, 'file', 'Partners for Life Workbook', { file_path: 'demo/workbook.pdf', sort: 2 }),
+      it(body, 'text', 'Coming soon', { body: 'The recordings for this series will be added here.', sort: 1 }),
+      it(seven, 'text', 'Week 1: Get Started', { body: '1. Complete the “Getting Started” video.\n2. Download and print the 3 worksheets, one copy for each partner.\n3. Complete all 3 worksheets and email a picture or scan to Thomas.\n4. Download and print the Ritual Book and develop two new rituals for you and your partner.', sort: 1 }),
+      it(seven, 'video', 'Getting Started video (5 min)', { url: 'https://www.youtube.com/watch?v=GZoK2W2ibvA', sort: 1.25 }),
+      it(seven, 'file', 'Instructions (syllabus)', { file_path: 'files/7-stages/week-1-instructions.pdf', sort: 0.5 }),
+      it(seven, 'file', 'Foundational Worksheet 1', { file_path: 'files/7-stages/week-1-foundational-worksheet-1.pdf', sort: 2 }),
+      it(seven, 'file', 'Foundational Worksheet 2', { file_path: 'files/7-stages/week-1-foundational-worksheet-2.pdf', sort: 3 }),
+      it(seven, 'file', 'Foundational Worksheet 3', { file_path: 'files/7-stages/week-1-foundational-worksheet-3.pdf', sort: 4 }),
+      it(seven, 'text', 'Week 2: H.I.G.H. (Stage 1)', { body: 'Print two sets of the Stage One manuscript. Read it or listen at least once on your own (13 minutes), then out loud together (13 minutes). The goal is three full exposures to the material. Then view the video (19 minutes), print the assignment, and complete the summary and quiz (each partner), and email a picture or scan to Thomas.\n\n“Everything in life exists in stages. Take notice. Rarely, if ever, have we considered our relationship in a specific stage. But when you do, you will have access to a brighter and more manageable future.”', sort: 5 }),
+      it(seven, 'video', 'Stage 1 video', { url: 'https://www.youtube.com/watch?v=C6dl1oCKnWo', sort: 2.25 }),
+      it(seven, 'file', 'Stage 1 Manuscript (PDF)', { file_path: 'files/7-stages/week-2-stage-1-manuscript.pdf', sort: 6 }),
+      it(seven, 'file', 'Stage 1 Manuscript (audio)', { file_path: 'demo/stage-1-manuscript-audio-.pdf', sort: 7 }),
+      it(seven, 'file', 'Stage 1 Summary + Quiz', { file_path: 'files/7-stages/week-2-stage-1-summary-quiz.pdf', sort: 8 }),
+      it(seven, 'file', 'Stage 1 Assignment', { file_path: 'files/7-stages/week-2-stage-1-assignment.pdf', sort: 9 }),
+      it(seven, 'file', 'Stage 1 Module Audio', { file_path: 'demo/stage-1-module-audio.pdf', sort: 10 }),
+      it(seven, 'text', 'Week 3: The “Coming Down” or “Pulling Away” Stage (Stage 2)', { body: 'Print two sets of the Stage Two manuscript. Read it or listen on your own (13 minutes), then together (13 minutes). View the video (19 minutes). If you are in the Webinar Accelerator Series, do the first webinar this week. Print the assignment and complete the summary and quiz.\n\n“Like a home has a hallway or two, stage two is the hallway into you and your partner’s success.”', sort: 11 }),
+      it(seven, 'video', 'Stage 2 video', { url: 'https://www.youtube.com/watch?v=9M57IeYz5Us', sort: 3.25 }),
+      it(seven, 'file', 'Stage 2 Manuscript (PDF)', { file_path: 'files/7-stages/week-3-stage-2-manuscript.pdf', sort: 12 }),
+      it(seven, 'file', 'Stage 2 Manuscript (audio)', { file_path: 'demo/stage-2-manuscript-audio-.pdf', sort: 13 }),
+      it(seven, 'file', 'Stage 2 Summary + Quiz', { file_path: 'files/7-stages/week-3-stage-2-summary-quiz.pdf', sort: 14 }),
+      it(seven, 'file', 'Stage 2 Assignment', { file_path: 'files/7-stages/week-3-stage-2-assignment.pdf', sort: 15 }),
+      it(seven, 'file', 'Stage 2 Module Audio', { file_path: 'demo/stage-2-module-audio.pdf', sort: 16 }),
+      it(seven, 'text', 'Week 4: The “Reality” or “Choice” Stage (Stage 3)', { body: 'Print two sets of the Stage Three manuscript. Read it or listen on your own (24 minutes), then together (24 minutes). View the video (6 minutes). If you are in the Webinar Accelerator Series, do the second webinar this week. Print the assignment and complete the summary and quiz.\n\n“Our lives are full of choices, have you noticed? Stage three is the choice stage, the stage where you will fully choose your partner and the couple you are forming.”', sort: 17 }),
+      it(seven, 'video', 'Stage 3 video', { url: 'https://www.youtube.com/watch?v=rYAQ0ghyLes', sort: 4.25 }),
+      it(seven, 'file', 'Stage 3 Manuscript (PDF)', { file_path: 'files/7-stages/week-4-stage-3-manuscript.pdf', sort: 18 }),
+      it(seven, 'file', 'Stage 3 Manuscript (audio)', { file_path: 'demo/stage-3-manuscript-audio-.pdf', sort: 19 }),
+      it(seven, 'file', 'Stage 3 Summary + Quiz', { file_path: 'files/7-stages/week-4-stage-3-summary-quiz.pdf', sort: 20 }),
+      it(seven, 'file', 'Stage 3 Assignment', { file_path: 'files/7-stages/week-4-stage-3-assignment.pdf', sort: 21 }),
+      it(seven, 'file', 'Stage 3 Module Audio', { file_path: 'demo/stage-3-module-audio.pdf', sort: 22 }),
+      it(seven, 'text', 'Week 5: The Brain Dance (Stage 4)', { body: 'Print two sets of the Stage Four manuscript. Read it or listen on your own (14 minutes), then together (14 minutes). View the video (17 minutes). Print the assignment and complete the summary and quiz. This stage ties the first three together, so stay on point and note your questions for the Q and A.', sort: 23 }),
+      it(seven, 'video', 'Stage 4 video', { url: 'https://www.youtube.com/watch?v=mXs8Tmlcwik', sort: 5.25 }),
+      it(seven, 'file', 'Stage 4 Manuscript (PDF)', { file_path: 'files/7-stages/week-5-stage-4-manuscript.pdf', sort: 24 }),
+      it(seven, 'file', 'Stage 4 Manuscript (audio)', { file_path: 'demo/stage-4-manuscript-audio-.pdf', sort: 25 }),
+      it(seven, 'file', 'Stage 4 Summary + Quiz', { file_path: 'files/7-stages/week-5-stage-4-summary-quiz.pdf', sort: 26 }),
+      it(seven, 'file', 'Stage 4 Assignment', { file_path: 'files/7-stages/week-5-stage-4-assignment.pdf', sort: 27 }),
+      it(seven, 'file', 'Stage 4 Module Audio', { file_path: 'demo/stage-4-module-audio.pdf', sort: 28 }),
+      it(seven, 'text', 'Week 6: The Co-Creating Stage (Stage 5)', { body: 'Print two sets of the Stage Five manuscript. Read it or listen on your own (8 minutes), then together (8 minutes). View the video (12 minutes). If you are in the Webinar Accelerator Series, do the third webinar this week. Print the assignment and complete the summary and quiz.\n\n“Something is always occupying your time, we are always doing something. In this stage, you will have realizations of what matters to you most.”', sort: 29 }),
+      it(seven, 'video', 'Stage 5 video', { url: 'https://www.youtube.com/watch?v=HxlqcrRdoiU', sort: 6.25 }),
+      it(seven, 'file', 'Stage 5 Manuscript (PDF)', { file_path: 'files/7-stages/week-6-stage-5-manuscript.pdf', sort: 30 }),
+      it(seven, 'file', 'Stage 5 Manuscript (audio)', { file_path: 'demo/stage-5-manuscript-audio-.pdf', sort: 31 }),
+      it(seven, 'file', 'Stage 5 Summary + Quiz', { file_path: 'files/7-stages/week-6-stage-5-summary-quiz.pdf', sort: 32 }),
+      it(seven, 'file', 'Stage 5 Assignment', { file_path: 'files/7-stages/week-6-stage-5-assignment.pdf', sort: 33 }),
+      it(seven, 'file', 'Stage 5 Module Audio', { file_path: 'demo/stage-5-module-audio.pdf', sort: 34 }),
+      it(seven, 'text', 'Week 7: The Itch & The Awakening (Stages 6 and 7)', { body: 'Print two sets of the Stage Six and Seven manuscript. Read it or listen on your own (10 minutes), then together (10 minutes). View the video (12 minutes). If you are in the Webinar Accelerator Series, do the fourth webinar this week. Print the assignment and complete the summary and quiz.\n\n“Stage six is the internal battleground and stage seven is a new awakening.”', sort: 35 }),
+      it(seven, 'video', 'Stages 6 and 7 video', { url: 'https://www.youtube.com/watch?v=nDJu538sKKE', sort: 7.25 }),
+      it(seven, 'file', 'Stage 6 and 7 Manuscript (PDF)', { file_path: 'files/7-stages/week-7-stage-6-and-7-manuscript.pdf', sort: 36 }),
+      it(seven, 'file', 'Stage 6 and 7 Manuscript (audio)', { file_path: 'demo/stage-6-and-7-manuscript-audio-.pdf', sort: 37 }),
+      it(seven, 'file', 'Stage 6 and 7 Summary', { file_path: 'files/7-stages/week-7-stage-6-and-7-summary.pdf', sort: 38 }),
+      it(seven, 'file', 'Stage 6 and 7 Assignment', { file_path: 'files/7-stages/week-7-stage-6-and-7-assignment.pdf', sort: 39 }),
+      it(seven, 'file', 'Stage 6 and 7 Module Audio', { file_path: 'demo/stage-6-and-7-module-audio.pdf', sort: 40 }),
+      it(seven, 'text', 'Week 8: Completion', { body: 'Print all three worksheets, one copy for each partner. Complete them and send them to Thomas. You may want to review parts of the study program or revisit the webinars. Then book your included private session from the button at the bottom of the page.', sort: 41 }),
+      it(seven, 'video', 'Week 8 video', { url: 'https://www.youtube.com/watch?v=ppLrO-j2OMA', sort: 8.25 }),
+      it(seven, 'file', 'Foundational Worksheet 1', { file_path: 'files/7-stages/week-8-foundational-worksheet-1.pdf', sort: 42 }),
+      it(seven, 'file', 'Foundational Worksheet 2', { file_path: 'files/7-stages/week-8-foundational-worksheet-2.pdf', sort: 43 }),
+      it(seven, 'file', 'Foundational Worksheet 3', { file_path: 'files/7-stages/week-8-foundational-worksheet-3.pdf', sort: 44 }),
+      it(seven, 'file', 'Week 8 Resources', { file_path: 'files/7-stages/week-8-week-8-resources.pdf', sort: 45 }),
+      it(ritual, 'file', 'The Ritual Book (PDF)', { file_path: 'demo/ritual-book.pdf', sort: 1 }),
+      it(corner, 'video', 'Coaching Corner, July 24, 2021', { url: 'https://www.youtube.com/watch?v=XnmAtLSsI1o', sort: 1 }),
+      it(corner, 'video', 'Coaching Corner, July 17, 2021', { url: 'https://www.youtube.com/watch?v=BbECAcSoMKQ', sort: 2 }),
+      it(corner, 'video', 'Coaching Corner, July 10, 2021', { url: 'https://www.youtube.com/watch?v=_MKwKU2Wja0', sort: 3 }),
+      it(corner, 'video', 'Coaching Corner, July 3, 2021', { url: 'https://www.youtube.com/watch?v=9QP-BScvZzc', sort: 4 }),
+      it(corner, 'video', 'Coaching Corner, June 26, 2021', { url: 'https://www.youtube.com/watch?v=BCbRqh0CN0M', sort: 5 }),
+      it(corner, 'video', 'Coaching Corner, June 19, 2021', { url: 'https://www.youtube.com/watch?v=SZ5FCz3Zxr0', sort: 6 }),
+      it(ref, 'text', 'Welcome', { body: 'Your chapters will appear here as Thomas adds them. Plan on about 45 to 90 minutes a week outside your sessions.', sort: 1 }),
+    ];
+    // group items into lessons (like a course): section = the week or module, lesson = one page
+    const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+    let sec = 'Week One', les = 'Get Started', n7 = 0;
+    items.filter(i => i.program_id === seven.id).forEach(i => {
+      const m = i.title.match(/^Week (\d): (.*)$/);
+      if (m) { sec = 'Week ' + WORDS[+m[1] - 1]; les = m[2].replace(/\s*\(Stages?[^)]*\)\s*$/, ''); i.title = 'Instructions'; }
+      i.section = sec; i.lesson = les; i.sort = ++n7;
+    });
+    items.filter(i => i.program_id === heart.id).forEach(i => { const m = i.title.match(/part (one|two|three|four)|Part (\d)/i); const k = m ? (m[2] ? WORDS[+m[2] - 1] : m[1][0].toUpperCase() + m[1].slice(1)) : ''; i.section = ''; i.lesson = 'Part ' + k; });
+    items.filter(i => i.program_id === pfl.id).forEach(i => { i.section = ''; i.lesson = 'Start here'; });
+    items.forEach(i => { if (i.section === undefined) { i.section = ''; i.lesson = i.title; } });
+    const C = (name, code, pids, note, last, active = true) => ({ id: uid(), name, code, active, note, last_seen: last, created_at: iso(40), pids });
+    const clients = [
+      C('Maria and David', 'HEART-1234', [tune, pfl], 'Started in October. Meets Thursdays.', iso(1)),
+      C('Sam and Alex', 'LOVE-5821', [tune], 'Referred by a friend.', iso(6)),
+      C('Priya and Tom', 'GRACE-3047', [tune, pfl, heart, corner, seven], 'Deluxe package.', iso(2)),
+      C('Karen', 'BLOOM-7712', [heart, body, ritual], 'Individual client.', iso(20)),
+      C('Lee and Jordan', 'PATH-2290', [ref], 'Finished in September.', iso(60), false),
+    ];
+    const done = (ci, names) => names.forEach((t, n) => { const i = items.find(x => x.title === t); if (i) progress.push({ client_id: clients[ci].id, item_id: i.id, opened_at: iso(5 - n), done_at: iso(4 - n) }); });
+    const progress = [];
+    done(0, ['Introduction and Welcome (Watch First)', 'A Partner for Life', 'Before you begin']);
+    done(1, ['Introduction and Welcome (Watch First)']);
+    done(2, ['Introduction and Welcome (Watch First)', 'A Partner for Life', 'Honoring Life Unfolding', 'Conflict', 'Before you begin', 'Partners for Life Workbook']);
+    progress.push({ client_id: clients[0].id, item_id: items.find(x => x.title === 'Your Superpower').id, opened_at: iso(1), done_at: null });
+    const cp = []; clients.forEach(c => c.pids.forEach(pid => cp.push({ client_id: c.id, program_id: pid.id }))); clients.forEach(c => delete c.pids);
+    return { programs: [heart, body, pfl, seven, ritual, tune, corner, ref], items, clients, client_programs: cp, progress };
+  }
+  const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.programs) return d; } catch { /* fresh */ } const d = seed(); save(d); return d; };
+  const save = d => localStorage.setItem(KEY, JSON.stringify(d));
+
+  // ---------- the same actions the real server answers ----------
+  const WORDS = ['HEART', 'LOVE', 'SPARK', 'TRUST', 'GRACE', 'BLOOM', 'LIGHT', 'JOY', 'HOME', 'PATH'];
+  const newCode = d => { for (;;) { const c = WORDS[Math.floor(Math.random() * WORDS.length)] + '-' + (1000 + Math.floor(Math.random() * 9000)); if (!d.clients.some(x => x.code === c)) return c; } };
+  const ok = o => [200, { ok: true, ...o }];
+  const bad = (code, error) => [code, { ok: false, error }];
+  const norm = c => String(c || '').toUpperCase().replace(/\s+/g, '');
+  const str = (v, n) => String(v ?? '').trim().slice(0, n);
+  const next = arr => (arr.length ? Math.max(...arr.map(x => x.sort)) + 1 : 1);
+  const progOf = (d, cid, iid) => d.progress.find(p => p.client_id === cid && p.item_id === iid);
+
+  function members(b, token) {
+    const d = load();
+    const role = token === 'demo-admin' ? { r: 'admin' } : /^demo-client:/.test(token || '') ? { r: 'client', cid: token.split(':')[1] } : null;
+    switch (b.action) {
+      case 'login': {
+        const c = d.clients.find(x => x.code === norm(b.code));
+        if (!c || !c.active) return bad(401, 'That code was not recognized. Please check it and try again.');
+        c.last_seen = iso(); save(d); return ok({ name: c.name, token: 'demo-client:' + c.id });
+      }
+      case 'library': {
+        const c = role?.r === 'client' && d.clients.find(x => x.id === role.cid);
+        if (!c || !c.active) return bad(401, 'Please enter your code again.');
+        const ids = new Set(d.client_programs.filter(l => l.client_id === c.id).map(l => l.program_id));
+        return ok({ name: c.name, programs: d.programs.filter(p => ids.has(p.id)).sort((a, b) => a.sort - b.sort).map(p => ({
+          id: p.id, title: p.title, description: p.description,
+          items: d.items.filter(i => i.program_id === p.id).sort((a, b) => a.sort - b.sort).map(i => ({ id: i.id, kind: i.kind, title: i.title, body: i.body, url: i.kind === 'file' ? '' : i.url, hasFile: i.kind === 'file' || !!i.file_path, section: i.section || '', lesson: i.lesson || '', done: !!progOf(d, c.id, i.id)?.done_at }))
+        })) });
+      }
+      case 'open': case 'done': {
+        const c = role?.r === 'client' && d.clients.find(x => x.id === role.cid);
+        if (!c) return bad(401, 'Please enter your code again.');
+        const i = d.items.find(x => x.id === b.item); if (!i) return bad(404, 'Not found');
+        if (!d.client_programs.some(l => l.client_id === c.id && l.program_id === i.program_id)) return bad(403, 'Not available');
+        let p = progOf(d, c.id, i.id); if (!p) { p = { client_id: c.id, item_id: i.id, opened_at: iso(), done_at: null }; d.progress.push(p); }
+        if (b.action === 'done') p.done_at = b.done ? iso() : null;
+        c.last_seen = iso(); save(d);
+        if (b.action === 'done') return ok({});
+        if (i.file_path && /^files\//.test(i.file_path)) return ok({ url: i.file_path }); if (i.file_path) { const html = '<!doctype html><meta charset="utf-8"><title>' + i.title + '</title><body style="font:18px Georgia;max-width:34rem;margin:4rem auto"><h1>' + i.title + '</h1><p>This is a placeholder in the demo. In the real Client Library, Thomas\u2019s workbook or PDF opens here.</p>'; return ok({ url: URL.createObjectURL(new Blob([html], { type: 'text/html' })) }); }
+        return ok({ url: i.url });
+      }
+      case 'admin_login': return b.password === 'demo' ? ok({ token: 'demo-admin' }) : bad(401, 'That password is not right.');
+    }
+    if (role?.r !== 'admin') return bad(401, 'Please sign in.');
+    switch (b.action) {
+      case 'overview': return ok({ programs: [...d.programs].sort((a, b) => a.sort - b.sort), items: d.items, clients: d.clients.map(c => {
+        const pids = d.client_programs.filter(l => l.client_id === c.id).map(l => l.program_id);
+        const mine = d.items.filter(i => pids.includes(i.program_id)); const pr = d.progress.filter(p => p.client_id === c.id);
+        const times = [c.last_seen, ...pr.flatMap(p => [p.opened_at, p.done_at])].filter(Boolean).sort();
+        return { ...c, program_ids: pids, total: mine.length, done: mine.filter(i => pr.some(p => p.item_id === i.id && p.done_at)).length, last_active: times[times.length - 1] || null,
+          status: Object.fromEntries(pr.map(p => [p.item_id, { opened: !!p.opened_at, done: !!p.done_at, at: p.done_at || p.opened_at }])) };
+      }) });
+      case 'save_program': {
+        const title = str(b.title, 160); if (!title) return bad(400, 'Please give the program a name.');
+        if (b.id) { Object.assign(d.programs.find(p => p.id === b.id) || {}, { title, description: str(b.description, 2000) }); save(d); return ok({ id: b.id }); }
+        const p = { id: uid(), title, description: str(b.description, 2000), sort: next(d.programs) }; d.programs.push(p); save(d); return ok({ id: p.id });
+      }
+      case 'delete_program': d.items = d.items.filter(i => i.program_id !== b.id); d.client_programs = d.client_programs.filter(l => l.program_id !== b.id); d.programs = d.programs.filter(p => p.id !== b.id); save(d); return ok({});
+      case 'save_item': {
+        const kinds = ['video', 'file', 'audio', 'text', 'link']; const title = str(b.title, 200);
+        if (!kinds.includes(b.kind) || !title) return bad(400, 'Please choose a type and give it a title.');
+        const row = { kind: b.kind, title, body: str(b.body, 6000), url: str(b.url, 600), file_path: str(b.file_path, 300), section: str(b.section, 120), lesson: str(b.lesson, 160) };
+        if ((b.kind === 'video' || b.kind === 'link') && !/^https?:\/\//i.test(row.url)) return bad(400, 'Please paste a full link starting with https://');
+        if (b.id) { Object.assign(d.items.find(i => i.id === b.id) || {}, row); save(d); return ok({ id: b.id }); }
+        const it = { id: uid(), program_id: b.program_id, ...row, sort: next(d.items.filter(i => i.program_id === b.program_id)) }; d.items.push(it); save(d); return ok({ id: it.id });
+      }
+      case 'delete_item': d.progress = d.progress.filter(p => p.item_id !== b.id); d.items = d.items.filter(i => i.id !== b.id); save(d); return ok({});
+      case 'reorder': { const arr = b.table === 'programs' ? d.programs : d.items; (b.ids || []).forEach((id, n) => { const r = arr.find(x => x.id === id); if (r) r.sort = n + 1; }); save(d); return ok({}); }
+      case 'upload_url': return ok({ path: 'demo/' + str(b.filename, 100), url: null, demo: true });
+      case 'save_client': {
+        const name = str(b.name, 160); if (!name) return bad(400, 'Please add a name.');
+        let c = b.id && d.clients.find(x => x.id === b.id), code;
+        if (c) Object.assign(c, { name, note: str(b.note, 1000), active: b.active !== false });
+        else { code = newCode(d); c = { id: uid(), name, code, note: str(b.note, 1000), active: b.active !== false, last_seen: null, created_at: iso() }; d.clients.push(c); }
+        if (Array.isArray(b.program_ids)) { d.client_programs = d.client_programs.filter(l => l.client_id !== c.id); b.program_ids.forEach(pid => d.client_programs.push({ client_id: c.id, program_id: pid })); }
+        save(d); return ok({ id: c.id, code });
+      }
+      case 'regen_code': { const c = d.clients.find(x => x.id === b.id); const code = newCode(d); if (c) c.code = code; save(d); return ok({ code }); }
+      case 'delete_client': d.progress = d.progress.filter(p => p.client_id !== b.id); d.client_programs = d.client_programs.filter(l => l.client_id !== b.id); d.clients = d.clients.filter(c => c.id !== b.id); save(d); return ok({});
+    }
+    return bad(400, 'Unknown action');
+  }
+
+  const quiz = b => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email || '') && /^[abc]$/.test(b.result || '') ? ok({}) : bad(400, 'Please enter a valid email address.');
+  const contact = b => (!String(b.name || '').trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email || '') || String(b.message || '').trim().length < 3) ? bad(400, 'Please add your name, a valid email, and a short message.') : ok({});
+
+  // ---------- intercept the site's own API calls ----------
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async (url, opts = {}) => {
+    const u = String(url);
+    const route = /\/api\/members$/.test(u) ? 'm' : /\/api\/stages-contact$/.test(u) ? 'c' : /\/api\/stages-quiz-result$/.test(u) ? 'q' : null;
+    if (!route) return realFetch(url, opts);
+    let b = {}; try { b = JSON.parse(opts.body || '{}'); } catch { /* empty */ }
+    const token = ((opts.headers || {}).Authorization || '').replace(/^Bearer\s+/i, '');
+    await new Promise(r => setTimeout(r, 350 + Math.random() * 250));
+    const [status, body] = route === 'm' ? members(b, token) : route === 'c' ? contact(b) : quiz(b);
+    return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  };
+
+  // ---------- small demo notice ----------
+  document.addEventListener('DOMContentLoaded', () => {
+    const st = document.createElement('style'); st.textContent = ".demo-pill{position:fixed;left:1rem;bottom:1rem;z-index:40;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 2rem);background:var(--ink);color:#F3EADB;font:500 .82rem/1.3 var(--sans);padding:.55rem .9rem;border-radius:999px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}\n.demo-pill button{background:transparent;border:1px solid rgba(243,234,219,.5);color:#F3EADB;border-radius:999px;padding:.15rem .7rem;font:inherit;cursor:pointer}\n.demo-pill button:hover{background:#F3EADB;color:var(--ink)}\n@media (max-width:1060px){.demo-pill{bottom:4.5rem}}\n"; document.head.append(st);
+    const el = document.createElement('div'); el.className = 'demo-pill';
+    el.innerHTML = '<span>Demo: nothing is sent or saved on a server.</span> <button type="button">Reset demo data</button> <button type="button" aria-label="Hide this note">\u00d7</button>';
+    const [reset, hide] = el.querySelectorAll('button');
+    reset.addEventListener('click', () => { localStorage.removeItem(KEY); sessionStorage.clear(); localStorage.removeItem('tk_members_token'); location.reload(); });
+    hide.addEventListener('click', () => el.remove());
+    document.body.append(el);
+  });
+})();

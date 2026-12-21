@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Client Library admin | The Stages of Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="a-top"><span class="a-brand">The <em>Stages</em> of Love <small>Client Library admin</small></span><button class="a-btn ghost" id="out" hidden>Sign out</button></header>
+
+<main>
+<section id="login" class="a-login">
+  <h1>Client Library admin</h1>
+  <p>Add programs and content, give clients their access codes, and see how they are doing.</p>
+  <form id="lform"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><button class="a-btn" type="submit">Sign in</button><p class="a-msg" id="lmsg" role="status"></p><p class="a-hint"><strong>Demo:</strong> the password is <code>demo</code>. Everything here is practice data kept in your browser only.</p></form>
+</section>
+
+<section id="app" hidden>
+  <nav class="a-tabs" role="tablist">
+    <button role="tab" data-t="content" aria-selected="true">Programs &amp; content</button>
+    <button role="tab" data-t="clients" aria-selected="false">Clients &amp; codes</button>
+    <button role="tab" data-t="progress" aria-selected="false">Progress</button>
+  </nav>
+  <p class="a-toast" id="toast" role="status"></p>
+
+  <div id="t-content">
+    <div class="a-bar"><h2>Programs</h2><button class="a-btn" id="addprog">Add a program</button></div>
+    <p class="a-help">A program is a group of lessons, like &ldquo;The Couples Tune Up&rdquo;. Open one to add videos, workbooks, audio or notes. Use the arrows to change the order.</p>
+    <div id="programs"></div>
+  </div>
+
+  <div id="t-clients" hidden>
+    <div class="a-bar"><h2>Clients</h2><button class="a-btn" id="addclient">Add a client</button></div>
+    <p class="a-help">Each client or couple gets one access code. Tick the programs they should see. Turn a client off to end their access at any time.</p>
+    <div id="clients"></div>
+  </div>
+
+  <div id="t-progress" hidden>
+    <div class="a-bar"><h2>Progress</h2></div>
+    <p class="a-help">What each client has opened and finished. Click a name to see item by item.</p>
+    <div id="progress"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="dform"><h3 id="dtitle"></h3><div id="dbody"></div><p class="a-msg" id="dmsg" role="status"></p><div class="a-row end"><button class="a-btn ghost" value="cancel" id="dcancel" type="button">Cancel</button><button class="a-btn" id="dsave" type="submit">Save</button></div></form></dialog>
+<script src="demo.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+main>section.d-hero{background:var(--cream);padding:clamp(3.5rem,8vw,6.5rem) 0 calc(44px + clamp(2.5rem,5vw,4rem))}
+.d-hero h1{max-width:15ch;margin-bottom:1.5rem}
+.d-lede{font-size:1.2rem;color:var(--ink-2);max-width:52ch;margin-bottom:1.5rem}
+.d-hero h1,.d-lede{animation:rise 1s var(--ease) both}.d-lede{animation-delay:.1s}
+.d-price{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.d-price .now{font:400 3rem/1 var(--serif);color:var(--coral)}
+.d-price .was{text-decoration:line-through;color:var(--ink-2);font-size:1.15rem}
+.d-price .ship{color:var(--ink-2);font-size:.92rem;flex-basis:100%}
+.k-cta{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+/* crop the white frame and slide-viewer icons out of the supplied card photo */
+.ph.cardshot{overflow:hidden;border-radius:28px;aspect-ratio:16/9;background:#1d1d1d}
+.ph.cardshot::before{display:none}
+.cardshot img{border-radius:0;box-shadow:none;aspect-ratio:16/9;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transform-origin:50% 46%}
+main>section.d-how{background:var(--paper)}
+main>section.d-why{background:var(--linen)}
+main>section.d-rules{background:var(--cream)}
+main>section.d-rituals{background:var(--paper)}
+main>section.d-more{background:var(--linen)}
+.d-how h2,.d-why h2,.d-rules h2,.d-rituals h2,.d-more h2{margin-bottom:1.25rem}
+.d-sub{color:var(--ink-2);margin-bottom:2rem}
+.d-decks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.5rem)}
+.deck{border-radius:22px;padding:1.6rem 1.4rem;min-height:15rem;display:flex;flex-direction:column;gap:.6rem;box-shadow:0 22px 36px -28px rgba(43,41,39,.55);transition:transform .45s var(--ease)}
+.deck:hover{transform:translateY(-6px) rotate(-.6deg)}
+.deck h3{font-size:1.7rem}.deck p{font-size:.95rem}
+.dn{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.deck.t1{background:#2F6E75;color:#FFFFFF}.deck.t1 p,.deck.t1 .dn{color:#E7F3F4}
+.deck.t2{background:#F4E4E0;color:var(--ink)}.deck.t2 p{color:#4A433D}.deck.t2 .dn{color:#8C3832}
+.deck.t3{background:#DCE6D6;color:var(--ink)}.deck.t3 p{color:#3F4A3A}.deck.t3 .dn{color:#8C3832}
+.deck.t4{background:#fff;color:var(--ink);border:1px solid rgba(43,41,39,.12)}.deck.t4 p{color:var(--ink-2)}.deck.t4 .dn{color:var(--coral)}
+.d-band{min-height:clamp(260px,34vw,380px)}
+.d-band blockquote{max-width:18ch}
+.d-rule-list{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.25rem}
+.d-rule-list li{display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:start;padding:1.5rem 0;border-top:1px solid rgba(43,41,39,.18)}
+.d-rule-list li:last-child{border-bottom:1px solid rgba(43,41,39,.18)}
+.d-rule-list .n{font:400 3.2rem/1 var(--serif);color:var(--coral);min-width:3rem}
+.d-rule-list h3{font-size:1.9rem;margin-bottom:.4rem}.d-rule-list p{color:var(--ink-2);max-width:62ch}
+.d-chips{margin:1.25rem 0 1.75rem}
+.d-rituals p{margin-bottom:1.5rem;color:var(--ink-2)}
+.d-more p{margin-bottom:1.25rem;max-width:62ch}
+.d-small{font:400 1.6rem var(--serif);color:var(--coral);margin-left:.4rem}
+@media (max-width:980px){.d-decks{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.d-decks{grid-template-columns:1fr}.deck{min-height:0}}

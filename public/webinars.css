@@ -1,0 +1,23 @@
+.wb-list{background:var(--paper)}
+.wb-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+.wb{display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(43,41,39,.45);scroll-margin-top:6rem}
+.wb:target{outline:3px solid var(--coral);outline-offset:3px}
+.wb-play{all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:16/10;cursor:pointer;background:var(--ink);overflow:hidden}
+.wb-play:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.wb-play img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .6s var(--ease),opacity .3s}
+.wb-play:hover img{transform:scale(1.05);opacity:1}
+.wb-play .play{background:var(--coral)}.wb-play .play::after{border-left-color:#fff}
+.wb-body{padding:1.1rem 1.25rem 1.3rem}
+.wb-body h2{font-size:1.5rem;margin:0 0 .8rem}
+.wb-links{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;font-size:.9rem}
+.wb-links a,.wb-links button{font:500 .9rem var(--sans);color:var(--coral-d);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wb-links .wb-watch{background:var(--coral);color:#fff;text-decoration:none;padding:.4rem .95rem;border-radius:99px}
+.wb-links .wb-watch:hover{background:var(--coral-d)}
+.wb-dialog{margin:auto;inset:0;border:0;padding:0;border-radius:16px;width:min(900px,94vw);background:#16140f;color:#fff;overflow:visible}
+.wb-dialog::backdrop{background:rgba(31,29,27,.78)}
+.wb-frame{aspect-ratio:16/9;border-radius:16px 16px 0 0;overflow:hidden}
+.wb-frame iframe{width:100%;height:100%;border:0}
+.wb-cap{margin:0;padding:.9rem 1.2rem;font-weight:600;color:#F6EFE4}
+.wb-close{position:absolute;right:-.6rem;top:-.9rem;z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+@media (max-width:1000px){.wb-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.wb-grid{grid-template-columns:1fr}}
