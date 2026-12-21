@@ -4,7 +4,7 @@
 .a-role{font:italic 1.5rem var(--serif);color:var(--coral);margin-bottom:1.75rem}
 .a-lede{font-size:1.25rem;color:var(--ink);margin-bottom:1.25rem}
 .a-hero p{margin-bottom:1.25rem}.a-hero .btn{margin-top:.75rem}
-.a-portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:200px 200px 20px 20px;box-shadow:0 30px 60px -30px rgba(43,41,39,.4)}
+.a-portrait img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:200px 200px 20px 20px;box-shadow:0 30px 60px -30px rgba(43,41,39,.4)}
 .a-hero h1,.a-role,.a-lede,.a-hero-copy>p,.a-hero .btn{animation:rise 1s var(--ease) both}
 .a-role{animation-delay:.08s}.a-lede{animation-delay:.16s}.a-hero-copy>p:nth-of-type(3){animation-delay:.24s}.a-hero .btn{animation-delay:.32s}
 

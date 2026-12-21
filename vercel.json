@@ -1,3 +1,117 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/edit(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/page?p=home"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/api/page?p=home"
+    },
+    {
+      "source": "/index",
+      "destination": "/api/page?p=home"
+    },
+    {
+      "source": "/couples",
+      "destination": "/api/page?p=couples"
+    },
+    {
+      "source": "/couples.html",
+      "destination": "/api/page?p=couples"
+    },
+    {
+      "source": "/individuals",
+      "destination": "/api/page?p=individuals"
+    },
+    {
+      "source": "/individuals.html",
+      "destination": "/api/page?p=individuals"
+    },
+    {
+      "source": "/about",
+      "destination": "/api/page?p=about"
+    },
+    {
+      "source": "/about.html",
+      "destination": "/api/page?p=about"
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/api/page?p=testimonials"
+    },
+    {
+      "source": "/testimonials.html",
+      "destination": "/api/page?p=testimonials"
+    },
+    {
+      "source": "/books",
+      "destination": "/api/page?p=books"
+    },
+    {
+      "source": "/books.html",
+      "destination": "/api/page?p=books"
+    },
+    {
+      "source": "/webinars",
+      "destination": "/api/page?p=webinars"
+    },
+    {
+      "source": "/webinars.html",
+      "destination": "/api/page?p=webinars"
+    },
+    {
+      "source": "/emotional-resolution",
+      "destination": "/api/page?p=emotional-resolution"
+    },
+    {
+      "source": "/emotional-resolution.html",
+      "destination": "/api/page?p=emotional-resolution"
+    },
+    {
+      "source": "/datenight",
+      "destination": "/api/page?p=datenight"
+    },
+    {
+      "source": "/datenight.html",
+      "destination": "/api/page?p=datenight"
+    },
+    {
+      "source": "/contact",
+      "destination": "/api/page?p=contact"
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/api/page?p=contact"
+    },
+    {
+      "source": "/edit/preview",
+      "destination": "/api/page?preview=1"
+    }
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "{_templates/pages,editor-content,site-editor}/**"
+    },
+    "api/editor/[...path].js": {
+      "includeFiles": "{editor-content,site-editor}/**"
+    }
+  }
 }
