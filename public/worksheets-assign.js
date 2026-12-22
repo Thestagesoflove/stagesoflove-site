@@ -376,8 +376,8 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "as-rr-1": {
   "id": "as-rr-1",
-  "eyebrow": "The Relationship ReFresh · Module 1",
-  "title": "Module One Assignment",
+  "eyebrow": "The Relationship ReFresh · Chapter 1",
+  "title": "Chapter One Assignment",
   "sub": "Prepare for your session.",
   "sections": [
    {
@@ -421,8 +421,8 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "as-rr-2": {
   "id": "as-rr-2",
-  "eyebrow": "The Relationship ReFresh · Module 2",
-  "title": "Module Two Assignment",
+  "eyebrow": "The Relationship ReFresh · Chapter 2",
+  "title": "Chapter Two Assignment",
   "sub": "",
   "sections": [
    {
@@ -455,8 +455,8 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "as-rr-3": {
   "id": "as-rr-3",
-  "eyebrow": "The Relationship ReFresh · Module 3",
-  "title": "Module Three Assignment",
+  "eyebrow": "The Relationship ReFresh · Chapter 3",
+  "title": "Chapter Three Assignment",
   "sub": "",
   "sections": [
    {
@@ -484,8 +484,8 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "as-rr-4": {
   "id": "as-rr-4",
-  "eyebrow": "The Relationship ReFresh · Module 4",
-  "title": "Module Four Assignment",
+  "eyebrow": "The Relationship ReFresh · Chapter 4",
+  "title": "Chapter Four Assignment",
   "sub": "",
   "sections": [
    {
@@ -513,8 +513,8 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "as-rr-5": {
   "id": "as-rr-5",
-  "eyebrow": "The Relationship ReFresh · Module 5",
-  "title": "Module Five Assignment",
+  "eyebrow": "The Relationship ReFresh · Chapter 5",
+  "title": "Chapter Five Assignment",
   "sub": "",
   "sections": [
    {
@@ -542,8 +542,8 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "as-rr-6": {
   "id": "as-rr-6",
-  "eyebrow": "The Relationship ReFresh · Module 6",
-  "title": "Module Six Assignment",
+  "eyebrow": "The Relationship ReFresh · Chapter 6",
+  "title": "Chapter Six Assignment",
   "sub": "",
   "sections": [
    {
@@ -581,8 +581,8 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "as-rr-7": {
   "id": "as-rr-7",
-  "eyebrow": "The Relationship ReFresh · Module 7",
-  "title": "Module Seven Assignment",
+  "eyebrow": "The Relationship ReFresh · Chapter 7",
+  "title": "Chapter Seven Assignment",
   "sub": "",
   "sections": [
    {
