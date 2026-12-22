@@ -3,7 +3,7 @@
    Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
 (() => {
   if (window.TK_DEMO === false) return;
-  const KEY = 'tk_demo_db_v17';
+  const KEY = 'tk_demo_db_v18';
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
 
@@ -157,7 +157,7 @@
       if (m) { sec = 'Week ' + WORDS[+m[1] - 1]; les = m[2].replace(/\s*\(Stages?[^)]*\)\s*$/, ''); i.title = 'Instructions'; }
       i.section = sec; i.lesson = les; i.sort = ++n7;
     });
-    items.filter(i => i.program_id === heart.id).forEach(i => { const m = i.title.match(/part (one|two|three|four)|Part (\d)/i); const k = m ? (m[2] ? WORDS[+m[2] - 1] : m[1][0].toUpperCase() + m[1].slice(1)) : ''; i.section = ''; i.lesson = 'Part ' + k; });
+    items.filter(i => i.program_id === heart.id).forEach(i => { if (/workbook/i.test(i.title)) { i.section = ''; i.lesson = 'Start here: workbook'; return; } const m = i.title.match(/part (one|two|three|four)|Part (\d)/i); const k = m ? (m[2] ? WORDS[+m[2] - 1] : m[1][0].toUpperCase() + m[1].slice(1)) : ''; i.section = ''; i.lesson = 'Part ' + k; });
     items.filter(i => i.program_id === pfl.id).forEach(i => { i.section = ''; i.lesson = 'Start here'; });
     items.forEach(i => { if (i.section === undefined) { i.section = ''; i.lesson = i.title; } });
     const C = (name, code, pids, note, last, active = true) => ({ id: uid(), name, code, active, note, last_seen: last, created_at: iso(40), pids });
