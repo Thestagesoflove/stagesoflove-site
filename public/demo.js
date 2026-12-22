@@ -3,7 +3,7 @@
    Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
 (() => {
   if (window.TK_DEMO === false) return;
-  const KEY = 'tk_demo_db_v13';
+  const KEY = 'tk_demo_db_v15';
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
 
@@ -46,7 +46,6 @@
       it(pfl, 'file', 'Partners for Life Manuscript', { file_path: 'files/partners-for-life/manuscript.pdf', sort: 3 }),
       it(pfl, 'link', 'Partners for Life Assignment (fill it in online)', { url: 'worksheet.html?w=as-pfl-1', sort: 4 }),
       it(pfl, 'file', 'Assessment Questions for Couples', { file_path: 'files/partners-for-life/assessment-questions-for-couples.pdf', sort: 5 }),
-      it(body, 'text', 'Coming soon', { body: 'The recordings for this series will be added here.', sort: 1 }),
       it(seven, 'text', 'Week 1: Get Started', { body: '1. Complete the “Getting Started” video.\n2. Download and print the 3 worksheets, one copy for each partner.\n3. Complete all 3 worksheets and email a picture or scan to Thomas.\n4. Download and print the Ritual Book and develop two new rituals for you and your partner.', sort: 1 }),
       it(seven, 'video', 'Getting Started video (5 min)', { url: 'https://www.youtube.com/watch?v=GZoK2W2ibvA', sort: 1.25 }),
       it(seven, 'file', 'Instructions (syllabus)', { file_path: 'files/7-stages/week-1-instructions.pdf', sort: 0.5 }),
@@ -108,6 +107,16 @@
       it(corner, 'video', 'Coaching Corner, July 3, 2021', { url: 'https://www.youtube.com/watch?v=9QP-BScvZzc', sort: 4 }),
       it(corner, 'video', 'Coaching Corner, June 26, 2021', { url: 'https://www.youtube.com/watch?v=BCbRqh0CN0M', sort: 5 }),
       it(corner, 'video', 'Coaching Corner, June 19, 2021', { url: 'https://www.youtube.com/watch?v=SZ5FCz3Zxr0', sort: 6 }),
+      it(corner, 'video', 'Coaching Corner, June 12, 2021', { url: 'https://www.youtube.com/watch?v=_uhRfpkM0Ys', sort: 7 }),
+      it(corner, 'video', 'Coaching Corner, June 5, 2021', { url: 'https://www.youtube.com/watch?v=hzimtOL8naw', sort: 8 }),
+      it(corner, 'video', 'Coaching Corner, May 29, 2021', { url: 'https://www.youtube.com/watch?v=EYCmHBheCj0', sort: 9 }),
+      it(corner, 'video', 'Coaching Corner, May 22, 2021', { url: 'https://www.youtube.com/watch?v=AjbhCGpd2oA', sort: 10 }),
+      it(corner, 'video', 'Coaching Corner, May 8, 2021', { url: 'https://www.youtube.com/watch?v=L4DDy-GuMlY', sort: 11 }),
+      it(corner, 'video', 'Coaching Corner, May 1, 2021', { url: 'https://www.youtube.com/watch?v=nWNe9q7Qy9w', sort: 12 }),
+      it(corner, 'video', 'Coaching Corner, April 24, 2021', { url: 'https://www.youtube.com/watch?v=1Kld-vDQzpY', sort: 13 }),
+      it(corner, 'video', 'Coaching Corner, April 17, 2021', { url: 'https://www.youtube.com/watch?v=5GBQXiQSHuA', sort: 14 }),
+      it(corner, 'video', 'Coaching Corner, April 10, 2021', { url: 'https://www.youtube.com/watch?v=v61ajGKIoJo', sort: 15 }),
+      it(corner, 'video', 'Coaching Corner, April 3, 2021', { url: 'https://www.youtube.com/watch?v=84pa3cMnBHI', sort: 16 }),
       it(ref, 'text', 'Welcome', { body: 'Plan on about 45 to 90 minutes a week outside your sessions. Each module has a manuscript to read and an assignment. The reflection worksheets are fillable right here.', sort: 1, section: '', lesson: 'Start here' }),
     ];
     // ---- Love Sparks webinars: video + fillable worksheet, in Thomas's order ----
@@ -117,6 +126,16 @@
     // ---- Relationship ReFresh: seven modules, plus the Love Sparks lessons that belong to it ----
     const RR = 'files/relationship-refresh/';
     const rr = (section, lesson, list) => list.forEach(([kind, title, v], k) => items.push(it(ref, kind, title, { ...(kind === 'file' ? { file_path: RR + v } : kind === 'link' ? { url: v } : kind === 'video' ? { url: 'https://www.youtube.com/watch?v=' + v } : {}), sort: 10 + items.length, section, lesson })));
+    rr('Chapters', "Chapter 1: Bad Relationship Habits", [["video","Partners for Life, Part One webinar","WAtHZMsqpWg"],["video","Visualization webinar","gKuR_PLfx-M"],["file","Partners for Life workbook (27 pages)","../partners-for-life/workbook.pdf"],["link","Worksheet: fill it in online","worksheet.html?w=ls-bad-habits"],["link","Worksheet: fill it in online","worksheet.html?w=ls-do-over-game"]]);
+    rr('Chapters', "Chapter 2: Your Deepest Desire", [["video","Your Deepest Desire","VJ8xt7L7ef4"],["link","Worksheet: fill it in online","worksheet.html?w=ls-deepest-desire"]]);
+    rr('Chapters', "Chapter 3: The Unedited Why", [["video","The Unedited Why","79dHW37FPLE"],["link","Worksheet: fill it in online","worksheet.html?w=ls-why"]]);
+    rr('Chapters', "Chapter 4: Ask For What You Want", [["video","Ask For What You Want","b7ZZ1mIhufM"],["link","Worksheet: fill it in online","worksheet.html?w=ls-ask-for-what-you-want"]]);
+    rr('Chapters', "Chapter 5: The Mirror", [["video","The Mirror","ZBSy7bf9xDI"],["link","Worksheet: fill it in online","worksheet.html?w=ls-the-mirror"],["file","Chapter 5 manuscript","chapter-5-manuscript.pdf"]]);
+    rr('Chapters', "Chapter 6: The Feeling Habit", [["video","The Feeling Habit","E0h1dcGzOcg"],["link","Worksheet: fill it in online","worksheet.html?w=ls-feeling-habit"]]);
+    rr('Chapters', "Chapter 7: The Language of Love", [["video","The Language of Love","6gUIfNYHjDw"],["link","Worksheet: fill it in online","worksheet.html?w=ls-language-of-love"],["file","The Language of Love participant workbook","language-of-love-workbook.pdf"]]);
+    rr('Chapters', "Chapter 8: What We Step Over", [["video","What We Step Over","c__EngTL-nM"],["link","Worksheet: fill it in online","worksheet.html?w=ls-what-we-step-over"]]);
+    rr('Chapters', "Chapter 9: True Love", [["video","True Love","80e-izk0nko"],["link","Worksheet: fill it in online","worksheet.html?w=ls-true-love"]]);
+    rr('Chapters', "Chapter 10: Protecting the Us", [["video","Protecting the Us","ZhbfTZTdjIU"],["link","Week 10 worksheet A: fill it in online","worksheet.html?w=ls-protecting-us"],["file","Program completion worksheet B (10-week progress)","program-completion-worksheet.pdf"]]);
     rr('Modules', 'Module 1', [['file', 'Module 1 manuscript', 'module-1-manuscript.pdf'], ['file', 'Relationship ReFresh Workbook', 'workbook.pdf'], ['link', 'Module 1 assignment (fill it in online)', 'worksheet.html?w=as-rr-1']]);
     rr('Modules', 'Module 2', [['file', 'Module 2 manuscript', 'module-2-manuscript.pdf'], ['link', 'Module 2 assignment (fill it in online)', 'worksheet.html?w=as-rr-2']]);
     rr('Modules', 'Module 3', [['link', 'Module 3 assignment (fill it in online)', 'worksheet.html?w=as-rr-3']]);
@@ -124,9 +143,12 @@
     rr('Modules', 'Module 5', [['file', 'Module 5 manuscript', 'module-5-manuscript.pdf'], ['link', 'Module 5 assignment (fill it in online)', 'worksheet.html?w=as-rr-5']]);
     rr('Modules', 'Module 6', [['file', 'Module 6 manuscript', 'module-6-manuscript.pdf'], ['link', 'Module 6 assignment (fill it in online)', 'worksheet.html?w=as-rr-6']]);
     rr('Modules', 'Module 7', [['file', 'Module 7 manuscript', 'module-7-manuscript.pdf'], ['file', 'Foundational worksheets', 'module-7-foundational-worksheets.pdf'], ['link', 'Module 7 assignment (fill it in online)', 'worksheet.html?w=as-rr-7']]);
-    rr('Reflections', 'The Language of Love', [['video', 'The Language of Love', '6gUIfNYHjDw'], ['file', 'Chapter 5 manuscript', 'chapter-5-manuscript.pdf'], ['file', 'The Language of Love participant workbook', 'language-of-love-workbook.pdf'], ['link', 'The Language of Love worksheet: fill it in online', 'worksheet.html?w=ls-language-of-love']]);
-    rr('Reflections', 'The Mirror', [['video', 'The Mirror', 'ZBSy7bf9xDI'], ['link', 'The Mirror worksheet: fill it in online', 'worksheet.html?w=ls-the-mirror']]);
-    rr('Week 10', 'Protecting the Us', [['video', 'Protecting the Us', 'ZhbfTZTdjIU'], ['link', 'Protecting the Us worksheet: fill it in online', 'worksheet.html?w=ls-protecting-us'], ['file', '10-week progress worksheet (completion)', 'program-completion-worksheet.pdf']]);
+    // ---- The Emotional Body Webinar Series (from the old Wix site) ----
+    items.push(it(body, 'video', "The Emotional Body", { url: 'https://www.youtube.com/watch?v=LLDFkuRvNBs', body: "Get a clear and deep understanding of yourself and how love works. Be yourself, more often, so you have more peace of mind more often. Allow your partner to be who they really are and who they want to be.", sort: 1, section: '', lesson: 'Webinar 1: ' + "The Emotional Body" }), it(body, 'file', "The Emotional Body (PDF)", { file_path: 'files/emotional-body/1-the-emotional-body.pdf', sort: 2, section: '', lesson: 'Webinar 1: ' + "The Emotional Body" }));
+    items.push(it(body, 'video', "The Theme of Your Life", { url: 'https://www.youtube.com/watch?v=JeA4oQa8f4Y', body: "Learn how relationships actually work. Uncover the biggest secret about how you relate to yourself and your partner, and have life and relationships exactly the way you want them to be.", sort: 4, section: '', lesson: 'Webinar 2: ' + "The Theme of Your Life" }), it(body, 'file', "The Theme of Your Life (PDF)", { file_path: 'files/emotional-body/2-the-theme-of-your-life.pdf', sort: 5, section: '', lesson: 'Webinar 2: ' + "The Theme of Your Life" }));
+    items.push(it(body, 'video', "The Core Competencies: The Sweet Spot and Communication", { url: 'https://www.youtube.com/watch?v=90IEkO0U9FY', body: "How the Core Competencies work and how to implement them. Learn about the sweet spot for effortless communication, and expand your love in new and fun ways.", sort: 7, section: '', lesson: 'Webinar 3: ' + "The Core Competencies: The Sweet Spot and Communication" }), it(body, 'file', "The Core Competencies: The Sweet Spot and Communication (PDF)", { file_path: 'files/emotional-body/3-core-competencies-sweet-spot-and-communication.pdf', sort: 8, section: '', lesson: 'Webinar 3: ' + "The Core Competencies: The Sweet Spot and Communication" }));
+    items.push(it(body, 'video', "The Core Competencies: Relationships and Awareness", { url: 'https://www.youtube.com/watch?v=d5mASpnqKiA', body: "The final core competencies, based on the relationship cycles. Be able to withstand anything that comes your way. Make your mind and your heart bulletproof.", sort: 10, section: '', lesson: 'Webinar 4: ' + "The Core Competencies: Relationships and Awareness" }), it(body, 'file', "The Core Competencies: Relationships and Awareness (PDF)", { file_path: 'files/emotional-body/4-core-competencies-relationships-and-awareness.pdf', sort: 11, section: '', lesson: 'Webinar 4: ' + "The Core Competencies: Relationships and Awareness" }));
+    items.push(it(heart, 'file', 'The Heart Path workbook (PDF)', { file_path: 'files/heart-path/workbook.pdf', sort: 0, section: '', lesson: 'Start here: workbook' }));
     // group items into lessons (like a course): section = the week or module, lesson = one page
     const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
     let sec = 'Week One', les = 'Get Started', n7 = 0;
