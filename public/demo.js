@@ -3,7 +3,7 @@
    Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
 (() => {
   if (window.TK_DEMO === false) return;
-  const KEY = 'tk_demo_db_v16';
+  const KEY = 'tk_demo_db_v17';
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
 
@@ -55,52 +55,52 @@
       it(seven, 'text', 'Week 2: H.I.G.H. (Stage 1)', { body: 'Print two sets of the Stage One manuscript. Read it or listen at least once on your own (13 minutes), then out loud together (13 minutes). The goal is three full exposures to the material. Then view the video (19 minutes), print the assignment, and complete the summary and quiz (each partner), and email a picture or scan to Thomas.\n\n“Everything in life exists in stages. Take notice. Rarely, if ever, have we considered our relationship in a specific stage. But when you do, you will have access to a brighter and more manageable future.”', sort: 5 }),
       it(seven, 'video', 'Stage 1 video', { url: 'https://www.youtube.com/watch?v=C6dl1oCKnWo', sort: 2.25 }),
       it(seven, 'file', 'Stage 1 Manuscript (PDF)', { file_path: 'files/7-stages/week-2-stage-1-manuscript.pdf', sort: 6 }),
-      it(seven, 'file', 'Stage 1 Manuscript (audio)', { file_path: 'demo/stage-1-manuscript-audio-.pdf', sort: 7 }),
+      it(seven, 'link', 'Listen: Stage 1 manuscript audio', { url: 'https://drive.google.com/file/d/1HuVTh4QOdht2eu3yijY-oYKHw8rdqLAZ/view', sort: 7 }),
       it(seven, 'file', 'Stage 1 Summary + Quiz', { file_path: 'files/7-stages/week-2-stage-1-summary-quiz.pdf', sort: 8 }),
       it(seven, 'link', 'Stage 1 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-1', sort: 9 }),
-      it(seven, 'file', 'Stage 1 Module Audio', { file_path: 'demo/stage-1-module-audio.pdf', sort: 10 }),
+      it(seven, 'link', 'Listen: Stage 1 module audio', { url: 'https://drive.google.com/file/d/1EgSXuSA7DGbZowQXFVexKO9RSWgV1eBn/view', sort: 10 }),
       it(seven, 'text', 'Week 3: The “Coming Down” or “Pulling Away” Stage (Stage 2)', { body: 'Print two sets of the Stage Two manuscript. Read it or listen on your own (13 minutes), then together (13 minutes). View the video (19 minutes). If you are in the Webinar Accelerator Series, do the first webinar this week. Print the assignment and complete the summary and quiz.\n\n“Like a home has a hallway or two, stage two is the hallway into you and your partner’s success.”', sort: 11 }),
       it(seven, 'video', 'Stage 2 video', { url: 'https://www.youtube.com/watch?v=9M57IeYz5Us', sort: 3.25 }),
       it(seven, 'file', 'Stage 2 Manuscript (PDF)', { file_path: 'files/7-stages/week-3-stage-2-manuscript.pdf', sort: 12 }),
-      it(seven, 'file', 'Stage 2 Manuscript (audio)', { file_path: 'demo/stage-2-manuscript-audio-.pdf', sort: 13 }),
+      it(seven, 'link', 'Listen: Stage 2 manuscript audio', { url: 'https://drive.google.com/file/d/1zuytO2Civ6g-1qq_ii6eg1votOas24TL/view', sort: 13 }),
       it(seven, 'file', 'Stage 2 Summary + Quiz', { file_path: 'files/7-stages/week-3-stage-2-summary-quiz.pdf', sort: 14 }),
       it(seven, 'link', 'Stage 2 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-2', sort: 15 }),
-      it(seven, 'file', 'Stage 2 Module Audio', { file_path: 'demo/stage-2-module-audio.pdf', sort: 16 }),
+      it(seven, 'link', 'Listen: Stage 2 module audio', { url: 'https://drive.google.com/file/d/1M_2xf7-A-ohsoYnTcrKmI3pr3ZAHbsWI/view', sort: 16 }),
       it(seven, 'text', 'Week 4: The “Reality” or “Choice” Stage (Stage 3)', { body: 'Print two sets of the Stage Three manuscript. Read it or listen on your own (24 minutes), then together (24 minutes). View the video (6 minutes). If you are in the Webinar Accelerator Series, do the second webinar this week. Print the assignment and complete the summary and quiz.\n\n“Our lives are full of choices, have you noticed? Stage three is the choice stage, the stage where you will fully choose your partner and the couple you are forming.”', sort: 17 }),
       it(seven, 'video', 'Stage 3 video', { url: 'https://www.youtube.com/watch?v=rYAQ0ghyLes', sort: 4.25 }),
       it(seven, 'file', 'Stage 3 Manuscript (PDF)', { file_path: 'files/7-stages/week-4-stage-3-manuscript.pdf', sort: 18 }),
-      it(seven, 'file', 'Stage 3 Manuscript (audio)', { file_path: 'demo/stage-3-manuscript-audio-.pdf', sort: 19 }),
+      it(seven, 'link', 'Listen: Stage 3 manuscript audio', { url: 'https://drive.google.com/file/d/1pvwWZW4MCAGfdJ4SZOqX6WoxCvzgN3Yy/view', sort: 19 }),
       it(seven, 'file', 'Stage 3 Summary + Quiz', { file_path: 'files/7-stages/week-4-stage-3-summary-quiz.pdf', sort: 20 }),
       it(seven, 'link', 'Stage 3 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-3', sort: 21 }),
-      it(seven, 'file', 'Stage 3 Module Audio', { file_path: 'demo/stage-3-module-audio.pdf', sort: 22 }),
+      it(seven, 'link', 'Listen: Stage 3 module audio', { url: 'https://drive.google.com/file/d/1ENZSZwsswvnkU3VwWUvmKBcGb9G1eKnS/view', sort: 22 }),
       it(seven, 'text', 'Week 5: The Brain Dance (Stage 4)', { body: 'Print two sets of the Stage Four manuscript. Read it or listen on your own (14 minutes), then together (14 minutes). View the video (17 minutes). Print the assignment and complete the summary and quiz. This stage ties the first three together, so stay on point and note your questions for the Q and A.', sort: 23 }),
       it(seven, 'video', 'Stage 4 video', { url: 'https://www.youtube.com/watch?v=mXs8Tmlcwik', sort: 5.25 }),
       it(seven, 'file', 'Stage 4 Manuscript (PDF)', { file_path: 'files/7-stages/week-5-stage-4-manuscript.pdf', sort: 24 }),
-      it(seven, 'file', 'Stage 4 Manuscript (audio)', { file_path: 'demo/stage-4-manuscript-audio-.pdf', sort: 25 }),
+      it(seven, 'link', 'Listen: Stage 4 manuscript audio', { url: 'https://drive.google.com/file/d/1bmIbK2T-j3z1-2HLyHvezYo_QJfeTT7p/view', sort: 25 }),
       it(seven, 'file', 'Stage 4 Summary + Quiz', { file_path: 'files/7-stages/week-5-stage-4-summary-quiz.pdf', sort: 26 }),
       it(seven, 'link', 'Stage 4 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-4', sort: 27 }),
-      it(seven, 'file', 'Stage 4 Module Audio', { file_path: 'demo/stage-4-module-audio.pdf', sort: 28 }),
+      it(seven, 'link', 'Listen: Stage 4 module audio', { url: 'https://drive.google.com/file/d/1bRrm2foVDo1gSBcRQAFwr2wYBal9VyD3/view', sort: 28 }),
       it(seven, 'text', 'Week 6: The Co-Creating Stage (Stage 5)', { body: 'Print two sets of the Stage Five manuscript. Read it or listen on your own (8 minutes), then together (8 minutes). View the video (12 minutes). If you are in the Webinar Accelerator Series, do the third webinar this week. Print the assignment and complete the summary and quiz.\n\n“Something is always occupying your time, we are always doing something. In this stage, you will have realizations of what matters to you most.”', sort: 29 }),
       it(seven, 'video', 'Stage 5 video', { url: 'https://www.youtube.com/watch?v=HxlqcrRdoiU', sort: 6.25 }),
       it(seven, 'file', 'Stage 5 Manuscript (PDF)', { file_path: 'files/7-stages/week-6-stage-5-manuscript.pdf', sort: 30 }),
-      it(seven, 'file', 'Stage 5 Manuscript (audio)', { file_path: 'demo/stage-5-manuscript-audio-.pdf', sort: 31 }),
+      it(seven, 'link', 'Listen: Stage 5 manuscript audio', { url: 'https://drive.google.com/file/d/1vDJcJaea7A4XfdngfpfopL-qVrwkzGbk/view', sort: 31 }),
       it(seven, 'file', 'Stage 5 Summary + Quiz', { file_path: 'files/7-stages/week-6-stage-5-summary-quiz.pdf', sort: 32 }),
       it(seven, 'link', 'Stage 5 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-5', sort: 33 }),
-      it(seven, 'file', 'Stage 5 Module Audio', { file_path: 'demo/stage-5-module-audio.pdf', sort: 34 }),
+      it(seven, 'link', 'Listen: Stage 5 module audio', { url: 'https://drive.google.com/file/d/1yeNgqeHSlA3xz8Xd-AdbqYbTCc8Vl92v/view', sort: 34 }),
       it(seven, 'text', 'Week 7: The Itch & The Awakening (Stages 6 and 7)', { body: 'Print two sets of the Stage Six and Seven manuscript. Read it or listen on your own (10 minutes), then together (10 minutes). View the video (12 minutes). If you are in the Webinar Accelerator Series, do the fourth webinar this week. Print the assignment and complete the summary and quiz.\n\n“Stage six is the internal battleground and stage seven is a new awakening.”', sort: 35 }),
       it(seven, 'video', 'Stages 6 and 7 video', { url: 'https://www.youtube.com/watch?v=nDJu538sKKE', sort: 7.25 }),
       it(seven, 'file', 'Stage 6 and 7 Manuscript (PDF)', { file_path: 'files/7-stages/week-7-stage-6-and-7-manuscript.pdf', sort: 36 }),
-      it(seven, 'file', 'Stage 6 and 7 Manuscript (audio)', { file_path: 'demo/stage-6-and-7-manuscript-audio-.pdf', sort: 37 }),
+      it(seven, 'link', 'Listen: Stage 6 and 7 manuscript audio', { url: 'https://drive.google.com/file/d/1HeaIeMMnos40QXxRsaVNr-eMQc2RIRFb/view', sort: 37 }),
       it(seven, 'file', 'Stage 6 and 7 Summary', { file_path: 'files/7-stages/week-7-stage-6-and-7-summary.pdf', sort: 38 }),
       it(seven, 'link', 'Stage 6 and 7 Assignment (fill it in online)', { url: 'worksheet.html?w=as-stage-6-7', sort: 39 }),
-      it(seven, 'file', 'Stage 6 and 7 Module Audio', { file_path: 'demo/stage-6-and-7-module-audio.pdf', sort: 40 }),
+      it(seven, 'link', 'Listen: Stage 6 and 7 module audio', { url: 'https://drive.google.com/file/d/1cxAsf4ePehFhc4P3aISFnoBbU7LxBsnz/view', sort: 40 }),
       it(seven, 'text', 'Week 8: Completion', { body: 'Print all three worksheets, one copy for each partner. Complete them and send them to Thomas. You may want to review parts of the study program or revisit the webinars. Then book your included private session from the button at the bottom of the page.', sort: 41 }),
       it(seven, 'video', 'Week 8 video', { url: 'https://www.youtube.com/watch?v=ppLrO-j2OMA', sort: 8.25 }),
       it(seven, 'file', 'Foundational Worksheet 1', { file_path: 'files/7-stages/week-8-foundational-worksheet-1.pdf', sort: 42 }),
       it(seven, 'file', 'Foundational Worksheet 2', { file_path: 'files/7-stages/week-8-foundational-worksheet-2.pdf', sort: 43 }),
       it(seven, 'file', 'Foundational Worksheet 3', { file_path: 'files/7-stages/week-8-foundational-worksheet-3.pdf', sort: 44 }),
       it(seven, 'file', 'Week 8 Resources', { file_path: 'files/7-stages/week-8-week-8-resources.pdf', sort: 45 }),
-      it(ritual, 'file', 'The Ritual Book (PDF)', { file_path: 'demo/ritual-book.pdf', sort: 1 }),
+      it(ritual, 'link', 'The Ritual Book (PDF)', { url: 'https://drive.google.com/file/d/11z7tC5b8Nefrn42DcZf5swEcLaHkKImT/view', sort: 1 }),
       it(corner, 'video', 'Coaching Corner, July 24, 2021', { url: 'https://www.youtube.com/watch?v=XnmAtLSsI1o', sort: 1 }),
       it(corner, 'video', 'Coaching Corner, July 17, 2021', { url: 'https://www.youtube.com/watch?v=BbECAcSoMKQ', sort: 2 }),
       it(corner, 'video', 'Coaching Corner, July 10, 2021', { url: 'https://www.youtube.com/watch?v=_MKwKU2Wja0', sort: 3 }),
@@ -136,12 +136,12 @@
     rr('Chapters', "Chapter 8: What We Step Over", [["video","What We Step Over","c__EngTL-nM"],["link","Worksheet: fill it in online","worksheet.html?w=ls-what-we-step-over"]]);
     rr('Chapters', "Chapter 9: True Love", [["video","True Love","80e-izk0nko"],["link","Worksheet: fill it in online","worksheet.html?w=ls-true-love"]]);
     rr('Chapters', "Chapter 10: Protecting the Us", [["video","Protecting the Us","ZhbfTZTdjIU"],["link","Week 10 worksheet A: fill it in online","worksheet.html?w=ls-protecting-us"],["file","Program completion worksheet B (10-week progress)","program-completion-worksheet.pdf"]]);
-    rr('Chapters', 'Chapter 1: Bad Relationship Habits', [['file', 'Chapter 1 manuscript', 'module-1-manuscript.pdf'], ['file', 'Relationship ReFresh Workbook', 'workbook.pdf'], ['link', 'Chapter 1 assignment (fill it in online)', 'worksheet.html?w=as-rr-1']]);
-    rr('Chapters', 'Chapter 2: Your Deepest Desire', [['file', 'Chapter 2 manuscript', 'module-2-manuscript.pdf'], ['link', 'Chapter 2 assignment (fill it in online)', 'worksheet.html?w=as-rr-2']]);
-    rr('Chapters', 'Chapter 3: The Unedited Why', [['link', 'Chapter 3 assignment (fill it in online)', 'worksheet.html?w=as-rr-3']]);
-    rr('Chapters', 'Chapter 4: Ask For What You Want', [['file', 'Chapter 4 manuscript', 'module-4-manuscript.pdf'], ['file', 'Full Moments', 'module-4-full-moments.pdf'], ['link', 'Chapter 4 assignment (fill it in online)', 'worksheet.html?w=as-rr-4']]);
-    rr('Chapters', 'Chapter 5: The Mirror', [['file', 'Chapter 5 manuscript', 'module-5-manuscript.pdf'], ['link', 'Chapter 5 assignment (fill it in online)', 'worksheet.html?w=as-rr-5']]);
-    rr('Chapters', 'Chapter 6: The Feeling Habit', [['file', 'Chapter 6 manuscript', 'module-6-manuscript.pdf'], ['link', 'Chapter 6 assignment (fill it in online)', 'worksheet.html?w=as-rr-6']]);
+    rr('Chapters', 'Chapter 1: Bad Relationship Habits', [['link', 'Listen: Chapter 1 audio', 'https://drive.google.com/file/d/18Gpb-h5r1nmzqx5J873-FNtw4cqvlhFK/view'], ['file', 'Chapter 1 manuscript', 'module-1-manuscript.pdf'], ['file', 'Relationship ReFresh Workbook', 'workbook.pdf'], ['link', 'Chapter 1 assignment (fill it in online)', 'worksheet.html?w=as-rr-1']]);
+    rr('Chapters', 'Chapter 2: Your Deepest Desire', [['link', 'Listen: The WHY podcast', 'https://drive.google.com/file/d/1xPReZbNZbR_QGEZ6imKf1-pY2aLpwinP/view'], ['file', 'Chapter 2 manuscript', 'module-2-manuscript.pdf'], ['link', 'Chapter 2 assignment (fill it in online)', 'worksheet.html?w=as-rr-2']]);
+    rr('Chapters', 'Chapter 3: The Unedited Why', [['link', 'Listen: The Full Moments podcast', 'https://drive.google.com/file/d/1kmemirphQTayuqR2Hx2Wxeq3OnsfJRGZ/view'], ['link', 'Chapter 3 assignment (fill it in online)', 'worksheet.html?w=as-rr-3']]);
+    rr('Chapters', 'Chapter 4: Ask For What You Want', [['link', 'Listen: The Language of Love podcast', 'https://drive.google.com/file/d/1wc1RhoVpT1M4wn0GHDMKoNwBZ5O8IUyQ/view'], ['file', 'Chapter 4 manuscript', 'module-4-manuscript.pdf'], ['file', 'Full Moments', 'module-4-full-moments.pdf'], ['link', 'Chapter 4 assignment (fill it in online)', 'worksheet.html?w=as-rr-4']]);
+    rr('Chapters', 'Chapter 5: The Mirror', [['link', 'Listen: The Trustworthiness podcast', 'https://drive.google.com/file/d/179ddijMeoCmZPIuRGm1LPzJf8t33_pZ0/view'], ['file', 'Chapter 5 manuscript', 'module-5-manuscript.pdf'], ['link', 'Chapter 5 assignment (fill it in online)', 'worksheet.html?w=as-rr-5']]);
+    rr('Chapters', 'Chapter 6: The Feeling Habit', [['link', 'Listen: The Heart podcast', 'https://drive.google.com/file/d/1_oDXYwjW9Ka50_rLsdL0wy44v-F6T4h1/view'], ['file', 'Chapter 6 manuscript', 'module-6-manuscript.pdf'], ['link', 'Chapter 6 assignment (fill it in online)', 'worksheet.html?w=as-rr-6']]);
     rr('Chapters', 'Chapter 7: The Language of Love', [['file', 'Chapter 7 manuscript', 'module-7-manuscript.pdf'], ['file', 'Foundational worksheets', 'module-7-foundational-worksheets.pdf'], ['link', 'Chapter 7 assignment (fill it in online)', 'worksheet.html?w=as-rr-7']]);
     // ---- The Emotional Body Webinar Series (from the old Wix site) ----
     items.push(it(body, 'video', "The Emotional Body", { url: 'https://www.youtube.com/watch?v=LLDFkuRvNBs', body: "Get a clear and deep understanding of yourself and how love works. Be yourself, more often, so you have more peace of mind more often. Allow your partner to be who they really are and who they want to be.", sort: 1, section: '', lesson: 'Webinar 1: ' + "The Emotional Body" }), it(body, 'file', "The Emotional Body (PDF)", { file_path: 'files/emotional-body/1-the-emotional-body.pdf', sort: 2, section: '', lesson: 'Webinar 1: ' + "The Emotional Body" }));
