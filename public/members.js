@@ -60,7 +60,8 @@
     gate.hidden = true; lib.hidden = false;
     programs = j.programs; name = j.name || '';
     if (keep) return;
-    if (programs.length === 1) openProgram(programs[0]); else home();
+    const want = fromHash();
+    if (want) openProgram(want.p, want.key); else if (programs.length === 1) openProgram(programs[0]); else home();
   }
 
   // ---- home: one card per program ----
@@ -132,6 +133,9 @@
       const idx = ls.indexOf(cur);
       if (cur.section) main.append(el('p', 'eyebrow', cur.section));
       main.append(el('h2', 'cv-h', cur.title));
+      const lk = el('button', 'cv-link', 'Copy link to this lesson'); lk.type = 'button';
+      lk.addEventListener('click', async () => { const u = lessonUrl(p, cur); try { await navigator.clipboard.writeText(u); } catch { const t = document.createElement('textarea'); t.value = u; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); } lk.textContent = 'Link copied'; setTimeout(() => { lk.textContent = 'Copy link to this lesson'; }, 2200); });
+      main.append(lk);
       const sheets = cur.items.map(wsId).filter(id => id && window.TK_WORKSHEETS && window.TK_WORKSHEETS[id]);
       const real = cur.items.filter(i => !wsId(i));
       const texts = real.filter(i => i.kind === 'text'), vids = real.filter(i => i.kind === 'video' && ytId(i.url));
@@ -224,10 +228,17 @@
       next.addEventListener('click', () => { cur = ls[idx + 1]; renderAll(); window.scrollTo({ top: wrap.getBoundingClientRect().top + scrollY - 90 }); });
       nav.append(prev, mid, next); main.append(nav);
     }
-    function renderAll() { renderSide(); renderMain(); }
+    function renderAll() { renderSide(); renderMain(); try { history.replaceState(null, '', lessonHash(p, cur)); } catch {} }
     renderAll();
   }
-  function backBtn() { const b = el('button', 'cv-back', '← All programs'); b.type = 'button'; b.addEventListener('click', home); return b; }
+  function backBtn() { const b = el('button', 'cv-back', '← All programs'); b.type = 'button'; b.addEventListener('click', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch {} home(); }); return b; }
+  // a lesson link looks like members.html#lesson=<program id>~<section and lesson title>
+  const lessonHash = (p, l) => '#lesson=' + encodeURIComponent(p.id) + '~' + encodeURIComponent(l.key.replace('\u0000', '|'));
+  const lessonUrl = (p, l) => location.origin + location.pathname + lessonHash(p, l);
+  function fromHash() {
+    const m = location.hash.match(/^#lesson=([^~]+)~(.+)$/); if (!m) return null;
+    try { const pid = decodeURIComponent(m[1]), key = decodeURIComponent(m[2]).replace('|', '\u0000'); const p = programs.find(x => String(x.id) === pid); return p ? { p, key } : null; } catch { return null; }
+  }
 
   if (token) load();
 })();

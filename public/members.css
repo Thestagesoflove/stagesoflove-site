@@ -117,3 +117,6 @@
   .cv-main .ws-who{grid-template-columns:1fr}
 }
 @media (min-width:861px){.cv-wback{display:none!important}.cv-wcards{display:none!important}}
+.cv-link{display:inline-block;margin:-.5rem 0 1.25rem;padding:0;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;opacity:.7;font:inherit;font-size:.85rem;cursor:pointer}
+.cv-link:hover,.cv-link:focus-visible{opacity:1}
+@media print{.cv-link{display:none}}
