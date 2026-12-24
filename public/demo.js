@@ -3,7 +3,7 @@
    Nothing is sent anywhere. To use real services later, set window.TK_DEMO = false before this file loads. */
 (() => {
   if (window.TK_DEMO === false) return;
-  const KEY = 'tk_demo_db_v20';
+  const KEY = 'tk_demo_db_v21';
   const uid = () => 'id' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const iso = (d = 0) => new Date(Date.now() - d * 864e5).toISOString();
 
@@ -13,12 +13,12 @@
     const heart = P('The Heart Path Webinar', 'A four-part webinar series. Watch each part, then complete its reflection worksheet.', 1);
     const body = P('The Emotional Body Webinar Series', 'A series of recorded webinars.', 6);
     const ls = P('Love Sparks Webinars', 'Seventeen short webinars from Thomas\u2019s book Love Sparks. Watch each one, then fill in its reflection worksheet right here.', 4);
-    const pfl = P('Partners for Life', 'Have a binder ready. Print the 27-page workbook, one for each person. Watch the webinars in order, one week apart, then book your private one-on-one session.', 2);
+    const pfl = P('Partners for Life', 'Print the 27-page workbook, one for each person. Watch the two webinars, then book your appointment.', 2);
     const seven = P('The 7 Stages of Love Training Program', 'An eight-week program: explore the seven stages of love as a framework for understanding yourself and your relationship. About one hour a week, together.', 5);
     const ritual = P('The Ritual Book', 'Your guide to creating rituals together.', 7);
     const tune = P('The Couples Tune Up', 'Short video lessons for the two of you. Start with the introduction.', 8);
     const corner = P('The Couples Coaching Corner', 'Recordings of the live Thursday sessions, 5:30 to 6:00 PM Pacific.', 9);
-    const ref = P('Relationship ReFresh', 'Your 90-day program. Ten chapters, with a manuscript and assignment for the first seven, plus fillable reflection worksheets.', 3);
+    const ref = P('Relationship ReFresh', 'Your 90-day program. Ten chapters, each with a short webinar and a reflection worksheet.', 3);
     const it = (p, kind, title, o = {}) => ({ id: uid(), program_id: p.id, kind, title, body: '', url: '', file_path: '', ...o });
     const items = [
       it(tune, 'video', 'Introduction and Welcome (Watch First)', { url: 'https://www.youtube.com/watch?v=nFIga8Phnws', sort: 1 }),
@@ -41,11 +41,11 @@
       it(heart, 'link', 'Part 3 worksheet: fill it in online', { url: 'worksheet.html?w=heart-path-3', sort: 6 }),
       it(heart, 'video', 'The Heart Path, part four', { url: 'https://www.youtube.com/watch?v=IzNSTyfLhmM', sort: 7 }),
       it(heart, 'link', 'Part 4 worksheet: fill it in online', { url: 'worksheet.html?w=heart-path-4', sort: 8 }),
-      it(pfl, 'text', 'Before you begin', { body: 'Have a binder available. Print the 27-page workbook, one for each person in the couple. Watch the Partners for Life webinars in order, one week apart. After each webinar, book your private one-on-one session if it is not already scheduled.', sort: 1 }),
-      it(pfl, 'file', 'Partners for Life Workbook (27 pages)', { file_path: 'files/partners-for-life/workbook.pdf', sort: 2 }),
-      it(pfl, 'file', 'Partners for Life Manuscript', { file_path: 'files/partners-for-life/manuscript.pdf', sort: 3 }),
-      it(pfl, 'link', 'Partners for Life Assignment (fill it in online)', { url: 'worksheet.html?w=as-pfl-1', sort: 4 }),
-      it(pfl, 'file', 'Assessment Questions for Couples', { file_path: 'files/partners-for-life/assessment-questions-for-couples.pdf', sort: 5 }),
+      it(pfl, "text", "Before you begin", { body: "Print the 27-page workbook, one for each person in the couple.\nWatch “Partners for Life, Part One” (the webinar) and the short Visualization webinar.\nWhen you have finished the webinars, book your appointment if you have not already.", sort: 1 }),
+      it(pfl, "video", "Partners for Life, Part One webinar", { url: "https://www.youtube.com/watch?v=WAtHZMsqpWg", sort: 2 }),
+      it(pfl, "video", "Partners for Life Visualization webinar", { url: "https://www.youtube.com/watch?v=gKuR_PLfx-M", sort: 3 }),
+      it(pfl, "file", "Partners for Life workbook (27 pages)", { file_path: "files/partners-for-life/workbook.pdf", sort: 4 }),
+      it(pfl, "link", "Book your appointment", { url: "https://thestagesoflove.as.me/schedule/198edafd/?calendarIds=4683026", sort: 5 }),
       it(seven, 'text', 'Week 1: Get Started', { body: '1. Complete the “Getting Started” video.\n2. Download and print the 3 worksheets, one copy for each partner.\n3. Fill in the 3 foundational worksheets in the Worksheets tab (each partner), or print them from Resources, and email your answers to Thomas@TheStagesofLove.com.\n4. Download and print the Ritual Book and develop two new rituals for you and your partner.', sort: 1 }),
       it(seven, 'video', 'Getting Started video (5 min)', { url: 'https://www.youtube.com/watch?v=GZoK2W2ibvA', sort: 1.25 }),
       it(seven, 'file', 'Foundational Worksheet 1', { file_path: 'files/7-stages/week-1-foundational-worksheet-1.pdf', sort: 2 }),
@@ -116,7 +116,6 @@
       it(corner, 'video', 'Coaching Corner, April 17, 2021', { url: 'https://www.youtube.com/watch?v=5GBQXiQSHuA', sort: 14 }),
       it(corner, 'video', 'Coaching Corner, April 10, 2021', { url: 'https://www.youtube.com/watch?v=v61ajGKIoJo', sort: 15 }),
       it(corner, 'video', 'Coaching Corner, April 3, 2021', { url: 'https://www.youtube.com/watch?v=84pa3cMnBHI', sort: 16 }),
-      it(ref, 'text', 'Welcome', { body: 'Plan on about 45 to 90 minutes a week outside your sessions. Each chapter has a video, and most have a manuscript to read and an assignment. The reflection worksheets are fillable right here.', sort: 1, section: '', lesson: 'Start here' }),
     ];
     // ---- Love Sparks webinars: video + fillable worksheet, in Thomas's order ----
     [['Trust', 'PoIRzuGMoyY', 'ls-trust'], ['Conscious Commitment', '1cGU3CVLnbA', 'ls-conscious-commitment'], ['Bad Relationship Habits', 'K9vahGHK4Z4', 'ls-bad-habits'], ['Underneath Our Stories', 'zrf6OZRG6Ws', 'ls-underneath-stories'], ['The Resentful Yes', 'estzssgpXjU', 'ls-resentful-yes'], ['The Power Pause', 'MTJQxp0r8Wo', 'ls-power-pause'], ['Protecting the Us', 'ZhbfTZTdjIU', 'ls-protecting-us'], ['True Love', '80e-izk0nko', 'ls-true-love'], ['The Language of Love', '6gUIfNYHjDw', 'ls-language-of-love'], ['The Feeling Habit', 'E0h1dcGzOcg', 'ls-feeling-habit'], ['Ask for What You Want', 'b7ZZ1mIhufM', 'ls-ask-for-what-you-want'], ['Why', 'vqHQ-PSDXMo', 'ls-why'], ['What We Step Over', 'c__EngTL-nM', 'ls-what-we-step-over'], ['The Do-Over Game', '_2RbqDVYSoM', 'ls-do-over-game'], ['Your Deepest Desire', '0_2H3XaLjt0', 'ls-deepest-desire'], ['The Mirror', 'ZBSy7bf9xDI', 'ls-the-mirror'], ['What They No Longer Tell You', 'RcmdmJU_jYA', 'ls-why-they-no-longer-tell-you']].forEach(([t, v, w], n) => {
@@ -124,24 +123,17 @@
     });
     // ---- Relationship ReFresh: ten chapters ----
     const RR = 'files/relationship-refresh/';
-    const rr = (section, lesson, list) => list.forEach(([kind, title, v], k) => items.push(it(ref, kind, title, { ...(kind === 'file' ? { file_path: RR + v } : kind === 'link' ? { url: v } : kind === 'video' ? { url: 'https://www.youtube.com/watch?v=' + v } : {}), sort: 10 + items.length, section, lesson })));
-    rr('Chapters', "Chapter 1: Bad Relationship Habits", [["video","Partners for Life, Part One webinar","WAtHZMsqpWg"],["video","Visualization webinar","gKuR_PLfx-M"],["file","Partners for Life workbook (27 pages)","../partners-for-life/workbook.pdf"],["link","Worksheet: fill it in online","worksheet.html?w=ls-bad-habits"],["link","Worksheet: fill it in online","worksheet.html?w=ls-do-over-game"]]);
-    rr('Chapters', "Chapter 2: Your Deepest Desire", [["video","Your Deepest Desire","VJ8xt7L7ef4"],["link","Worksheet: fill it in online","worksheet.html?w=ls-deepest-desire"]]);
-    rr('Chapters', "Chapter 3: The Unedited Why", [["video","The Unedited Why","79dHW37FPLE"],["link","Worksheet: fill it in online","worksheet.html?w=ls-why"]]);
-    rr('Chapters', "Chapter 4: Ask For What You Want", [["video","Ask For What You Want","b7ZZ1mIhufM"],["link","Worksheet: fill it in online","worksheet.html?w=ls-ask-for-what-you-want"]]);
-    rr('Chapters', "Chapter 5: The Mirror", [["video","The Mirror","ZBSy7bf9xDI"],["link","Worksheet: fill it in online","worksheet.html?w=ls-the-mirror"],["file","The Mirror manuscript","chapter-5-manuscript.pdf"]]);
-    rr('Chapters', "Chapter 6: The Feeling Habit", [["video","The Feeling Habit","E0h1dcGzOcg"],["link","Worksheet: fill it in online","worksheet.html?w=ls-feeling-habit"]]);
-    rr('Chapters', "Chapter 7: The Language of Love", [["video","The Language of Love","6gUIfNYHjDw"],["link","Worksheet: fill it in online","worksheet.html?w=ls-language-of-love"],["file","The Language of Love participant workbook","language-of-love-workbook.pdf"]]);
-    rr('Chapters', "Chapter 8: What We Step Over", [["video","What We Step Over","c__EngTL-nM"],["link","Worksheet: fill it in online","worksheet.html?w=ls-what-we-step-over"]]);
+    const rr = (section, lesson, list) => list.forEach(([kind, title, v], k) => items.push(it(ref, kind, title, { ...(kind === 'file' ? { file_path: RR + v } : kind === 'link' ? { url: v } : kind === 'text' ? { body: v } : kind === 'video' ? { url: 'https://www.youtube.com/watch?v=' + v } : {}), sort: 10 + items.length, section, lesson })));
+    rr('Chapters', "Chapter 1: Bad Relationship Habits", [["text","Instructions","Print the 27-page workbook, one for each person in the couple.\nWatch “Partners for Life, Part One” (the webinar) and the short Visualization webinar.\nWhen you have finished the webinars, book your appointment if you have not already."],["video","Partners for Life, Part One webinar","WAtHZMsqpWg"],["video","Partners for Life Visualization webinar","gKuR_PLfx-M"],["file","Partners for Life workbook (27 pages)","../partners-for-life/workbook.pdf"],["link","Book your appointment","https://thestagesoflove.as.me/schedule/198edafd/?calendarIds=4683026"]]);
+    rr('Chapters', "Chapter 2: Your Deepest Desire", [["text","Instructions","Continue using the worksheets printed from Week One."],["video","Your Deepest Desire","VJ8xt7L7ef4"]]);
+    rr('Chapters', "Chapter 3: The Unedited Why", [["text","Instructions","Continue using the worksheets printed from Week One."],["video","The Unedited Why","79dHW37FPLE"]]);
+    rr('Chapters', "Chapter 4: Ask For What You Want", [["text","Instructions","Download the worksheet for two."],["video","Ask For What You Want","b7ZZ1mIhufM"],["link","Worksheet: fill it in online","worksheet.html?w=ls-ask-for-what-you-want"]]);
+    rr('Chapters', "Chapter 5: The Mirror", [["text","Instructions","Watch the Mirror webinar and print the worksheet for two.\nDecide who will plan the first date. Use the Date Night Project link below to create a date."],["video","The Mirror","ZBSy7bf9xDI"],["link","Worksheet: fill it in online","worksheet.html?w=ls-the-mirror"],["link","The Date Night Project","datenight-play.html"]]);
+    rr('Chapters', "Chapter 6: The Feeling Habit", [["text","Instructions","Print the worksheet for two.\nWatch the Feeling Habit webinar."],["video","The Feeling Habit","E0h1dcGzOcg"],["link","Worksheet: fill it in online","worksheet.html?w=ls-feeling-habit"]]);
+    rr('Chapters', "Chapter 7: The Language of Love", [["text","Instructions","Print the reflection worksheet, one for each person in the couple."],["video","The Language of Love","6gUIfNYHjDw"],["link","Worksheet: fill it in online","worksheet.html?w=ls-language-of-love"],["file","The Language of Love participant workbook","language-of-love-workbook.pdf"],["file","The Language of Love podcast (20 min, mp3)","chapter-7-podcast.mp3"]]);
+    rr('Chapters', "Chapter 8: What We Step Over", [["text","Instructions","Print the worksheet for two.\nWatch the What We Step Over webinar."],["video","What We Step Over","c__EngTL-nM"],["link","Worksheet: fill it in online","worksheet.html?w=ls-what-we-step-over"]]);
     rr('Chapters', "Chapter 9: True Love", [["video","True Love","80e-izk0nko"],["link","Worksheet: fill it in online","worksheet.html?w=ls-true-love"]]);
-    rr('Chapters', "Chapter 10: Protecting the Us", [["video","Protecting the Us","ZhbfTZTdjIU"],["link","Week 10 worksheet A: fill it in online","worksheet.html?w=ls-protecting-us"],["file","Program completion worksheet B (10-week progress)","program-completion-worksheet.pdf"]]);
-    rr('Chapters', 'Chapter 1: Bad Relationship Habits', [['link', 'Listen: Chapter 1 audio', 'https://drive.google.com/file/d/18Gpb-h5r1nmzqx5J873-FNtw4cqvlhFK/view'], ['file', 'Chapter 1 manuscript', 'module-1-manuscript.pdf'], ['file', 'Relationship ReFresh Workbook', 'workbook.pdf'], ['link', 'Chapter 1 assignment (fill it in online)', 'worksheet.html?w=as-rr-1']]);
-    rr('Chapters', 'Chapter 2: Your Deepest Desire', [['link', 'Listen: The WHY podcast', 'https://drive.google.com/file/d/1xPReZbNZbR_QGEZ6imKf1-pY2aLpwinP/view'], ['file', 'Chapter 2 manuscript', 'module-2-manuscript.pdf'], ['link', 'Chapter 2 assignment (fill it in online)', 'worksheet.html?w=as-rr-2']]);
-    rr('Chapters', 'Chapter 3: The Unedited Why', [['link', 'Listen: The Full Moments podcast', 'https://drive.google.com/file/d/1kmemirphQTayuqR2Hx2Wxeq3OnsfJRGZ/view'], ['link', 'Chapter 3 assignment (fill it in online)', 'worksheet.html?w=as-rr-3']]);
-    rr('Chapters', 'Chapter 4: Ask For What You Want', [['link', 'Listen: The Language of Love podcast', 'https://drive.google.com/file/d/1wc1RhoVpT1M4wn0GHDMKoNwBZ5O8IUyQ/view'], ['file', 'Chapter 4 manuscript', 'module-4-manuscript.pdf'], ['file', 'Full Moments', 'module-4-full-moments.pdf'], ['link', 'Chapter 4 assignment (fill it in online)', 'worksheet.html?w=as-rr-4']]);
-    rr('Chapters', 'Chapter 5: The Mirror', [['link', 'Listen: The Trustworthiness podcast', 'https://drive.google.com/file/d/179ddijMeoCmZPIuRGm1LPzJf8t33_pZ0/view'], ['file', 'Chapter 5 manuscript', 'module-5-manuscript.pdf'], ['link', 'Chapter 5 assignment (fill it in online)', 'worksheet.html?w=as-rr-5']]);
-    rr('Chapters', 'Chapter 6: The Feeling Habit', [['link', 'Listen: The Heart podcast', 'https://drive.google.com/file/d/1_oDXYwjW9Ka50_rLsdL0wy44v-F6T4h1/view'], ['file', 'Chapter 6 manuscript', 'module-6-manuscript.pdf'], ['link', 'Chapter 6 assignment (fill it in online)', 'worksheet.html?w=as-rr-6']]);
-    rr('Chapters', 'Chapter 7: The Language of Love', [['file', 'Chapter 7 manuscript', 'module-7-manuscript.pdf'], ['file', 'Foundational worksheets', 'module-7-foundational-worksheets.pdf'], ['link', 'Chapter 7 assignment (fill it in online)', 'worksheet.html?w=as-rr-7']]);
+    rr('Chapters', "Chapter 10: Protecting the Us", [["text","Instructions","Watch the Protecting the Us webinar.\nPrint the reflection worksheets for two. There are two: one is for this lesson only, and the second is for the entire program. Do them both after finishing the webinar."],["video","Protecting the Us","ZhbfTZTdjIU"],["link","Week 10 worksheet A: fill it in online","worksheet.html?w=ls-protecting-us"],["file","Program completion worksheet B (10-week progress)","program-completion-worksheet.pdf"]]);
     // ---- The Emotional Body Webinar Series (from the old Wix site) ----
     items.push(it(body, 'video', "The Emotional Body", { url: 'https://www.youtube.com/watch?v=LLDFkuRvNBs', body: "Get a clear and deep understanding of yourself and how love works. Be yourself, more often, so you have more peace of mind more often. Allow your partner to be who they really are and who they want to be.", sort: 1, section: '', lesson: 'Webinar 1: ' + "The Emotional Body" }), it(body, 'file', "The Emotional Body (PDF)", { file_path: 'files/emotional-body/1-the-emotional-body.pdf', sort: 2, section: '', lesson: 'Webinar 1: ' + "The Emotional Body" }));
     items.push(it(body, 'video', "The Theme of Your Life", { url: 'https://www.youtube.com/watch?v=JeA4oQa8f4Y', body: "Learn how relationships actually work. Uncover the biggest secret about how you relate to yourself and your partner, and have life and relationships exactly the way you want them to be.", sort: 4, section: '', lesson: 'Webinar 2: ' + "The Theme of Your Life" }), it(body, 'file', "The Theme of Your Life (PDF)", { file_path: 'files/emotional-body/2-the-theme-of-your-life.pdf', sort: 5, section: '', lesson: 'Webinar 2: ' + "The Theme of Your Life" }));

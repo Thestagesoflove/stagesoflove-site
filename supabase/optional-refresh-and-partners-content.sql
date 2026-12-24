@@ -1,95 +1,57 @@
--- OPTIONAL, run later: the Relationship ReFresh and Partners for Life content (chapters, worksheets, workbooks, podcasts).
+-- OPTIONAL, run later: Relationship ReFresh and Partners for Life, matching Thomas's Wix program as of Dec 12 (10 chapters; Partners for Life is Chapter 1).
 -- Thomas said these two programs are not up to date yet, so they are NOT in thomas-library-seed.sql.
--- When he has finished updating them, edit the wording in the admin page after running this, or skip it and add his new content there instead.
--- Run once, after thomas-library-seed.sql.
+-- Run once, after thomas-library-seed.sql. Afterwards, edit wording in the admin page.
 begin;
 insert into items (program_id, kind, title, body, section, lesson, url, file_path, sort)
 select (select id from programs where title = $q$Relationship ReFresh$q$ limit 1), v.* from (values
-  ($q$text$q$, $q$Welcome$q$, $q$Plan on about 45 to 90 minutes a week outside your sessions. Each chapter has a video, and most have a manuscript to read and an assignment. The reflection worksheets are fillable right here.$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$$q$, 1),
+  ($q$text$q$, $q$Instructions$q$, $q$Print the 27-page workbook, one for each person in the couple.
+Watch “Partners for Life, Part One” (the webinar) and the short Visualization webinar.
+When you have finished the webinars, book your appointment if you have not already.$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$$q$, 1),
   ($q$video$q$, $q$Partners for Life, Part One webinar$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$https://www.youtube.com/watch?v=WAtHZMsqpWg$q$, $q$$q$, 2),
-  ($q$video$q$, $q$Visualization webinar$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$https://www.youtube.com/watch?v=gKuR_PLfx-M$q$, $q$$q$, 3),
-  ($q$file$q$, $q$Partners for Life workbook (27 pages)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$files/relationship-refresh/../partners-for-life/workbook.pdf$q$, 4),
-  ($q$link$q$, $q$Partners for Life Workbook (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$worksheet.html?w=pfl-workbook$q$, $q$$q$, 5),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$worksheet.html?w=ls-bad-habits$q$, $q$$q$, 6),
-  ($q$file$q$, $q$Spot the Habit (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$files/webinars/bad-relationship-habits.pdf$q$, 7),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$worksheet.html?w=ls-do-over-game$q$, $q$$q$, 8),
-  ($q$file$q$, $q$The Do-Over Game (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$files/webinars/do-over-game.pdf$q$, 9),
-  ($q$video$q$, $q$Your Deepest Desire$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$https://www.youtube.com/watch?v=VJ8xt7L7ef4$q$, $q$$q$, 10),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$worksheet.html?w=ls-deepest-desire$q$, $q$$q$, 11),
-  ($q$file$q$, $q$Your Deepest Desire (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$$q$, $q$files/webinars/your-deepest-desire.pdf$q$, 12),
-  ($q$video$q$, $q$The Unedited Why$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$https://www.youtube.com/watch?v=79dHW37FPLE$q$, $q$$q$, 13),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$worksheet.html?w=ls-why$q$, $q$$q$, 14),
-  ($q$file$q$, $q$Your Real Why (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$$q$, $q$files/webinars/why.pdf$q$, 15),
-  ($q$video$q$, $q$Ask For What You Want$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$https://www.youtube.com/watch?v=b7ZZ1mIhufM$q$, $q$$q$, 16),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$worksheet.html?w=ls-ask-for-what-you-want$q$, $q$$q$, 17),
-  ($q$file$q$, $q$Ask for What You Want (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$$q$, $q$files/webinars/ask-for-what-you-want.pdf$q$, 18),
-  ($q$video$q$, $q$The Mirror$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$https://www.youtube.com/watch?v=ZBSy7bf9xDI$q$, $q$$q$, 19),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$worksheet.html?w=ls-the-mirror$q$, $q$$q$, 20),
-  ($q$file$q$, $q$The Mirror (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$$q$, $q$files/webinars/the-mirror.pdf$q$, 21),
-  ($q$file$q$, $q$The Mirror manuscript$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$$q$, $q$files/relationship-refresh/chapter-5-manuscript.pdf$q$, 22),
-  ($q$video$q$, $q$The Feeling Habit$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$https://www.youtube.com/watch?v=E0h1dcGzOcg$q$, $q$$q$, 23),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$worksheet.html?w=ls-feeling-habit$q$, $q$$q$, 24),
-  ($q$file$q$, $q$The Feeling Habit, part A (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$$q$, $q$files/webinars/the-feeling-habit-a.pdf$q$, 25),
-  ($q$file$q$, $q$The Feeling Habit, part B (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$$q$, $q$files/webinars/the-feeling-habit-b.pdf$q$, 26),
-  ($q$video$q$, $q$The Language of Love$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$https://www.youtube.com/watch?v=6gUIfNYHjDw$q$, $q$$q$, 27),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$worksheet.html?w=ls-language-of-love$q$, $q$$q$, 28),
-  ($q$file$q$, $q$The Language of Love (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$files/webinars/the-language-of-love.pdf$q$, 29),
-  ($q$file$q$, $q$The Language of Love participant workbook$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$files/relationship-refresh/language-of-love-workbook.pdf$q$, 30),
-  ($q$video$q$, $q$What We Step Over$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 8: What We Step Over$q$, $q$https://www.youtube.com/watch?v=c__EngTL-nM$q$, $q$$q$, 31),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 8: What We Step Over$q$, $q$worksheet.html?w=ls-what-we-step-over$q$, $q$$q$, 32),
-  ($q$file$q$, $q$What We Step Over (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 8: What We Step Over$q$, $q$$q$, $q$files/webinars/what-we-step-over.pdf$q$, 33),
-  ($q$video$q$, $q$True Love$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 9: True Love$q$, $q$https://www.youtube.com/watch?v=80e-izk0nko$q$, $q$$q$, 34),
-  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 9: True Love$q$, $q$worksheet.html?w=ls-true-love$q$, $q$$q$, 35),
-  ($q$file$q$, $q$True Love (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 9: True Love$q$, $q$$q$, $q$files/webinars/true-love.pdf$q$, 36),
-  ($q$video$q$, $q$Protecting the Us$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$https://www.youtube.com/watch?v=ZhbfTZTdjIU$q$, $q$$q$, 37),
-  ($q$link$q$, $q$Week 10 worksheet A: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$worksheet.html?w=ls-protecting-us$q$, $q$$q$, 38),
-  ($q$file$q$, $q$Protecting the Us (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$$q$, $q$files/webinars/protecting-the-us.pdf$q$, 39),
-  ($q$file$q$, $q$Program completion worksheet B (10-week progress)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$$q$, $q$files/relationship-refresh/program-completion-worksheet.pdf$q$, 40),
-  ($q$link$q$, $q$Program completion Worksheet B (10-week progress) (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$worksheet.html?w=rr-completion-b$q$, $q$$q$, 41),
-  ($q$link$q$, $q$Listen: Chapter 1 audio$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$https://drive.google.com/file/d/18Gpb-h5r1nmzqx5J873-FNtw4cqvlhFK/view$q$, $q$$q$, 42),
-  ($q$file$q$, $q$Chapter 1 manuscript$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$files/relationship-refresh/module-1-manuscript.pdf$q$, 43),
-  ($q$file$q$, $q$Relationship ReFresh Workbook$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$files/relationship-refresh/workbook.pdf$q$, 44),
-  ($q$link$q$, $q$Chapter 1 assignment (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$worksheet.html?w=as-rr-1$q$, $q$$q$, 45),
-  ($q$file$q$, $q$Chapter 1 Assignment (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$files/relationship-refresh/module-1-assignment.pdf$q$, 46),
-  ($q$link$q$, $q$Listen: The WHY podcast$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$https://drive.google.com/file/d/1xPReZbNZbR_QGEZ6imKf1-pY2aLpwinP/view$q$, $q$$q$, 47),
-  ($q$file$q$, $q$Chapter 2 manuscript$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$$q$, $q$files/relationship-refresh/module-2-manuscript.pdf$q$, 48),
-  ($q$link$q$, $q$Chapter 2 assignment (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$worksheet.html?w=as-rr-2$q$, $q$$q$, 49),
-  ($q$file$q$, $q$Chapter 2 Assignment (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$$q$, $q$files/relationship-refresh/module-2-assignment.pdf$q$, 50),
-  ($q$link$q$, $q$Listen: The Full Moments podcast$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$https://drive.google.com/file/d/1kmemirphQTayuqR2Hx2Wxeq3OnsfJRGZ/view$q$, $q$$q$, 51),
-  ($q$link$q$, $q$Chapter 3 assignment (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$worksheet.html?w=as-rr-3$q$, $q$$q$, 52),
-  ($q$file$q$, $q$Chapter 3 Assignment (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$$q$, $q$files/relationship-refresh/module-3-assignment.pdf$q$, 53),
-  ($q$link$q$, $q$Listen: The Language of Love podcast$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$https://drive.google.com/file/d/1wc1RhoVpT1M4wn0GHDMKoNwBZ5O8IUyQ/view$q$, $q$$q$, 54),
-  ($q$file$q$, $q$Chapter 4 manuscript$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$$q$, $q$files/relationship-refresh/module-4-manuscript.pdf$q$, 55),
-  ($q$file$q$, $q$Full Moments$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$$q$, $q$files/relationship-refresh/module-4-full-moments.pdf$q$, 56),
-  ($q$link$q$, $q$Chapter 4 assignment (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$worksheet.html?w=as-rr-4$q$, $q$$q$, 57),
-  ($q$file$q$, $q$Chapter 4 Assignment (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$$q$, $q$files/relationship-refresh/module-4-assignment.pdf$q$, 58),
-  ($q$link$q$, $q$Listen: The Trustworthiness podcast$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$https://drive.google.com/file/d/179ddijMeoCmZPIuRGm1LPzJf8t33_pZ0/view$q$, $q$$q$, 59),
-  ($q$file$q$, $q$Chapter 5 manuscript$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$$q$, $q$files/relationship-refresh/module-5-manuscript.pdf$q$, 60)
-) as v(kind, title, body, section, lesson, url, file_path, sort);
-insert into items (program_id, kind, title, body, section, lesson, url, file_path, sort)
-select (select id from programs where title = $q$Relationship ReFresh$q$ limit 1), v.* from (values
-  ($q$link$q$, $q$Chapter 5 assignment (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$worksheet.html?w=as-rr-5$q$, $q$$q$, 61),
-  ($q$file$q$, $q$Chapter 5 Assignment (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$$q$, $q$files/relationship-refresh/module-5-assignment.pdf$q$, 62),
-  ($q$link$q$, $q$Listen: The Heart podcast$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$https://drive.google.com/file/d/1_oDXYwjW9Ka50_rLsdL0wy44v-F6T4h1/view$q$, $q$$q$, 63),
-  ($q$file$q$, $q$Chapter 6 manuscript$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$$q$, $q$files/relationship-refresh/module-6-manuscript.pdf$q$, 64),
-  ($q$link$q$, $q$Chapter 6 assignment (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$worksheet.html?w=as-rr-6$q$, $q$$q$, 65),
-  ($q$file$q$, $q$Chapter 6 Assignment (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$$q$, $q$files/relationship-refresh/module-6-assignment.pdf$q$, 66),
-  ($q$file$q$, $q$Chapter 7 manuscript$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$files/relationship-refresh/module-7-manuscript.pdf$q$, 67),
-  ($q$file$q$, $q$Foundational worksheets$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$files/relationship-refresh/module-7-foundational-worksheets.pdf$q$, 68),
-  ($q$link$q$, $q$Foundational Worksheet 1 (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$worksheet.html?w=fw-1$q$, $q$$q$, 69),
-  ($q$link$q$, $q$Foundational Worksheet 2 (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$worksheet.html?w=fw-2$q$, $q$$q$, 70),
-  ($q$link$q$, $q$Foundational Worksheet 3 (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$worksheet.html?w=fw-3$q$, $q$$q$, 71),
-  ($q$link$q$, $q$Chapter 7 assignment (fill it in online)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$worksheet.html?w=as-rr-7$q$, $q$$q$, 72),
-  ($q$file$q$, $q$Chapter 7 Assignment (printable PDF)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$files/relationship-refresh/module-7-assignment.pdf$q$, 73)
+  ($q$video$q$, $q$Partners for Life Visualization webinar$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$https://www.youtube.com/watch?v=gKuR_PLfx-M$q$, $q$$q$, 3),
+  ($q$file$q$, $q$Partners for Life workbook (27 pages)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$$q$, $q$files/partners-for-life/workbook.pdf$q$, 4),
+  ($q$link$q$, $q$Book your appointment$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 1: Bad Relationship Habits$q$, $q$https://thestagesoflove.as.me/schedule/198edafd/?calendarIds=4683026$q$, $q$$q$, 5),
+  ($q$text$q$, $q$Instructions$q$, $q$Continue using the worksheets printed from Week One.$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$$q$, $q$$q$, 6),
+  ($q$video$q$, $q$Your Deepest Desire$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 2: Your Deepest Desire$q$, $q$https://www.youtube.com/watch?v=VJ8xt7L7ef4$q$, $q$$q$, 7),
+  ($q$text$q$, $q$Instructions$q$, $q$Continue using the worksheets printed from Week One.$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$$q$, $q$$q$, 8),
+  ($q$video$q$, $q$The Unedited Why$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 3: The Unedited Why$q$, $q$https://www.youtube.com/watch?v=79dHW37FPLE$q$, $q$$q$, 9),
+  ($q$text$q$, $q$Instructions$q$, $q$Download the worksheet for two.$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$$q$, $q$$q$, 10),
+  ($q$video$q$, $q$Ask For What You Want$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$https://www.youtube.com/watch?v=b7ZZ1mIhufM$q$, $q$$q$, 11),
+  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 4: Ask For What You Want$q$, $q$worksheet.html?w=ls-ask-for-what-you-want$q$, $q$$q$, 12),
+  ($q$text$q$, $q$Instructions$q$, $q$Watch the Mirror webinar and print the worksheet for two.
+Decide who will plan the first date. Use the Date Night Project link below to create a date.$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$$q$, $q$$q$, 13),
+  ($q$video$q$, $q$The Mirror$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$https://www.youtube.com/watch?v=ZBSy7bf9xDI$q$, $q$$q$, 14),
+  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$worksheet.html?w=ls-the-mirror$q$, $q$$q$, 15),
+  ($q$link$q$, $q$The Date Night Project$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 5: The Mirror$q$, $q$datenight-play.html$q$, $q$$q$, 16),
+  ($q$text$q$, $q$Instructions$q$, $q$Print the worksheet for two.
+Watch the Feeling Habit webinar.$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$$q$, $q$$q$, 17),
+  ($q$video$q$, $q$The Feeling Habit$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$https://www.youtube.com/watch?v=E0h1dcGzOcg$q$, $q$$q$, 18),
+  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 6: The Feeling Habit$q$, $q$worksheet.html?w=ls-feeling-habit$q$, $q$$q$, 19),
+  ($q$text$q$, $q$Instructions$q$, $q$Print the reflection worksheet, one for each person in the couple.$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$$q$, 20),
+  ($q$video$q$, $q$The Language of Love$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$https://www.youtube.com/watch?v=6gUIfNYHjDw$q$, $q$$q$, 21),
+  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$worksheet.html?w=ls-language-of-love$q$, $q$$q$, 22),
+  ($q$file$q$, $q$The Language of Love participant workbook$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$files/relationship-refresh/language-of-love-workbook.pdf$q$, 23),
+  ($q$file$q$, $q$The Language of Love podcast (20 min, mp3)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 7: The Language of Love$q$, $q$$q$, $q$files/relationship-refresh/chapter-7-podcast.mp3$q$, 24),
+  ($q$text$q$, $q$Instructions$q$, $q$Print the worksheet for two.
+Watch the What We Step Over webinar.$q$, $q$Chapters$q$, $q$Chapter 8: What We Step Over$q$, $q$$q$, $q$$q$, 25),
+  ($q$video$q$, $q$What We Step Over$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 8: What We Step Over$q$, $q$https://www.youtube.com/watch?v=c__EngTL-nM$q$, $q$$q$, 26),
+  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 8: What We Step Over$q$, $q$worksheet.html?w=ls-what-we-step-over$q$, $q$$q$, 27),
+  ($q$video$q$, $q$True Love$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 9: True Love$q$, $q$https://www.youtube.com/watch?v=80e-izk0nko$q$, $q$$q$, 28),
+  ($q$link$q$, $q$Worksheet: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 9: True Love$q$, $q$worksheet.html?w=ls-true-love$q$, $q$$q$, 29),
+  ($q$text$q$, $q$Instructions$q$, $q$Watch the Protecting the Us webinar.
+Print the reflection worksheets for two. There are two: one is for this lesson only, and the second is for the entire program. Do them both after finishing the webinar.$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$$q$, $q$$q$, 30),
+  ($q$video$q$, $q$Protecting the Us$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$https://www.youtube.com/watch?v=ZhbfTZTdjIU$q$, $q$$q$, 31),
+  ($q$link$q$, $q$Week 10 worksheet A: fill it in online$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$worksheet.html?w=ls-protecting-us$q$, $q$$q$, 32),
+  ($q$file$q$, $q$Program completion worksheet B (10-week progress)$q$, $q$$q$, $q$Chapters$q$, $q$Chapter 10: Protecting the Us$q$, $q$$q$, $q$files/relationship-refresh/program-completion-worksheet.pdf$q$, 33)
 ) as v(kind, title, body, section, lesson, url, file_path, sort);
 insert into items (program_id, kind, title, body, section, lesson, url, file_path, sort)
 select (select id from programs where title = $q$Partners for Life$q$ limit 1), v.* from (values
-  ($q$text$q$, $q$Before you begin$q$, $q$Have a binder available. Print the 27-page workbook, one for each person in the couple. Watch the Partners for Life webinars in order, one week apart. After each webinar, book your private one-on-one session if it is not already scheduled.$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$$q$, 1),
-  ($q$file$q$, $q$Partners for Life Workbook (27 pages)$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$files/partners-for-life/workbook.pdf$q$, 2),
-  ($q$link$q$, $q$Partners for Life Workbook (fill it in online)$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$worksheet.html?w=pfl-workbook$q$, $q$$q$, 3),
-  ($q$file$q$, $q$Partners for Life Manuscript$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$files/partners-for-life/manuscript.pdf$q$, 4),
-  ($q$link$q$, $q$Partners for Life Assignment (fill it in online)$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$worksheet.html?w=as-pfl-1$q$, $q$$q$, 5),
-  ($q$file$q$, $q$Partners for Life Assignment (printable PDF)$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$files/partners-for-life/assignment.pdf$q$, 6),
-  ($q$file$q$, $q$Assessment Questions for Couples$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$files/partners-for-life/assessment-questions-for-couples.pdf$q$, 7)
+  ($q$text$q$, $q$Before you begin$q$, $q$Print the 27-page workbook, one for each person in the couple.
+Watch “Partners for Life, Part One” (the webinar) and the short Visualization webinar.
+When you have finished the webinars, book your appointment if you have not already.$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$$q$, 2),
+  ($q$video$q$, $q$Partners for Life, Part One webinar$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$https://www.youtube.com/watch?v=WAtHZMsqpWg$q$, $q$$q$, 3),
+  ($q$video$q$, $q$Partners for Life Visualization webinar$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$https://www.youtube.com/watch?v=gKuR_PLfx-M$q$, $q$$q$, 4),
+  ($q$file$q$, $q$Partners for Life workbook (27 pages)$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$$q$, $q$files/partners-for-life/workbook.pdf$q$, 5),
+  ($q$link$q$, $q$Book your appointment$q$, $q$$q$, $q$$q$, $q$Start here$q$, $q$https://thestagesoflove.as.me/schedule/198edafd/?calendarIds=4683026$q$, $q$$q$, 6)
 ) as v(kind, title, body, section, lesson, url, file_path, sort);
 commit;
