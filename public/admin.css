@@ -67,3 +67,38 @@ dialog h3{font-size:1.9rem;margin-bottom:1rem}
 .wsnote{background:#FFF3D6;border-radius:12px;padding:.7rem 1rem;color:var(--ink)}
 .wsprev{margin-top:1rem;border-radius:18px;padding:1.5rem 0!important}.wsprev .ws-tools,.wsprev .ws-note{display:none}
 .card.pad textarea,.q textarea,.sec textarea{resize:vertical}
+
+/* worksheet builder v2: palette | page | settings */
+.wb-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.wb{display:grid;grid-template-columns:230px minmax(0,1fr) 290px;border:1px solid rgba(43,41,39,.16);border-radius:16px;overflow:hidden;background:#fff;align-items:start}
+.wb-pal,.wb-side{padding:1.1rem;background:var(--paper);position:sticky;top:.5rem}
+.wb-pal{border-right:1px solid rgba(43,41,39,.14)}.wb-side{border-left:1px solid rgba(43,41,39,.14)}
+.wb h4{margin:.1rem 0 .7rem;font:600 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.wb-hint{color:var(--ink-2);font-size:.88rem;margin:0 0 .9rem}
+.wb-chip{display:flex;align-items:center;gap:.7rem;border:1px solid rgba(43,41,39,.16);background:#fff;border-radius:11px;padding:.6rem .75rem;margin-bottom:.5rem;cursor:grab}
+.wb-chip:hover,.wb-chip:focus-visible{border-color:var(--coral);outline:none}
+.wb-chip i{font-style:normal;width:2rem;height:2rem;border-radius:8px;background:var(--linen);display:grid;place-items:center;flex:none}
+.wb-chip b{display:block;font-weight:600}.wb-chip small{color:var(--ink-2);font-size:.8rem}
+.wb-page{background:var(--cream);padding:1.5rem;min-height:520px}
+.wb-paper{background:var(--paper);border-radius:14px;padding:1.4rem 1.4rem 1rem;min-height:440px}
+.wb-title{width:100%;font:400 1.9rem/1.2 var(--serif);border:0;border-bottom:2px dashed rgba(43,41,39,.2);background:none;color:var(--ink);padding:.2rem 0;margin-bottom:1.2rem}
+.wb-title:focus{outline:none;border-color:var(--coral)}
+.wb-empty{border:2px dashed rgba(43,41,39,.25);border-radius:12px;padding:2.2rem 1rem;text-align:center;color:var(--ink-2)}.wb-empty.over{border-color:var(--coral);color:var(--coral);background:rgba(168,71,58,.05)}
+.wb-q{background:#fff;border:1.5px solid rgba(43,41,39,.14);border-radius:12px;padding:.7rem 1rem 1rem;margin-bottom:.7rem;cursor:pointer}
+.wb-q.sel{border-color:var(--coral);box-shadow:0 0 0 3px rgba(168,71,58,.13)}.wb-q.drag{opacity:.4}
+.wb-q.head{background:var(--linen)}
+.wb-q-h{display:flex;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.wb-grip{cursor:grab;color:#a39b8f;letter-spacing:-2px;padding:.2rem .5rem .2rem 0;user-select:none;font-size:1.05rem}
+.wb-tag{font:600 .7rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.wb-edit{width:100%;border:0;background:none;font:600 1.05rem/1.4 var(--sans);color:var(--ink);resize:none;overflow:hidden;padding:.2rem 0}
+.wb-edit.h{font:400 1.5rem/1.25 var(--serif)}.wb-edit.sub{font:400 .95rem/1.4 var(--sans);color:var(--ink-2)}
+.wb-edit:focus{outline:none}.wb-edit::placeholder{color:#a8a095;font-weight:400}
+.wb-fake{margin-top:.4rem;height:42px;border:1.5px solid rgba(43,41,39,.14);border-radius:10px;background:var(--paper)}.wb-fake.t{height:84px}
+.wb-gridsum{margin-top:.3rem;color:var(--ink-2);font-size:.9rem}
+.wb-line{height:4px;border-radius:2px;background:var(--coral);margin:.2rem 0 .5rem}
+.wb-seg{display:flex;border:1.5px solid rgba(43,41,39,.18);border-radius:10px;overflow:hidden}
+.wb-seg button{flex:1;border:0;background:#fff;padding:.5rem .2rem;font:500 .85rem var(--sans);cursor:pointer;color:var(--ink)}.wb-seg button.on{background:var(--ink);color:#fff}
+.wb-mv{margin:.4rem 0 .8rem}
+.wb-ov{position:fixed;inset:0;background:rgba(43,41,39,.55);z-index:50;overflow:auto;padding:2rem 1rem}
+.wb-ov-card{background:var(--cream);max-width:900px;margin:0 auto;border-radius:18px;padding:1.2rem 1.2rem 2rem}.wb-ov-x{position:sticky;top:0;float:right;z-index:2}
+@media(max-width:960px){.wb{grid-template-columns:1fr}.wb-pal,.wb-side{position:static;border:0}.wb-pal{border-bottom:1px solid rgba(43,41,39,.14)}.wb-side{border-top:1px solid rgba(43,41,39,.14)}}

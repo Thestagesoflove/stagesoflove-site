@@ -393,96 +393,179 @@
   }
   $('addws').addEventListener('click', () => openWsEditor(null));
 
+  // ---- the editor: palette (left), the worksheet itself (middle), settings for the chosen question (right) ----
+  // Internally the worksheet is one flat list of pieces; "Section heading" pieces start a new section when saved.
+  const PIECES = [['text', '\u2014', 'Short answer', 'One line'], ['long', '\u00b6', 'Long answer', 'A paragraph'], ['grid', '\u25a6', 'Table', 'Rows and columns'], ['info', 'T', 'Words only', 'Instructions, nothing to fill in'], ['head', '\u25ad', 'Section heading', 'Starts a new part']];
+  const KINDNAME2 = { text: 'Short answer', long: 'Long answer', grid: 'Table', info: 'Words only', head: 'Section heading' };
+  const flatten = secs => secs.flatMap(s => [...((s.title || s.intro) ? [{ id: qid(), kind: 'head', title: s.title || '', intro: s.intro || '' }] : []), ...s.fields.map(f => ({ ...clone(f) }))]);
+  const unflatten = items => {
+    const out = []; let cur = null;
+    items.forEach(it => {
+      if (it.kind === 'head') { cur = { title: it.title || '', intro: it.intro || '', fields: [] }; out.push(cur); return; }
+      if (!cur) { cur = { title: '', intro: '', fields: [] }; out.push(cur); }
+      const f = { id: it.id, kind: it.kind }; if (it.kind === 'info') f.text = it.text || ''; else { f.label = it.label || ''; if (it.hint) f.hint = it.hint; }
+      if (it.kind === 'grid') { f.rowLabel = it.rowLabel || ''; f.rows = it.rows || []; f.cols = it.cols || []; }
+      cur.fields.push(f);
+    });
+    return out;
+  };
+  const newPiece = k => {
+    const p = { id: qid(), kind: k };
+    if (k === 'head') { p.title = ''; p.intro = ''; } else if (k === 'info') p.text = ''; else p.label = '';
+    if (k === 'grid') { p.rowLabel = 'Day'; p.rows = ['1', '2', '3', '4', '5', '6', '7']; p.cols = ['', '']; }
+    return p;
+  };
+  const mainKey = it => it.kind === 'head' ? 'title' : it.kind === 'info' ? 'text' : 'label';
+
   async function openWsEditor(d) {
-    const draft = d ? clone({ title: d.title, eyebrow: d.eyebrow, sub: d.sub || '', sections: d.sections })
-      : { title: '', eyebrow: 'My worksheets', sub: '', sections: [{ title: '', intro: '', fields: [{ id: qid(), kind: 'long', label: '' }] }] };
-    const saved = new Set(d ? d.sections.flatMap(s => s.fields.map(f => f.id)) : []);
-    wsEdit = { id: d ? d.id : null, draft, saved, answers: 0 };
-    if (d) { const j = await call({ action: 'ws_overview' }); if (j.ok) wsEdit.answers = j.rows.filter(r => r.worksheet_id === d.id).length; }
+    E_reset(d); if (d) { const j = await call({ action: 'ws_overview' }); if (j.ok) wsEdit.answers = j.rows.filter(r => r.worksheet_id === d.id).length; }
     $('whead').hidden = true; renderWsEditor(); window.scrollTo(0, 0);
   }
+  function E_reset(d) {
+    wsEdit = { id: d ? d.id : null, title: d ? d.title : '', sub: d ? d.sub || '' : '', eyebrow: d ? d.eyebrow || 'My worksheets' : 'My worksheets',
+      items: d ? flatten(clone(d.sections)) : [], sel: null, dirty: false, answers: 0, saved: new Set(d ? d.sections.flatMap(s => s.fields.map(f => f.id)) : []) };
+  }
+  const dirty = () => { wsEdit.dirty = true; };
+  const leave = () => { if (!wsEdit.dirty || confirm('Leave without saving? Your changes will be lost.')) loadWs(); };
 
-  function renderWsEditor() {
-    const box = $('wsbox'); box.replaceChildren();
-    const E = wsEdit, D = E.draft;
-    const crumb = el('div', 'crumb'); crumb.append(btn('\u2190 All worksheets', 'ghost sm', () => { if (confirm('Leave without saving? Unsaved changes will be lost.')) loadWs(); })); box.append(crumb);
-    const head = el('div', 'a-bar'); head.append(el('h2', null, E.id ? 'Edit worksheet' : 'New worksheet')); box.append(head);
-    if (E.answers) box.append(el('p', 'a-help wsnote', `${E.answers} client${E.answers === 1 ? ' has' : 's have'} already answered this worksheet. You can fix wording freely. Removing a question hides its saved answers, so only do that if you mean to.`));
+  function addPiece(kind, index) {
+    const E = wsEdit, p = newPiece(kind);
+    if (index == null) { const si = E.items.findIndex(x => x.id === E.sel); index = si < 0 ? E.items.length : si + 1; }
+    E.items.splice(index, 0, p); E.sel = p.id; dirty(); renderWsEditor(p.id);
+  }
 
-    const dc = el('div', 'card pad'); dc.append(el('h4', null, 'About this worksheet'));
-    const tI = field(dc, 'Title', input(D.title), 'What clients see at the top, like "The Trust Bridge".'); tI.addEventListener('input', () => D.title = tI.value);
-    const sI = field(dc, 'Short description (optional)', input(D.sub), 'One line under the title.'); sI.addEventListener('input', () => D.sub = sI.value);
-    const eI = field(dc, 'Small label above the title (optional)', input(D.eyebrow), 'Also used to group worksheets in the picker, like "Love Sparks \u00b7 Trust".'); eI.addEventListener('input', () => D.eyebrow = eI.value);
-    box.append(dc);
+  function renderWsEditor(focusId) {
+    const box = $('wsbox'), keep = window.scrollY; box.replaceChildren();
+    const E = wsEdit;
+    const bar = el('div', 'wb-bar'); const left = el('div', 'a-row'); left.append(btn('\u2190 All worksheets', 'ghost sm', leave), el('b', null, E.id ? 'Edit worksheet' : 'New worksheet'));
+    const right = el('div', 'a-row'); right.append(btn('Preview', 'ghost', showPreview), btn('Save', '', saveWs)); bar.append(left, right); box.append(bar);
+    if (E.answers) box.append(el('p', 'a-help wsnote', `${E.answers} client${E.answers === 1 ? ' has' : 's have'} already answered this worksheet. Fixing wording is fine. Removing a question hides its saved answers.`));
 
-    D.sections.forEach((s, si) => {
-      const sc = el('section', 'sec'); const sh = el('div', 'sec-h');
-      sh.append(el('h3', null, 'Section ' + (si + 1)));
-      const r = el('div', 'a-row');
-      if (D.sections.length > 1) r.append(arrowsFor(si, D.sections.length, dir => { swap(D.sections, si, dir); renderWsEditor(); }));
-      r.append(btn('Remove section', 'danger sm', () => {
-        const had = s.fields.some(f => E.saved.has(f.id));
-        if (had && E.answers && !confirm('Clients have answered questions in this section. Removing it hides their answers. Remove anyway?')) return;
-        if (!had && s.fields.some(f => (f.label || f.text || '').trim()) && !confirm('Remove this section and its questions?')) return;
-        D.sections.splice(si, 1); renderWsEditor();
-      }));
-      sh.append(r); sc.append(sh);
-      const st = field(sc, 'Section heading', input(s.title), 'Like "Where are we now?". Leave blank for a worksheet with no headings.'); st.addEventListener('input', () => s.title = st.value);
-      const sn = field(sc, 'Instructions for this section (optional)', area(s.intro, 2)); sn.addEventListener('input', () => s.intro = sn.value);
-      s.fields.forEach((f, fi) => sc.append(questionCard(s, f, fi)));
-      const add = el('div', 'a-row addrow');
-      [['text', '+ Short answer'], ['long', '+ Long answer'], ['grid', '+ Table'], ['info', '+ Words only']].forEach(([k, t]) => add.append(btn(t, 'ghost sm', () => {
-        const f = { id: qid(), kind: k }; if (k === 'info') f.text = ''; else f.label = '';
-        if (k === 'grid') { f.rowLabel = 'Day'; f.rows = ['1', '2', '3', '4', '5', '6', '7']; f.cols = ['', '']; }
-        s.fields.push(f); renderWsEditor();
-      })));
-      sc.append(add); box.append(sc);
+    const grid = el('div', 'wb'); box.append(grid);
+
+    // left: the pieces
+    const pal = el('div', 'wb-pal'); pal.append(el('h4', null, 'Add to your worksheet'), el('p', 'wb-hint', 'Drag one onto the page, or just click it.'));
+    PIECES.forEach(([k, ic, nm, sm]) => {
+      const c = el('div', 'wb-chip'); c.draggable = true; c.tabIndex = 0; c.setAttribute('role', 'button');
+      const i = el('i', null, ic); const t = el('span'); t.append(el('b', null, nm), el('small', null, sm)); c.append(i, t);
+      c.addEventListener('click', () => addPiece(k)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); addPiece(k); } });
+      c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'new:' + k); e.dataTransfer.effectAllowed = 'copy'; });
+      pal.append(c);
     });
-    box.append(btn('+ Add a section', 'ghost', () => { D.sections.push({ title: '', intro: '', fields: [{ id: qid(), kind: 'long', label: '' }] }); renderWsEditor(); }));
+    grid.append(pal);
 
-    const pv = el('div', 'card pad'); pv.style.marginTop = '1.2rem'; pv.append(el('h4', null, 'Preview'));
-    pv.append(el('p', 'a-help', 'This is how clients will see it. Nothing typed here is saved.'));
-    const pr = el('div', 'ws wsprev'); const prw = el('div', 'wrap'); pr.append(prw); pv.append(btn('Show / refresh preview', 'ghost sm', () => {
-      T().__preview = Object.assign({ pdf: '' }, clone(D), { id: '__preview', sub: D.sub || '' });
-      window.TKWS.mount(prw, '__preview', { preview: true, noTop: true, noBack: true, keepTitle: true });
-    }), pr); box.append(pv);
+    // middle: the page
+    const page = el('div', 'wb-page'); const paper = el('div', 'wb-paper'); page.append(paper);
+    const ti = input(E.title); ti.className = 'wb-title'; ti.placeholder = 'Name your worksheet'; ti.maxLength = 120; ti.addEventListener('input', () => { E.title = ti.value; dirty(); }); ti.addEventListener('focus', () => { if (E.sel) { E.sel = null; renderPanel(); markSel(); } });
+    paper.append(ti);
+    const list = el('div', 'wb-list'); paper.append(list);
+    const line = el('div', 'wb-line'); line.hidden = true;
+    const empty = el('div', 'wb-empty', 'Drag a question here, or click one on the left to start.');
+    const cardEls = {};
+    if (!E.items.length) list.append(empty);
+    E.items.forEach((it, i) => {
+      const c = el('div', 'wb-q' + (it.kind === 'head' ? ' head' : '') + (E.sel === it.id ? ' sel' : '')); cardEls[it.id] = c; c.dataset.id = it.id;
+      const grip = el('span', 'wb-grip', '\u22ee\u22ee'); grip.title = 'Drag to move'; grip.addEventListener('mousedown', () => { c.draggable = true; }); grip.addEventListener('mouseup', () => { c.draggable = false; });
+      c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'move:' + it.id); e.dataTransfer.effectAllowed = 'move'; setTimeout(() => c.classList.add('drag'), 0); });
+      c.addEventListener('dragend', () => { c.draggable = false; c.classList.remove('drag'); line.hidden = true; });
+      c.addEventListener('click', () => { if (E.sel !== it.id) { E.sel = it.id; markSel(); renderPanel(); } });
+      const tag = el('span', 'wb-tag', KINDNAME2[it.kind]);
+      const top = el('div', 'wb-q-h'); top.append(grip, tag); c.append(top);
+      const ta = area(it[mainKey(it)] || '', it.kind === 'head' ? 1 : 2); ta.className = 'wb-edit' + (it.kind === 'head' ? ' h' : '');
+      ta.placeholder = it.kind === 'head' ? 'Section heading, like "Where are we now?"' : it.kind === 'info' ? 'Type your instructions here' : it.kind === 'grid' ? 'Title of the table' : 'Type your question here';
+      const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+      ta.addEventListener('input', () => { it[mainKey(it)] = ta.value; dirty(); fit(); }); ta.addEventListener('focus', () => { if (E.sel !== it.id) { E.sel = it.id; markSel(); renderPanel(); } });
+      c.append(ta); setTimeout(fit, 0);
+      if (it.kind === 'text') c.append(el('div', 'wb-fake'));
+      if (it.kind === 'long') c.append(el('div', 'wb-fake t'));
+      if (it.kind === 'head') { const ia = area(it.intro || '', 1); ia.className = 'wb-edit sub'; ia.placeholder = 'Instructions for this section (optional)'; ia.addEventListener('input', () => { it.intro = ia.value; dirty(); ia.style.height = 'auto'; ia.style.height = ia.scrollHeight + 'px'; }); ia.addEventListener('focus', () => { if (E.sel !== it.id) { E.sel = it.id; markSel(); renderPanel(); } }); c.append(ia); }
+      if (it.kind === 'grid') { const sm = el('div', 'wb-gridsum'); sm.textContent = (it.rows || []).length + ' rows \u00d7 ' + (it.cols || []).length + ' columns. Change them on the right.'; c.append(sm); it._sum = sm; }
+      list.append(c);
+    });
+    list.append(line);
+    const markSel = () => { Object.entries(cardEls).forEach(([id, c]) => c.classList.toggle('sel', id === E.sel)); };
 
-    const bar = el('div', 'a-row savebar'); bar.append(btn('Save worksheet', '', saveWs), btn('Cancel', 'ghost', () => { if (confirm('Leave without saving? Unsaved changes will be lost.')) loadWs(); })); box.append(bar);
+    // drag and drop
+    const place = e => {
+      const cards = [...list.querySelectorAll('.wb-q')]; let idx = cards.length;
+      for (let i = 0; i < cards.length; i++) { const r = cards[i].getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { idx = i; break; } }
+      return idx;
+    };
+    const showLine = idx => {
+      const cards = [...list.querySelectorAll('.wb-q')]; line.hidden = false;
+      if (idx >= cards.length) list.append(line); else list.insertBefore(line, cards[idx]);
+    };
+    paper.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; empty.classList.add('over'); showLine(place(e)); });
+    paper.addEventListener('dragleave', e => { if (!paper.contains(e.relatedTarget)) { line.hidden = true; empty.classList.remove('over'); } });
+    paper.addEventListener('drop', e => {
+      e.preventDefault(); const data = e.dataTransfer.getData('text/plain') || ''; const idx = place(e); line.hidden = true;
+      if (data.startsWith('new:')) addPiece(data.slice(4), idx);
+      else if (data.startsWith('move:')) {
+        const from = E.items.findIndex(x => x.id === data.slice(5)); if (from < 0) return;
+        const [m] = E.items.splice(from, 1); E.items.splice(idx > from ? idx - 1 : idx, 0, m); dirty(); renderWsEditor();
+      }
+    });
+    grid.append(page);
+
+    // right: settings
+    const side = el('div', 'wb-side'); grid.append(side);
+    function renderPanel() {
+      side.replaceChildren(); const it = E.items.find(x => x.id === E.sel);
+      if (!it) {
+        side.append(el('h4', null, 'About this worksheet'));
+        const s = field(side, 'Short description (optional)', input(E.sub), 'One line under the title.'); s.addEventListener('input', () => { E.sub = s.value; dirty(); });
+        const g = field(side, 'Group name (optional)', input(E.eyebrow), 'Shows above the title, and groups it in the lesson picker.'); g.addEventListener('input', () => { E.eyebrow = g.value; dirty(); });
+        side.append(el('p', 'wb-hint', 'Click any question on the page to change its settings here.')); return;
+      }
+      side.append(el('h4', null, KINDNAME2[it.kind]));
+      if (it.kind !== 'head') {
+        const f = el('div', 'f'); f.append(el('label', null, 'Type')); const seg = el('div', 'wb-seg');
+        [['text', 'Short'], ['long', 'Long'], ['grid', 'Table'], ['info', 'Words']].forEach(([k, n]) => { const b = el('button', k === it.kind ? 'on' : '', n); b.type = 'button'; b.addEventListener('click', () => {
+          if (k === it.kind) return; const txt = it[mainKey(it)] || ''; const np = newPiece(k); np.id = it.id; np[mainKey(np)] = txt; if (k === 'info') delete np.label; if (it.hint) np.hint = it.hint;
+          E.items[E.items.indexOf(it)] = np; dirty(); renderWsEditor(); }); seg.append(b); });
+        f.append(seg); side.append(f);
+        if (it.kind !== 'info') { const h = field(side, 'Help text (optional)', input(it.hint || ''), 'A small note under the question.'); h.addEventListener('input', () => { it.hint = h.value; dirty(); }); }
+      }
+      if (it.kind === 'grid') {
+        const rl = field(side, 'What do the rows stand for?', input(it.rowLabel || ''), 'Like "Day" or "Week".'); rl.addEventListener('input', () => { it.rowLabel = rl.value; dirty(); });
+        const rows = field(side, 'Rows (one per line)', area((it.rows || []).join('\n'), 5)); rows.addEventListener('input', () => { it.rows = rows.value.split('\n').map(x => x.trim()).filter(Boolean); dirty(); if (it._sum) it._sum.textContent = it.rows.length + ' rows \u00d7 ' + (it.cols || []).length + ' columns. Change them on the right.'; });
+        const cols = field(side, 'Columns (one per line, up to 6)', area((it.cols || []).join('\n'), 3), 'The headings clients answer under.'); cols.addEventListener('input', () => { it.cols = cols.value.split('\n').map(x => x.trim()).filter(Boolean); dirty(); if (it._sum) it._sum.textContent = (it.rows || []).length + ' rows \u00d7 ' + it.cols.length + ' columns. Change them on the right.'; });
+      }
+      const i = E.items.indexOf(it); const mv = el('div', 'a-row wb-mv');
+      mv.append(btn('\u2191 Move up', 'ghost sm', () => { if (i > 0) { swap(E.items, i, -1); dirty(); renderWsEditor(); } }), btn('\u2193 Move down', 'ghost sm', () => { if (i < E.items.length - 1) { swap(E.items, i, 1); dirty(); renderWsEditor(); } }));
+      side.append(mv);
+      side.append(btn('Delete this', 'danger sm', () => {
+        if (E.saved.has(it.id) && E.answers && !confirm('Clients have answered this question. Removing it hides their answers. Remove anyway?')) return;
+        E.items.splice(i, 1); E.sel = null; dirty(); renderWsEditor(); }));
+    }
+    renderPanel();
+    window.scrollTo(0, keep);
+    if (focusId && cardEls[focusId]) { const ta = cardEls[focusId].querySelector('textarea'); if (ta) ta.focus({ preventScroll: false }); }
   }
 
-  function questionCard(s, f, fi) {
-    const E = wsEdit; const c = el('div', 'q');
-    const top = el('div', 'q-h'); top.append(el('span', 'tag', KINDNAME[f.kind]));
-    const r = el('div', 'a-row');
-    if (s.fields.length > 1) r.append(arrowsFor(fi, s.fields.length, dir => { swap(s.fields, fi, dir); renderWsEditor(); }));
-    r.append(btn('Remove', 'danger sm', () => {
-      if (E.saved.has(f.id) && E.answers && !confirm('Clients have answered this question. Removing it hides their answers. Remove anyway?')) return;
-      s.fields.splice(fi, 1); renderWsEditor();
-    }));
-    top.append(r); c.append(top);
-    if (f.kind === 'info') {
-      const t = field(c, 'Words (shown to clients, nothing to fill in)', area(f.text, 3)); t.addEventListener('input', () => f.text = t.value); return c;
-    }
-    const l = field(c, f.kind === 'grid' ? 'Title of the table' : 'Question', area(f.label, 2)); l.addEventListener('input', () => f.label = l.value);
-    const h = field(c, 'Small help text under it (optional)', input(f.hint || '')); h.addEventListener('input', () => f.hint = h.value);
-    if (f.kind === 'grid') {
-      const rl = field(c, 'What do the rows stand for?', input(f.rowLabel || ''), 'Like "Day" or "Week". Shown at the top of the first column.'); rl.addEventListener('input', () => f.rowLabel = rl.value);
-      const rows = field(c, 'Rows (one per line)', area((f.rows || []).join('\n'), 4)); rows.addEventListener('input', () => f.rows = rows.value.split('\n').map(x => x.trim()).filter(Boolean));
-      const cols = field(c, 'Columns (one per line, up to 6)', area((f.cols || []).join('\n'), 3), 'The headings clients answer under, like "What happened?".'); cols.addEventListener('input', () => f.cols = cols.value.split('\n').map(x => x.trim()).filter(Boolean));
-    }
-    return c;
+  function buildDef() {
+    const E = wsEdit; return { title: E.title.trim(), eyebrow: E.eyebrow.trim() || 'My worksheets', sub: E.sub.trim(), sections: unflatten(E.items) };
   }
-
+  function showPreview() {
+    const D = buildDef(); if (!D.sections.some(s => s.fields.length)) { toast('Add a question first, then preview.'); return; }
+    if (!D.title) D.title = 'Your worksheet title';
+    T().__preview = Object.assign({ pdf: '' }, D, { id: '__preview' });
+    const ov = el('div', 'wb-ov'); const card = el('div', 'wb-ov-card'); const x = btn('Close preview', '', () => ov.remove()); x.classList.add('wb-ov-x');
+    const host = el('div', 'ws'); const w = el('div', 'wrap'); host.append(w); card.append(x, el('p', 'a-help', 'This is how clients will see it. Nothing typed here is saved.'), host); ov.append(card);
+    ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); }); document.body.append(ov);
+    window.TKWS.mount(w, '__preview', { preview: true, noBack: true, keepTitle: true });
+  }
   async function saveWs() {
-    const E = wsEdit, D = E.draft;
-    if (!D.title.trim()) { toast('Please give the worksheet a title.'); return; }
-    let empty = 0, total = 0;
-    D.sections.forEach(s => s.fields.forEach(f => { total++; if (!(f.kind === 'info' ? f.text : f.label || '').trim()) empty++; if (f.kind === 'grid' && (!(f.rows || []).length || !(f.cols || []).filter(Boolean).length)) empty++; }));
-    if (empty) { toast('Every question needs its words, and every table needs rows and columns.'); return; }
-    if (!total) { toast('Add at least one question.'); return; }
+    const E = wsEdit, D = buildDef();
+    if (!D.title) { toast('Please name your worksheet first.'); return; }
+    const real = E.items.filter(x => x.kind !== 'head'); if (!real.length) { toast('Add at least one question.'); return; }
+    const bad = E.items.find(x => x.kind !== 'head' && !(x[mainKey(x)] || '').trim());
+    if (bad) { E.sel = bad.id; renderWsEditor(bad.id); toast('One of the pieces is empty. Type its words or delete it.'); return; }
+    const g = E.items.find(x => x.kind === 'grid' && (!(x.rows || []).length || !(x.cols || []).length));
+    if (g) { E.sel = g.id; renderWsEditor(); toast('A table needs at least one row and one column.'); return; }
     const j = await call({ action: 'wsdef_save', id: E.id, def: D });
     if (!j.ok) { toast(j.error || 'Something went wrong'); return; }
-    await window.TKWS.defs(true); toast('Saved. You can now add it to any lesson with "+ Worksheet".'); loadWs();
+    await window.TKWS.defs(true); E.dirty = false; toast('Saved. Add it to any lesson with "+ Worksheet".'); loadWs();
   }
 
   // ---- worksheet answers ----
