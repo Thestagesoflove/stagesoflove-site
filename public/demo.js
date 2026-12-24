@@ -276,7 +276,7 @@
         const kinds = ['video', 'file', 'audio', 'text', 'link']; const title = str(b.title, 200);
         if (!kinds.includes(b.kind) || !title) return bad(400, 'Please choose a type and give it a title.');
         const row = { kind: b.kind, title, body: str(b.body, 6000), url: str(b.url, 600), file_path: str(b.file_path, 300), section: str(b.section, 120), lesson: str(b.lesson, 160) };
-        if ((b.kind === 'video' || b.kind === 'link') && !/^https?:\/\//i.test(row.url)) return bad(400, 'Please paste a full link starting with https://');
+        if ((b.kind === 'video' || b.kind === 'link') && !/^https?:\/\//i.test(row.url) && !(b.kind === 'link' && /^worksheet\.html\?w=[\w-]+$/.test(row.url))) return bad(400, 'Please paste a full link starting with https://');
         if (b.id) { Object.assign(d.items.find(i => i.id === b.id) || {}, row); save(d); return ok({ id: b.id }); }
         const it = { id: uid(), program_id: b.program_id, ...row, sort: next(d.items.filter(i => i.program_id === b.program_id)) }; d.items.push(it); save(d); return ok({ id: it.id });
       }

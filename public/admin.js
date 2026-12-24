@@ -55,38 +55,174 @@
   const input = (v = '', type = 'text') => { const i = document.createElement('input'); i.type = type; i.value = v; return i; };
   const area = (v = '', rows = 4) => { const t = document.createElement('textarea'); t.rows = rows; t.value = v; return t; };
 
-  // ---- programs & content ----
+  // ---- programs, sections, lessons (course builder) ----
+  // A program holds SECTIONS (the headings clients see), a section holds LESSONS (one page each),
+  // and a lesson holds PIECES (video, worksheet, downloads, audio, notes, links).
+  // Behind the scenes a piece is one "item" that carries its section and lesson name.
+  let view = { pid: null, lkey: null, draft: null };   // draft = a lesson that has no pieces yet: { section, title }
+  const secOf = i => (i.section || '').trim();
+  const lkeyOf = i => secOf(i) + '\u0000' + ((i.lesson || '').trim() || i.title);
+  const isWs = i => i.kind === 'link' && /worksheet\.html\?w=/.test(i.url || '');
+  const WSDEF = () => window.TK_WORKSHEETS || {};
+  function structure(pid) {
+    const items = data.items.filter(i => i.program_id === pid).sort((a, b) => a.sort - b.sort), secs = [];
+    items.forEach(i => {
+      const sn = secOf(i); let s = secs.find(x => x.name === sn);
+      if (!s) { s = { name: sn, lessons: [] }; secs.push(s); }
+      const k = lkeyOf(i); let l = s.lessons.find(x => x.key === k);
+      if (!l) { l = { key: k, title: (i.lesson || '').trim() || i.title, section: sn, items: [] }; s.lessons.push(l); }
+      l.items.push(i);
+    });
+    return secs;
+  }
+  const idsOf = secs => secs.flatMap(s => s.lessons.flatMap(l => l.items.map(i => i.id)));
+  const payload = (i, over) => ({ action: 'save_item', id: i.id, program_id: i.program_id, kind: i.kind, title: i.title, url: i.url || '', file_path: i.file_path || '', body: i.body || '', section: i.section || '', lesson: i.lesson || '', ...over });
+  async function saveAll(items, over) { for (const i of items) { const j = await call(payload(i, over)); if (!j.ok) return j.error || 'Something went wrong.'; } return ''; }
+  async function saveOrder(pid, secs) { await call({ action: 'reorder', table: 'items', ids: idsOf(secs) }); await refresh(); }
+  const swap = (a, i, d) => { [a[i], a[i + d]] = [a[i + d], a[i]]; };
+  const secLabel = (s, all) => s.name || (all.length > 1 ? 'Lessons not in a section' : 'Lessons');
+  const chips = items => {
+    const n = {}; items.forEach(i => { const k = isWs(i) ? 'Worksheet' : KIND[i.kind]; n[k === 'Notes' ? 'Notes' : k] = (n[k] || 0) + 1; });
+    return ['Video', 'Worksheet', 'File', 'Audio', 'Notes', 'Link'].filter(k => n[k]).map(k => k + (n[k] > 1 ? ' \u00d7' + n[k] : ''));
+  };
+
   function render() { renderPrograms(); renderClients(); renderProgress(); }
 
   function renderPrograms() {
     const box = $('programs'); box.replaceChildren();
+    const p = view.pid && data.programs.find(x => x.id === view.pid);
+    if (view.pid && !p) view = { pid: null, lkey: null, draft: null };
+    $('phead').hidden = !!p;
+    if (!p) return programList(box);
+    if (view.lkey || view.draft) return lessonView(box, p);
+    builderView(box, p);
+  }
+
+  function programList(box) {
     if (!data.programs.length) box.append(el('p', 'empty', 'No programs yet. Click "Add a program" to start.'));
     data.programs.forEach((p, idx) => {
-      const d = el('details', 'card'); d.open = openIds.has(p.id);
-      d.addEventListener('toggle', () => d.open ? openIds.add(p.id) : openIds.delete(p.id));
-      const items = data.items.filter(i => i.program_id === p.id).sort((a, b) => a.sort - b.sort);
-      const s = el('summary'); s.append(el('span', 'ttl', p.title), el('span', 'meta', `${items.length} item${items.length === 1 ? '' : 's'}`));
-      const arrows = arrowsFor(idx, data.programs.length, dir => move('programs', data.programs.map(x => x.id), idx, dir));
-      arrows.addEventListener('click', e => e.stopPropagation()); s.append(arrows); d.append(s);
-      const inn = el('div', 'in');
-      if (p.description) inn.append(el('p', 'a-help', p.description));
-      const ul = el('ul', 'list');
-      items.forEach((it, n) => {
-        const li = el('li'); li.append(el('span', 'tag', KIND[it.kind]), el('span', 'nm', it.title));
-        if (it.lesson) li.append(el('span', 'meta', (it.section ? it.section + ' · ' : '') + it.lesson));
-        li.append(arrowsFor(n, items.length, dir => move('items', items.map(x => x.id), n, dir)));
-        li.append(btn('Edit', 'ghost sm', () => itemDialog(p, it)));
-        li.append(btn('Remove', 'danger sm', () => { if (confirm(`Remove "${it.title}"? Clients will no longer see it.`)) act({ action: 'delete_item', id: it.id }, 'Removed'); }));
-        ul.append(li);
-      });
-      if (!items.length) ul.append(el('li', 'empty', 'Nothing here yet.'));
-      inn.append(ul);
-      const row = el('div', 'a-row');
-      row.append(btn('Add an item', '', () => itemDialog(p)), btn('Edit program', 'ghost', () => programDialog(p)),
-        btn('Delete program', 'danger', () => { if (confirm(`Delete "${p.title}" and everything in it? This cannot be undone.`)) act({ action: 'delete_program', id: p.id }, 'Deleted'); }));
-      inn.append(row); d.append(inn); box.append(d);
+      const secs = structure(p.id), nl = secs.reduce((n, s) => n + s.lessons.length, 0);
+      const c = el('div', 'card prog'); const top = el('div', 'prog-top');
+      const txt = el('div', 'prog-txt'); txt.append(el('h3', null, p.title));
+      txt.append(el('p', 'meta', `${secs.length > 1 || (secs[0] && secs[0].name) ? secs.filter(s => s.name).length + ' section' + (secs.filter(s => s.name).length === 1 ? '' : 's') + ' · ' : ''}${nl} lesson${nl === 1 ? '' : 's'}`));
+      if (p.description) txt.append(el('p', 'a-help', p.description));
+      top.append(txt, arrowsFor(idx, data.programs.length, dir => move('programs', data.programs.map(x => x.id), idx, dir)), btn('Open', '', () => { view = { pid: p.id, lkey: null, draft: null }; renderPrograms(); window.scrollTo(0, 0); }));
+      c.append(top); box.append(c);
     });
   }
+
+  function builderView(box, p) {
+    const secs = structure(p.id);
+    const crumb = el('div', 'crumb'); crumb.append(btn('\u2190 All programs', 'ghost sm', () => { view = { pid: null, lkey: null, draft: null }; renderPrograms(); }));
+    box.append(crumb);
+    const head = el('div', 'a-bar'); head.append(el('h2', null, p.title));
+    const hr = el('div', 'a-row'); hr.append(btn('Edit name & description', 'ghost sm', () => programDialog(p)),
+      btn('Delete program', 'danger sm', () => { if (confirm(`Delete "${p.title}" and everything in it? This cannot be undone.`)) { view.pid = null; act({ action: 'delete_program', id: p.id }, 'Deleted'); } }));
+    head.append(hr); box.append(head);
+    if (p.description) box.append(el('p', 'a-help', p.description));
+    box.append(el('p', 'a-help', 'Clients see this as a menu: sections in order, and the lessons inside each one. Open a lesson to add its video, worksheet, downloads or notes. Use the arrows to reorder.'));
+
+    secs.forEach((s, si) => {
+      const w = el('section', 'sec'); const h = el('div', 'sec-h');
+      h.append(el('h3', null, secLabel(s, secs)));
+      const r = el('div', 'a-row');
+      if (s.name) r.append(btn('Rename', 'ghost sm', () => sectionRename(p, s)));
+      if (secs.length > 1) r.append(arrowsFor(si, secs.length, dir => { swap(secs, si, dir); saveOrder(p.id, secs); }));
+      if (s.name) r.append(btn('Remove section', 'danger sm', () => {
+        const n = s.lessons.reduce((a, l) => a + l.items.length, 0);
+        if (confirm(`Remove the section "${s.name}" with its ${s.lessons.length} lesson${s.lessons.length === 1 ? '' : 's'} (${n} item${n === 1 ? '' : 's'})? Clients will no longer see them. This cannot be undone.`)) removeItems(s.lessons.flatMap(l => l.items), 'Section removed');
+      }));
+      h.append(r); w.append(h);
+      s.lessons.forEach((l, li) => {
+        const row = el('div', 'les'); const nm = el('button', 'les-nm', l.title); nm.type = 'button'; nm.addEventListener('click', () => openLesson(l.key));
+        const cw = el('div', 'chips'); chips(l.items).forEach(t => cw.append(el('span', 'chip', t)));
+        const mid = el('div', 'les-mid'); mid.append(nm, cw); row.append(mid);
+        if (s.lessons.length > 1) row.append(arrowsFor(li, s.lessons.length, dir => { swap(s.lessons, li, dir); saveOrder(p.id, secs); }));
+        row.append(btn('Open', 'ghost sm', () => openLesson(l.key))); w.append(row);
+      });
+      w.append(btn('+ Add a lesson', 'ghost sm add', () => { view.draft = { section: s.name, title: '' }; view.lkey = null; renderPrograms(); window.scrollTo(0, 0); }));
+      box.append(w);
+    });
+    if (!secs.length) box.append(el('p', 'empty', 'Nothing in this program yet.'));
+    const add = el('div', 'a-row'); add.style.marginTop = '.5rem';
+    add.append(btn('+ Add a section', '', () => sectionAdd(p)));
+    if (!secs.length) add.append(btn('+ Add a lesson without a section', 'ghost', () => { view.draft = { section: '', title: '' }; renderPrograms(); }));
+    box.append(add);
+  }
+  function openLesson(key) { view.lkey = key; view.draft = null; renderPrograms(); window.scrollTo(0, 0); }
+
+  function sectionAdd(p) {
+    let nm;
+    ask('Add a section', b => { nm = field(b, 'Section name', input(''), 'The heading in the client menu, like "Week One" or "Part Two". You will add its first lesson next.'); },
+      async () => { const v = nm.value.trim(); if (!v) return 'Please type a name.'; view.draft = { section: v, title: '' }; view.lkey = null; return ''; }, 'Next: add a lesson');
+  }
+  function sectionRename(p, s) {
+    let nm;
+    ask('Rename section', b => { nm = field(b, 'Section name', input(s.name)); },
+      async () => { const v = nm.value.trim(); if (!v) return 'Please type a name.'; const e = await saveAll(s.lessons.flatMap(l => l.items), { section: v }); if (!e) toast('Renamed'); return e; });
+  }
+  async function removeItems(items, msg) { for (const i of items) await call({ action: 'delete_item', id: i.id }); view.lkey = null; view.draft = null; toast(msg); await refresh(); }
+
+  function lessonView(box, p) {
+    const secs = structure(p.id); let lesson = null;
+    if (view.lkey) { secs.forEach(s => s.lessons.forEach(l => { if (l.key === view.lkey) lesson = l; })); if (!lesson) { view.lkey = null; return builderView(box, p); } }
+    const draft = view.draft, isNew = !lesson;
+    const crumb = el('div', 'crumb'); crumb.append(btn('\u2190 ' + p.title, 'ghost sm', () => { view.lkey = null; view.draft = null; renderPrograms(); window.scrollTo(0, 0); }));
+    box.append(crumb);
+    const head = el('div', 'a-bar'); head.append(el('h2', null, isNew ? 'New lesson' : lesson.title)); box.append(head);
+
+    // details
+    const dc = el('div', 'card pad'); dc.append(el('h4', null, 'Lesson details'));
+    const tIn = field(dc, 'Lesson name', input(isNew ? draft.title : lesson.title), 'What clients see in the menu, like "Trust" or "Week 1".');
+    const names = secs.map(s => s.name).filter(Boolean);
+    const sSel = document.createElement('select');
+    names.forEach(n => sSel.append(new Option(n, n))); sSel.append(new Option('(No section)', '')); sSel.append(new Option('+ New section\u2026', '\u0001new'));
+    sSel.value = isNew ? (names.includes(draft.section) || !draft.section ? draft.section : '\u0001new') : lesson.section;
+    const sNew = input(isNew && draft.section && !names.includes(draft.section) ? draft.section : ''); sNew.placeholder = 'New section name';
+    const sw = el('div'); sw.append(sSel, sNew); field(dc, 'Section', sw);
+    const syncS = () => { sNew.hidden = sSel.value !== '\u0001new'; }; sSel.addEventListener('change', syncS); syncS();
+    const secVal = () => sSel.value === '\u0001new' ? sNew.value.trim() : sSel.value;
+    const dmsg = el('p', 'a-msg'); dc.append(dmsg);
+    if (!isNew) {
+      dc.append(btn('Save details', '', async () => {
+        const t = tIn.value.trim(); if (!t) { dmsg.textContent = 'Please give the lesson a name.'; return; }
+        const e = await saveAll(lesson.items, { lesson: t, section: secVal() }); if (e) { dmsg.textContent = e; return; }
+        view.lkey = secVal() + '\u0000' + t; toast('Saved'); await refresh();
+      }));
+    }
+    box.append(dc);
+
+    // pieces
+    const pc = el('div', 'card pad'); pc.append(el('h4', null, 'What is in this lesson'));
+    pc.append(el('p', 'a-help', 'Clients see one page: the video first, then the worksheet, downloads and notes. Add as many pieces as you need.'));
+    const ul = el('ul', 'list');
+    const items = isNew ? [] : lesson.items;
+    items.forEach((it, n) => {
+      const li = el('li'); li.append(el('span', 'tag', isWs(it) ? 'Worksheet' : KIND[it.kind]), el('span', 'nm', it.title));
+      if (items.length > 1) li.append(arrowsFor(n, items.length, dir => { swap(lesson.items, n, dir); saveOrder(p.id, secs); }));
+      li.append(btn('Edit', 'ghost sm', () => pieceDialog(p, () => ({ section: lesson.section, lesson: lesson.title }), null, it)),
+        btn('Remove', 'danger sm', () => { if (confirm(`Remove "${it.title}" from this lesson?`)) { if (items.length === 1) { view.lkey = null; view.draft = { section: lesson.section, title: lesson.title }; } act({ action: 'delete_item', id: it.id }, 'Removed'); } }));
+      ul.append(li);
+    });
+    if (!items.length) ul.append(el('li', 'empty', isNew ? 'Name the lesson above, then add its first piece.' : 'Nothing here yet.'));
+    pc.append(ul);
+    const ctx = () => {
+      if (!isNew) return { section: lesson.section, lesson: lesson.title };
+      const t = tIn.value.trim(); return t ? { section: secVal(), lesson: t } : null;
+    };
+    const after = (c) => { if (isNew) { view.draft = null; view.lkey = c.section + '\u0000' + c.lesson; } };
+    const addRow = el('div', 'a-row addrow');
+    [['video', '+ Video'], ['worksheet', '+ Worksheet'], ['file', '+ File to download'], ['audio', '+ Audio'], ['text', '+ Notes'], ['link', '+ Link']].forEach(([k, t]) =>
+      addRow.append(btn(t, 'ghost sm', () => { const c = ctx(); if (!c) { dmsg.textContent = 'Please name the lesson first.'; tIn.focus(); return; } pieceDialog(p, () => c, k, null, after); })));
+    pc.append(addRow); box.append(pc);
+
+    if (!isNew) {
+      const dz = el('div', 'a-row'); dz.style.marginTop = '1rem';
+      dz.append(btn('Remove this lesson', 'danger sm', () => { if (confirm(`Remove the lesson "${lesson.title}" and everything in it? Clients will no longer see it.`)) removeItems(lesson.items, 'Lesson removed'); }));
+      box.append(dz);
+    }
+  }
+
   function arrowsFor(i, n, fn) {
     const w = el('span', 'arrows');
     const up = el('button', null, '\u2191'), dn = el('button', null, '\u2193');
@@ -107,47 +243,53 @@
       t = field(b, 'Name', input(p?.title)); d = field(b, 'Short description', area(p?.description, 3), 'Clients see this under the name. Optional.');
     }, async () => {
       const j = await call({ action: 'save_program', id: p?.id, title: t.value, description: d.value });
-      if (!j.ok) return j.error; openIds.add(j.id); toast('Saved'); return '';
+      if (!j.ok) return j.error; if (!p) view = { pid: j.id, lkey: null, draft: null }; toast('Saved'); return '';
     });
   }
 
-  function itemDialog(p, it) {
-    let kind, title, url, body, fileIn, fileNote, sectionIn, lessonIn, filePath = it?.file_path || '';
-    const last = !it ? data.items.filter(x => x.program_id === p.id).sort((a, b) => a.sort - b.sort).pop() : null;
-    ask(it ? 'Edit item' : 'Add to ' + p.title, b => {
-      kind = field(b, 'What is it?', Object.assign(document.createElement('select'), { innerHTML: '<option value="video">Video (paste a YouTube link)</option><option value="file">Workbook or PDF (upload a file)</option><option value="audio">Audio (upload or paste a link)</option><option value="text">Notes or instructions (type them)</option><option value="link">Another link</option>' }));
-      kind.value = it?.kind || 'video';
-      title = field(b, 'Title', input(it?.title), 'What clients see, like "Stage 1 Worksheet".');
-      sectionIn = field(b, 'Section (optional)', input(it ? it.section : last?.section), 'A group in the menu, like "Week One". Leave blank for a simple list.');
-      lessonIn = field(b, 'Lesson page', input(it ? it.lesson : last?.lesson), 'Everything with the same lesson name shows on ONE page: the video, the notes and all the downloads. Leave blank for its own page.');
-      const urlWrap = el('div'); url = field(urlWrap, 'Link', input(it?.url, 'url'), 'Paste the full link, starting with https://'); b.append(urlWrap);
-      const fileWrap = el('div'); fileIn = field(fileWrap, 'File', input('', 'file'));
-      fileNote = el('small', null, filePath ? 'A file is already attached. Choose a new one to replace it.' : 'PDF, Word, audio or any file.'); fileWrap.firstChild.append(fileNote); b.append(fileWrap);
-      body = field(b, 'Notes for clients', area(it?.body, 4), 'Optional. Shown with the item, like "Print this and bring it to our session".');
-      const sync = () => {
-        const k = kind.value;
-        urlWrap.hidden = !(k === 'video' || k === 'link' || k === 'audio');
-        fileWrap.hidden = !(k === 'file' || k === 'audio');
-        url.parentNode.querySelector('label').textContent = k === 'video' ? 'YouTube link' : 'Link';
-      };
-      kind.addEventListener('change', sync); sync();
-    }, async () => {
-      const k = kind.value;
-      if (fileIn.files[0] && (k === 'file' || k === 'audio')) {
-        const f = fileIn.files[0];
-        const up = await call({ action: 'upload_url', filename: f.name });
-        if (!up.ok) return up.error;
-        if (up.url) {
-          const r = await fetch(up.url, { method: 'PUT', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: f });
-          if (!r.ok) return 'The file could not be uploaded. Please try again.';
-        }
-        filePath = up.path;
+  // one piece of a lesson: video, worksheet, file, audio, notes or link
+  function pieceDialog(p, ctxFn, kindPre, it, after) {
+    const kind = it ? (isWs(it) ? 'worksheet' : it.kind) : kindPre;
+    const heads = { video: 'Add a video', worksheet: 'Add a worksheet', file: 'Add a file to download', audio: 'Add audio', text: 'Add notes', link: 'Add a link' };
+    let title, url, body, fileIn, wsSel, filePath = it?.file_path || '';
+    ask(it ? 'Edit' : heads[kind], b => {
+      if (kind === 'worksheet') {
+        wsSel = document.createElement('select'); const defs = WSDEF(), groups = {};
+        Object.keys(defs).forEach(id => { const g = (defs[id].eyebrow || 'Other').split(' \u00b7 ')[0]; (groups[g] = groups[g] || []).push(id); });
+        Object.keys(groups).sort().forEach(g => { const og = document.createElement('optgroup'); og.label = g; groups[g].sort((a, c) => defs[a].title.localeCompare(defs[c].title)).forEach(id => og.append(new Option(defs[id].title, id))); wsSel.append(og); });
+        const cur = it && (it.url.match(/w=([\w-]+)/) || [])[1]; if (cur) wsSel.value = cur;
+        field(b, 'Which worksheet?', wsSel, 'Clients fill it in right on the page, and you read their answers under "Worksheet answers".');
+        return;
       }
-      if (k === 'file' && !filePath) return 'Please choose a file to upload.';
-      const j = await call({ action: 'save_item', id: it?.id, program_id: p.id, kind: k, title: title.value, url: (k === 'video' || k === 'link' || k === 'audio') ? url.value : '', file_path: (k === 'file' || k === 'audio') ? filePath : '', body: body.value, section: sectionIn.value, lesson: lessonIn.value });
-      if (!j.ok) return j.error; openIds.add(p.id); toast('Saved'); return '';
+      title = field(b, 'Title', input(it?.title || (kind === 'video' ? ctxFn().lesson : kind === 'text' ? 'Notes' : '')), kind === 'file' ? 'What clients see, like "Trust workbook (PDF)".' : 'What clients see.');
+      if (kind === 'video' || kind === 'link' || kind === 'audio') url = field(b, kind === 'video' ? 'YouTube link' : 'Link', input(it?.url, 'url'), 'Paste the full link, starting with https://');
+      if (kind === 'file' || kind === 'audio') {
+        const w = el('div'); fileIn = field(w, 'File', input('', 'file')); w.firstChild.append(el('small', null, filePath ? 'A file is already attached. Choose a new one to replace it.' : 'PDF, Word, audio or any file.')); b.append(w);
+      }
+      body = field(b, kind === 'text' ? 'Notes' : 'Note for clients (optional)', area(it?.body, kind === 'text' ? 7 : 3), kind === 'text' ? 'Instructions or reading shown on the lesson page.' : 'Shown with it, like "Print this and bring it to our session".');
+    }, async () => {
+      const c = ctxFn(); let row;
+      if (kind === 'worksheet') {
+        const def = WSDEF()[wsSel.value]; if (!def) return 'Please choose a worksheet.';
+        row = { kind: 'link', title: def.title + ': fill it in online', url: 'worksheet.html?w=' + wsSel.value, file_path: '', body: it?.body || '' };
+      } else {
+        if (kind === 'file' || kind === 'audio') {
+          const f = fileIn.files[0];
+          if (f) {
+            const up = await call({ action: 'upload_url', filename: f.name }); if (!up.ok) return up.error;
+            if (up.url) { const r = await fetch(up.url, { method: 'PUT', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: f }); if (!r.ok) return 'The file could not be uploaded. Please try again.'; }
+            filePath = up.path;
+          }
+          if (kind === 'file' && !filePath) return 'Please choose a file to upload.';
+        }
+        if (kind === 'text' && !body.value.trim()) return 'Please type the notes.';
+        row = { kind, title: title.value, url: (kind === 'video' || kind === 'link' || kind === 'audio') ? url.value : '', file_path: (kind === 'file' || kind === 'audio') ? filePath : '', body: body.value };
+      }
+      const j = await call({ action: 'save_item', id: it?.id, program_id: p.id, section: c.section, lesson: c.lesson, ...row });
+      if (!j.ok) return j.error; if (after) after(c); toast('Saved'); return '';
     }, it ? 'Save' : 'Add');
   }
+
 
   // ---- clients ----
   $('addclient').addEventListener('click', () => clientDialog());
