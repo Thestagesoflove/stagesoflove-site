@@ -65,7 +65,7 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f2fbb58": {
+   "f39f4a1": {
     "type": "image",
     "label": "Photo 1",
     "decorative": true
@@ -98,8 +98,8 @@ export const blockSchemas = {
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
    },
    "fdaf8cb": "The first conversation is free, by Zoom or FaceTime or in person in San Francisco. No pressure, no obligation. Thomas replies within 24 hours.",
-   "f2fbb58": {
-    "src": "/assets/photos/couple-kitchen-table.jpg",
+   "f39f4a1": {
+    "src": "/assets/photos/couple-cooking.jpg",
     "alt": ""
    },
    "fc01deb": "Direct, compassionate, insightful",
@@ -430,9 +430,9 @@ export const blockSchemas = {
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f6964db": {
+   "f8e2d1b": {
     "type": "image",
-    "label": "Photo: Thomas Kuster smiling on a boat",
+    "label": "Photo: Thomas Kuster smiling",
     "decorative": false
    },
    "fec6bcd": {
@@ -461,9 +461,9 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "f6964db": {
-    "src": "/assets/photos/thomas-boat.jpg",
-    "alt": "Thomas Kuster smiling on a boat"
+   "f8e2d1b": {
+    "src": "/assets/photos/thomas-smile.jpg",
+    "alt": "Thomas Kuster smiling"
    },
    "fec6bcd": "The first step is just a conversation.",
    "f3fb1e8": "In your complimentary session you talk with Thomas about what is happening, what you would like to change, and whether working together feels like the right fit. You can meet by Zoom or FaceTime, or in person in San Francisco.",
@@ -1594,10 +1594,10 @@ export const blockSchemas = {
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f8c502a": {
+   "f582c88": {
     "type": "image",
-    "label": "Photo 1",
-    "decorative": true
+    "label": "Photo: A woman sitting by a sunny…",
+    "decorative": false
    },
    "fee0643": {
     "type": "text",
@@ -1608,9 +1608,9 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "f8c502a": {
-    "src": "/assets/photos/holding-hands-lake.jpg",
-    "alt": ""
+   "f582c88": {
+    "src": "/assets/photos/alone-window.jpg",
+    "alt": "A woman sitting by a sunny window, lost in thought"
    },
    "fee0643": "The relationship becomes the classroom. The individual becomes the student."
   }
@@ -1685,10 +1685,10 @@ export const blockSchemas = {
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "fed4d32": {
+   "f506a6e": {
     "type": "image",
-    "label": "Photo 1",
-    "decorative": true
+    "label": "Photo: A man walking alone on a quiet…",
+    "decorative": false
    },
    "f5d09ae": {
     "type": "text",
@@ -1767,9 +1767,9 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "fed4d32": {
-    "src": "/assets/photos/couple-beach-sunset.jpg",
-    "alt": ""
+   "f506a6e": {
+    "src": "/assets/photos/man-walking-path.jpg",
+    "alt": "A man walking alone on a quiet wooded path"
    },
    "f5d09ae": "Good questions.",
    "f9aa909": "Is this therapy?",
@@ -2369,9 +2369,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f4dfbcc": {
+   "f8a77be": {
     "type": "image",
-    "label": "Photo: A smiling older couple outdoors",
+    "label": "Photo: A couple sharing breakfast…",
     "decorative": false
    }
   },
@@ -2381,9 +2381,9 @@ export const blockSchemas = {
    "fe44e54": "Everyone",
    "f0e5d34": "Couples",
    "f869606": "On their own",
-   "f4dfbcc": {
-    "src": "/assets/photos/older-couple-outdoors.jpg",
-    "alt": "A smiling older couple outdoors"
+   "f8a77be": {
+    "src": "/assets/photos/couple-breakfast.jpg",
+    "alt": "A couple sharing breakfast together"
    }
   }
  },
@@ -3796,9 +3796,9 @@ export const blockSchemas = {
     "label": "Button: “Book a Consultation”",
     "labelMax": 40
    },
-   "fed4d32": {
+   "f7be093": {
     "type": "image",
-    "label": "Photo: A couple walking hand in hand…",
+    "label": "Photo: Gentle ripples spreading across…",
     "decorative": false
    }
   },
@@ -3810,9 +3810,9 @@ export const blockSchemas = {
     "label": "Book a Consultation",
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
    },
-   "fed4d32": {
-    "src": "/assets/photos/couple-beach-sunset.jpg",
-    "alt": "A couple walking hand in hand on a beach at sunset"
+   "f7be093": {
+    "src": "/assets/photos/calm-ripples.jpg",
+    "alt": "Gentle ripples spreading across still water at dusk"
    }
   }
  },
@@ -3843,9 +3843,9 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f58c063": {
+   "f6eb772": {
     "type": "image",
-    "label": "Photo: A couple sitting close together…",
+    "label": "Photo: An older couple holding each…",
     "decorative": false
    }
   },
@@ -3853,9 +3853,9 @@ export const blockSchemas = {
    "f7f3637": "Our body keeps somatic traces of all our experiences and especially those that seem traumatic. Traumatic by definition is something unbearable. Highly stressful situations can seem traumatic to an individual, especially a child.",
    "fbb3975": "When exposed to a stimulus that reminds the body of a past event the viscero-somatic memory linked to this event is reactivated, creating the base of a disruptive emotional response.",
    "fdd4992": "The Stages Of Love uses EmRes® to fulfill our commitment for couples and individuals having the experience of Love present more often and resolving difficulties they have in cohabitating, raising children, and growing old.",
-   "f58c063": {
-    "src": "/assets/photos/couple-bench.jpg",
-    "alt": "A couple sitting close together on a bench"
+   "f6eb772": {
+    "src": "/assets/photos/older-couple-embrace.jpg",
+    "alt": "An older couple holding each other close"
    }
   }
  },
@@ -3900,9 +3900,9 @@ export const blockSchemas = {
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f8c502a": {
+   "f273ed9": {
     "type": "image",
-    "label": "Photo: Two people holding hands beside…",
+    "label": "Photo: A quiet lake in the morning mist",
     "decorative": false
    },
    "f3beedc": {
@@ -3914,9 +3914,9 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "f8c502a": {
-    "src": "/assets/photos/holding-hands-lake.jpg",
-    "alt": "Two people holding hands beside a lake"
+   "f273ed9": {
+    "src": "/assets/photos/misty-lake.jpg",
+    "alt": "A quiet lake in the morning mist"
    },
    "f3beedc": "You and your partner are not at the effect of your emotions, regardless of their intensity."
   }
@@ -4432,9 +4432,9 @@ export const blockSchemas = {
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "fed4d32": {
+   "f0dd8d1": {
     "type": "image",
-    "label": "Photo: A couple walking hand in hand…",
+    "label": "Photo: A couple dancing together on a…",
     "decorative": false
    },
    "f576daf": {
@@ -4446,9 +4446,9 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "fed4d32": {
-    "src": "/assets/photos/couple-beach-sunset.jpg",
-    "alt": "A couple walking hand in hand on a beach at sunset"
+   "f0dd8d1": {
+    "src": "/assets/photos/couple-dancing-woods.jpg",
+    "alt": "A couple dancing together on a wooded path"
    },
    "f576daf": "It’s not what you do. It’s the spirit in which you do it."
   }
@@ -4480,9 +4480,9 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f2fbb58": {
+   "f509c09": {
     "type": "image",
-    "label": "Photo: A couple laughing together in…",
+    "label": "Photo: A couple holding hands across a…",
     "decorative": false
    }
   },
@@ -4490,9 +4490,9 @@ export const blockSchemas = {
    "f43ea38": "Date night is an investment in the two of you.",
    "f8663e5": "Intentional sharing and meaningful time together are important to the health of a relationship and should not be neglected. When a couple makes the effort to spend time together and keep developing their relationship, no matter what is going on, they are more likely to grow closer rather than apart.",
    "ffb6667": "Couples who have couple time every week are 3.5 times more likely to report being “very happy” in their relationships than those who don’t.",
-   "f2fbb58": {
-    "src": "/assets/photos/couple-kitchen-table.jpg",
-    "alt": "A couple laughing together in their kitchen"
+   "f509c09": {
+    "src": "/assets/photos/candlelight-dinner.jpg",
+    "alt": "A couple holding hands across a candlelit dinner table"
    }
   }
  },
@@ -4803,18 +4803,18 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f8c502a": {
+   "f7316d5": {
     "type": "image",
-    "label": "Photo: Two people holding hands beside…",
+    "label": "Photo: Two people talking over coffee…",
     "decorative": false
    }
   },
   "defaults": {
    "f0befbe": "Let’s start with a <em>conversation.</em>",
    "fe50fe5": "The first conversation with Thomas is free. You talk about what is happening, what you would like to change, and whether working together feels like the right fit. No pressure, no obligation.",
-   "f8c502a": {
-    "src": "/assets/photos/holding-hands-lake.jpg",
-    "alt": "Two people holding hands beside a lake"
+   "f7316d5": {
+    "src": "/assets/photos/coffee-conversation.jpg",
+    "alt": "Two people talking over coffee at a table"
    }
   }
  },
