@@ -1026,22 +1026,18 @@ export const pageDefaults = {
  "emotional-resolution": {
   "blocks": [
    {
-    "id": "when-a-trigger-keeps-running-t",
-    "type": "emotional-resolution-when-a-trigger-keeps-running-t",
+    "id": "viscero-somatic-quieting",
+    "type": "emotional-resolution-viscero-somatic-quieting",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "f5ade64": "When a trigger keeps <em>running the show.</em>",
-     "f276777": "Emotional Resolution (EmRes®) is a somatic, body-based practice. In a short, quiet session it deals directly with anxiety, grief, anger and some forms of depression, so you can have more peace and more love in your life, more often.",
-     "ff3cac3": {
-      "label": "Schedule a complimentary session",
+     "f8fca34": "What is Emotional Resolution®",
+     "f174058": "Viscero-somatic <em>Quieting</em>",
+     "f810e49": "At the base of Emotional Resolution® or EmRes® is a precise process that we call viscero-somatic quieting",
+     "f79ffaa": {
+      "label": "Book a Consultation",
       "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
      },
-     "fd7b161": {
-      "label": "See the price",
-      "href": "#price"
-     },
-     "f575ab7": "The first conversation is free. No pressure, no obligation. Thomas replies within 24 hours.",
      "fed4d32": {
       "src": "/assets/photos/couple-beach-sunset.jpg",
       "alt": "A couple walking hand in hand on a beach at sunset"
@@ -1049,16 +1045,14 @@ export const pageDefaults = {
     }
    },
    {
-    "id": "your-days-are-probably-just-fi",
-    "type": "emotional-resolution-your-days-are-probably-just-fi",
+    "id": "k-for",
+    "type": "emotional-resolution-k-for",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "ff0a08b": "Your days are probably “just fine.”",
-     "f9b96da": "<strong>Peace and happiness feel like someday.</strong> Feeling great gets put on hold until the right conditions are met.",
-     "f92224c": "<strong>The same trigger gets the same reaction.</strong> You know it is out of proportion, and it still takes over.",
-     "fc61dd0": "<strong>Something keeps the two of you stuck.</strong> A feeling gets in the way of closeness, whether it is worry, grief, anger or avoidance.",
-     "f45087c": "What if someday could become right now? That is the shift this work points to.",
+     "f7f3637": "Our body keeps somatic traces of all our experiences and especially those that seem traumatic. Traumatic by definition is something unbearable. Highly stressful situations can seem traumatic to an individual, especially a child.",
+     "fbb3975": "When exposed to a stimulus that reminds the body of a past event the viscero-somatic memory linked to this event is reactivated, creating the base of a disruptive emotional response.",
+     "fdd4992": "The Stages Of Love uses EmRes® to fulfill our commitment for couples and individuals having the experience of Love present more often and resolving difficulties they have in cohabitating, raising children, and growing old.",
      "f58c063": {
       "src": "/assets/photos/couple-bench.jpg",
       "alt": "A couple sitting close together on a bench"
@@ -1066,18 +1060,17 @@ export const pageDefaults = {
     }
    },
    {
-    "id": "what-a-session-is-like",
-    "type": "emotional-resolution-what-a-session-is-like",
+    "id": "k-method",
+    "type": "emotional-resolution-k-method",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "fd0d1ec": "What a session is like.",
-     "fe3d89c": "You choose one thing",
-     "f17abdd": "You and Thomas pick one specific reaction you would like to change. You do not have to share private details or go back over your history.",
-     "fd4f0b9": "A quiet, simple session",
-     "f7bc05f": "You sit comfortably and stay fully awake. It feels like a casual conversation, with no physical contact. A typical session runs 15 to 45 minutes, by Zoom, phone or in person.",
-     "f7c606a": "A follow-up",
-     "f11bac3": "After some time has passed, you check in to see how the reaction is now. The follow-up is included."
+     "f7be47e": "We deal directly and effectively with Phobias, Inhibitions, Loss, Anxiety, Grief, Anger, Depression, Stress, and Avoidance. Everything that might make an individual or couple feel stuck, become aggressive, run from issues, feel annoyed, frustrated, or unhappy can be brought to your EmRes® session. You and your partner are not at the effect of your emotions, regardless of their intensity. We will work with your natural ability to resolve them permanently. Once resolved the stressful emotion or trigger will not return. Dealing with any or all of these issues or behaviors removes barriers once in the way of you having a happy life and love-filled relationships.",
+     "f7cdcd9": "One session, including, a follow up is $325.",
+     "f79ffaa": {
+      "label": "Book a Consultation",
+      "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
+     }
     }
    },
    {
@@ -1090,39 +1083,55 @@ export const pageDefaults = {
       "src": "/assets/photos/holding-hands-lake.jpg",
       "alt": "Two people holding hands beside a lake"
      },
-     "fbe9c75": "You are not at the effect of your emotions, however strong they feel."
+     "f3beedc": "You and your partner are not at the effect of your emotions, regardless of their intensity."
     }
    },
    {
-    "id": "price",
-    "type": "emotional-resolution-price",
+    "id": "how-does-emres-work",
+    "type": "emotional-resolution-how-does-emres-work",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "f7ca84d": "One session, one price.",
-     "f24b55b": "Start with a complimentary conversation to see whether it is right for you.",
-     "f428bf0": "Emotional Resolution session",
-     "fdc4e25": "One EmRes® session, plus a follow-up appointment. For individuals or partners, by Zoom, phone or in person.",
-     "fc63574": "$325",
-     "f794de9": {
-      "label": "Talk it over with Thomas first",
-      "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
-     }
+     "f51992f": "How does EmRes® Work?",
+     "fde15ab": "EmRes® connects you to the origin of a difficult emotion through your physical sensations and modulates the unwanted emotional response permanently. This simple yet rarely used physiologic capacity is innate to all human beings.",
+     "fd1678b": "Emotional Resolution (EmRes®) is grounded in the latest findings of neuroscience researchers and authors such as Lisa Barrett Feldman, Bruce McEwen, Joseph Ledoux, and Peter Levine. The method is a natural, safe, and durable process. The brain has long been recognized as capable of self-regulatory activity. This process serves as the basis of Milton Erickson’s “Hypnotherapy: An Exploratory Casebook”, in which he describes the creative, solution-generating power of the unconscious mind working in parallel with and independently from the conscious mind.",
+     "f68623d": "The Emotional Health Institute was founded by a group of international professionals fascinated by the understanding of our emotional functioning and specifically how the body can naturally resolve disruptive emotional patterns. Today, through their research, studies, and practices they are committed to creating communities where individuals, children, and families are thriving emotionally; free from disruptive emotional patterns and the otherwise long-lasting effects of trauma and stress."
     }
    },
    {
-    "id": "how-it-works",
-    "type": "emotional-resolution-how-it-works",
+    "id": "k-faq",
+    "type": "emotional-resolution-k-faq",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "f114d8a": "How it works.",
-     "f210d94": "At the base of Emotional Resolution (EmRes®) is a precise process called <strong>viscero-somatic quieting</strong>. Our body keeps somatic traces of all our experiences, especially the ones that seem traumatic. When something reminds the body of a past event, that memory is reactivated and creates the base of a disruptive emotional response.",
-     "f3657e7": "EmRes® connects you to the origin of a difficult emotion through your physical sensations and quiets the unwanted response. This simple, rarely used capacity is innate to every human being, and the method is a natural, safe and durable process.",
-     "fe8c524": "It is grounded in the findings of neuroscience researchers and authors such as Lisa Feldman Barrett, Bruce McEwen, Joseph LeDoux and Peter Levine. The Emotional Health Institute was founded by a group of international professionals who study how the body can naturally resolve disruptive emotional patterns, and Thomas is certified in the practice.",
-     "f80f8f0": "What it deals with",
-     "f2b915e": "Phobias, inhibitions, loss, anxiety, grief, anger, depression, stress and avoidance. Anything that makes you or the two of you feel stuck, aggressive, annoyed, frustrated or unhappy can be brought to a session. You are not at the effect of your emotions, regardless of their intensity.",
-     "fcc735b": "Thomas uses EmRes® alongside his couples coaching. <a href=\"couples.html\">See couples coaching</a>"
+     "f4dfbcc": {
+      "src": "/assets/photos/older-couple-outdoors.jpg",
+      "alt": "An older couple smiling together outdoors"
+     },
+     "f37189e": "Does it work with \"deep-seated\" or intense emotions?",
+     "f5e8e5f": "To the brain and body, all emotions are equal and can be quickly resolved. Although the emotional pattern may be been present for years or decades, the stressful emotions related to the specific situation can easily be resolved.",
+     "f9888de": "How long do the results last?",
+     "fe6117b": "Once the natural capacity to resolve the emotional stress is accessed through the EmRes® session, the emotional reaction to the specific trigger will not return. It is the design of the body-mind.",
+     "fa1f6c0": "How many sessions are needed?",
+     "fe45c6a": "One EmRes® session permanently resolves the emotional behavior to a specific trigger. After some time has passed, a follow-up appointment is scheduled to ensure the emotion is fully resolved.",
+     "fc0c053": "Often, there are several aspects of life affected by a person's anxiety, depression, PTSD, and anger, to name a few. It is unrealistic to assume one EmRes session will resolve all anxiety or all depression. However, people often report an improvement in their anxiety in other areas of life. We simply ask our clients, \"How is your anxiety (or any emotional reaction or thought) affecting your present-day life?\" From there the client chooses which area in life they would like to permanently resolve and experience positive change. It is a simple approach with profound results."
+    }
+   },
+   {
+    "id": "what-happens-during-an-emres-s",
+    "type": "emotional-resolution-what-happens-during-an-emres-s",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f1372bb": "What happens during an EmRes® Session?",
+     "f1423b0": "Emotional Resolution sessions are facilitated by Zoom video, phone, or in person.",
+     "f3e1e4d": "You will be sitting comfortably.",
+     "f215e22": "You are fully conscious during the session.",
+     "f33bfeb": "There is no need to share any private details or personal history.",
+     "fa70ffd": "There is no physical contact.",
+     "feb9a71": "The process is like having a casual conversation.",
+     "f86d459": "A typical session is 15-45 minutes.",
+     "f2a0bb6": "After the session, a follow-up appointment is made to ensure positive results."
     }
    },
    {
@@ -1143,43 +1152,15 @@ export const pageDefaults = {
     }
    },
    {
-    "id": "good-questions",
-    "type": "emotional-resolution-good-questions",
+    "id": "finale",
+    "type": "emotional-resolution-finale",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "f4dfbcc": {
-      "src": "/assets/photos/older-couple-outdoors.jpg",
-      "alt": "An older couple smiling together outdoors"
-     },
-     "f5d09ae": "Good questions.",
-     "f9aa909": "Is this therapy?",
-     "f08497b": "No. Thomas is a coach, not a therapist. EmRes® is not a diagnosis or treatment, and it is not a substitute for mental health care. If you are struggling, please also talk with a licensed professional.",
-     "f6935cf": "Does it work on strong or long-standing feelings?",
-     "f7226ac": "To the brain and body, all emotions are equal and can be quickly resolved. The emotional pattern may have been there for years or decades, and the stressful emotion tied to a specific situation can still be resolved.",
-     "f9888de": "How long do the results last?",
-     "fdb6fd6": "Once your natural capacity to resolve the stress is reached in the session, the emotional reaction to that specific trigger does not return. That is the design of the body and mind. A follow-up appointment makes sure it has settled.",
-     "ff7442e": "How many sessions will I need?",
-     "f52ae01": "One session resolves the reaction to one specific trigger, and a follow-up checks that it is fully resolved. Anxiety, depression or anger often touch several parts of life, so it is unrealistic to expect one session to resolve all of it. You choose the area you most want to change, and people often report improvement in other areas too. Results vary.",
-     "fb456dc": "Do I have to talk about my past?",
-     "fd11049": "No. You do not need to share private details or personal history. It is a simple conversation.",
-     "f69a524": "Where do we meet?",
-     "f998ec0": "By Zoom or phone, or in person in San Francisco."
-    }
-   },
-   {
-    "id": "start-with-a-conversation",
-    "type": "emotional-resolution-start-with-a-conversation",
-    "hidden": false,
-    "userAdded": false,
-    "data": {
-     "fca16c1": "Start with a conversation.",
-     "f624031": "It is free, and you will know more afterward than you do now.",
-     "ff3cac3": {
-      "label": "Schedule a complimentary session",
+     "f79ffaa": {
+      "label": "Book a Consultation",
       "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
-     },
-     "f1c62ff": "Or call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>. Thomas replies within 24 hours."
+     }
     }
    }
   ]

@@ -3766,40 +3766,35 @@ export const blockSchemas = {
    }
   }
  },
- "emotional-resolution-when-a-trigger-keeps-running-t": {
+ "emotional-resolution-viscero-somatic-quieting": {
   "label": "Top banner",
-  "description": "3 texts, 2 buttons or links, 1 photo",
+  "description": "3 texts, 1 button or link, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f5ade64": {
+   "f8fca34": {
+    "type": "text",
+    "label": "Paragraph: “What is Emotional Resolution®”",
+    "max": 60,
+    "multiline": true,
+    "direct": false
+   },
+   "f174058": {
     "type": "richtext",
-    "label": "Main heading: “When a trigger keeps running…”",
+    "label": "Main heading: “Viscero-somatic Quieting”",
     "max": 300
    },
-   "f276777": {
+   "f810e49": {
     "type": "text",
-    "label": "Paragraph: “Emotional Resolution (EmRes®)…”",
-    "max": 395,
+    "label": "Paragraph: “At the base of Emotional…”",
+    "max": 179,
     "multiline": true,
     "direct": false
    },
-   "ff3cac3": {
+   "f79ffaa": {
     "type": "link",
-    "label": "Button: “Schedule a complimentary session”",
-    "labelMax": 58
-   },
-   "fd7b161": {
-    "type": "link",
-    "label": "Link: “See the price”",
+    "label": "Button: “Book a Consultation”",
     "labelMax": 40
-   },
-   "f575ab7": {
-    "type": "text",
-    "label": "Paragraph: “The first conversation is free.…”",
-    "max": 155,
-    "multiline": true,
-    "direct": false
    },
    "fed4d32": {
     "type": "image",
@@ -3808,55 +3803,43 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "f5ade64": "When a trigger keeps <em>running the show.</em>",
-   "f276777": "Emotional Resolution (EmRes®) is a somatic, body-based practice. In a short, quiet session it deals directly with anxiety, grief, anger and some forms of depression, so you can have more peace and more love in your life, more often.",
-   "ff3cac3": {
-    "label": "Schedule a complimentary session",
+   "f8fca34": "What is Emotional Resolution®",
+   "f174058": "Viscero-somatic <em>Quieting</em>",
+   "f810e49": "At the base of Emotional Resolution® or EmRes® is a precise process that we call viscero-somatic quieting",
+   "f79ffaa": {
+    "label": "Book a Consultation",
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
    },
-   "fd7b161": {
-    "label": "See the price",
-    "href": "#price"
-   },
-   "f575ab7": "The first conversation is free. No pressure, no obligation. Thomas replies within 24 hours.",
    "fed4d32": {
     "src": "/assets/photos/couple-beach-sunset.jpg",
     "alt": "A couple walking hand in hand on a beach at sunset"
    }
   }
  },
- "emotional-resolution-your-days-are-probably-just-fi": {
-  "label": "Your days are probably “just…",
-  "description": "5 texts, 1 photo",
+ "emotional-resolution-k-for": {
+  "label": "Section",
+  "description": "3 texts, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "ff0a08b": {
+   "f7f3637": {
     "type": "text",
-    "label": "Section heading: “Your days are probably “just…”",
-    "max": 60,
-    "multiline": false,
+    "label": "Paragraph: “Our body keeps somatic traces…”",
+    "max": 388,
+    "multiline": true,
     "direct": false
    },
-   "f9b96da": {
-    "type": "richtext",
-    "label": "List item: “Peace and happiness feel like…”",
-    "max": 300
-   },
-   "f92224c": {
-    "type": "richtext",
-    "label": "List item: “The same trigger gets the same…”",
-    "max": 300
-   },
-   "fc61dd0": {
-    "type": "richtext",
-    "label": "List item: “Something keeps the two of you…”",
-    "max": 300
-   },
-   "f45087c": {
+   "fbb3975": {
     "type": "text",
-    "label": "Paragraph: “What if someday could become…”",
-    "max": 133,
+    "label": "Paragraph: “When exposed to a stimulus that…”",
+    "max": 310,
+    "multiline": true,
+    "direct": false
+   },
+   "fdd4992": {
+    "type": "text",
+    "label": "Paragraph: “The Stages Of Love uses EmRes®…”",
+    "max": 378,
     "multiline": true,
     "direct": false
    },
@@ -3867,81 +3850,48 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "ff0a08b": "Your days are probably “just fine.”",
-   "f9b96da": "<strong>Peace and happiness feel like someday.</strong> Feeling great gets put on hold until the right conditions are met.",
-   "f92224c": "<strong>The same trigger gets the same reaction.</strong> You know it is out of proportion, and it still takes over.",
-   "fc61dd0": "<strong>Something keeps the two of you stuck.</strong> A feeling gets in the way of closeness, whether it is worry, grief, anger or avoidance.",
-   "f45087c": "What if someday could become right now? That is the shift this work points to.",
+   "f7f3637": "Our body keeps somatic traces of all our experiences and especially those that seem traumatic. Traumatic by definition is something unbearable. Highly stressful situations can seem traumatic to an individual, especially a child.",
+   "fbb3975": "When exposed to a stimulus that reminds the body of a past event the viscero-somatic memory linked to this event is reactivated, creating the base of a disruptive emotional response.",
+   "fdd4992": "The Stages Of Love uses EmRes® to fulfill our commitment for couples and individuals having the experience of Love present more often and resolving difficulties they have in cohabitating, raising children, and growing old.",
    "f58c063": {
     "src": "/assets/photos/couple-bench.jpg",
     "alt": "A couple sitting close together on a bench"
    }
   }
  },
- "emotional-resolution-what-a-session-is-like": {
-  "label": "What a session is like.",
-  "description": "7 texts",
+ "emotional-resolution-k-method": {
+  "label": "Section",
+  "description": "2 texts, 1 button or link",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "fd0d1ec": {
+   "f7be47e": {
     "type": "text",
-    "label": "Section heading: “What a session is like.”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fe3d89c": {
-    "type": "text",
-    "label": "Sub-heading: “You choose one thing”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f17abdd": {
-    "type": "text",
-    "label": "Paragraph: “You and Thomas pick one…”",
-    "max": 235,
+    "label": "Paragraph: “We deal directly and…”",
+    "max": 833,
     "multiline": true,
     "direct": false
    },
-   "fd4f0b9": {
+   "f7cdcd9": {
     "type": "text",
-    "label": "Sub-heading: “A quiet, simple session”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f7bc05f": {
-    "type": "text",
-    "label": "Paragraph: “You sit comfortably and stay…”",
-    "max": 296,
+    "label": "Paragraph: “One session, including, a…”",
+    "max": 75,
     "multiline": true,
     "direct": false
    },
-   "f7c606a": {
-    "type": "text",
-    "label": "Sub-heading: “A follow-up”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f11bac3": {
-    "type": "text",
-    "label": "Paragraph: “After some time has passed, you…”",
-    "max": 169,
-    "multiline": true,
-    "direct": false
+   "f79ffaa": {
+    "type": "link",
+    "label": "Button: “Book a Consultation”",
+    "labelMax": 40
    }
   },
   "defaults": {
-   "fd0d1ec": "What a session is like.",
-   "fe3d89c": "You choose one thing",
-   "f17abdd": "You and Thomas pick one specific reaction you would like to change. You do not have to share private details or go back over your history.",
-   "fd4f0b9": "A quiet, simple session",
-   "f7bc05f": "You sit comfortably and stay fully awake. It feels like a casual conversation, with no physical contact. A typical session runs 15 to 45 minutes, by Zoom, phone or in person.",
-   "f7c606a": "A follow-up",
-   "f11bac3": "After some time has passed, you check in to see how the reaction is now. The follow-up is included."
+   "f7be47e": "We deal directly and effectively with Phobias, Inhibitions, Loss, Anxiety, Grief, Anger, Depression, Stress, and Avoidance. Everything that might make an individual or couple feel stuck, become aggressive, run from issues, feel annoyed, frustrated, or unhappy can be brought to your EmRes® session. You and your partner are not at the effect of your emotions, regardless of their intensity. We will work with your natural ability to resolve them permanently. Once resolved the stressful emotion or trigger will not return. Dealing with any or all of these issues or behaviors removes barriers once in the way of you having a happy life and love-filled relationships.",
+   "f7cdcd9": "One session, including, a follow up is $325.",
+   "f79ffaa": {
+    "label": "Book a Consultation",
+    "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
+   }
   }
  },
  "emotional-resolution-k-band": {
@@ -3955,11 +3905,11 @@ export const blockSchemas = {
     "label": "Photo: Two people holding hands beside…",
     "decorative": false
    },
-   "fbe9c75": {
+   "f3beedc": {
     "type": "text",
-    "label": "Quote: “You are not at the effect of…”",
-    "max": 118,
-    "multiline": false,
+    "label": "Quote: “You and your partner are not at…”",
+    "max": 155,
+    "multiline": true,
     "direct": false
    }
   },
@@ -3968,128 +3918,206 @@ export const blockSchemas = {
     "src": "/assets/photos/holding-hands-lake.jpg",
     "alt": "Two people holding hands beside a lake"
    },
-   "fbe9c75": "You are not at the effect of your emotions, however strong they feel."
+   "f3beedc": "You and your partner are not at the effect of your emotions, regardless of their intensity."
   }
  },
- "emotional-resolution-price": {
-  "label": "One session, one price.",
-  "description": "5 texts, 1 button or link",
+ "emotional-resolution-how-does-emres-work": {
+  "label": "How does EmRes® Work?",
+  "description": "4 texts",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f7ca84d": {
+   "f51992f": {
     "type": "text",
-    "label": "Section heading: “One session, one price.”",
+    "label": "Section heading: “How does EmRes® Work?”",
     "max": 60,
     "multiline": false,
     "direct": false
    },
-   "f24b55b": {
-    "type": "text",
-    "label": "Paragraph: “Start with a complimentary…”",
-    "max": 128,
-    "multiline": true,
-    "direct": false
-   },
-   "f428bf0": {
-    "type": "text",
-    "label": "Sub-heading: “Emotional Resolution session”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fdc4e25": {
-    "type": "text",
-    "label": "Paragraph: “One EmRes® session, plus a…”",
-    "max": 182,
-    "multiline": true,
-    "direct": false
-   },
-   "fc63574": {
-    "type": "text",
-    "label": "Text: “$325”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f794de9": {
-    "type": "link",
-    "label": "Button: “Talk it over with Thomas first”",
-    "labelMax": 54
-   }
-  },
-  "defaults": {
-   "f7ca84d": "One session, one price.",
-   "f24b55b": "Start with a complimentary conversation to see whether it is right for you.",
-   "f428bf0": "Emotional Resolution session",
-   "fdc4e25": "One EmRes® session, plus a follow-up appointment. For individuals or partners, by Zoom, phone or in person.",
-   "fc63574": "$325",
-   "f794de9": {
-    "label": "Talk it over with Thomas first",
-    "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
-   }
-  }
- },
- "emotional-resolution-how-it-works": {
-  "label": "How it works.",
-  "description": "7 texts",
-  "maxCopies": 1,
-  "required": false,
-  "fields": {
-   "f114d8a": {
-    "type": "text",
-    "label": "Section heading: “How it works.”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f210d94": {
-    "type": "richtext",
-    "label": "Paragraph: “At the base of Emotional…”",
-    "max": 555
-   },
-   "f3657e7": {
+   "fde15ab": {
     "type": "text",
     "label": "Paragraph: “EmRes® connects you to the…”",
-    "max": 400,
+    "max": 388,
     "multiline": true,
     "direct": false
    },
-   "fe8c524": {
+   "fd1678b": {
     "type": "text",
-    "label": "Paragraph: “It is grounded in the findings…”",
-    "max": 435,
+    "label": "Paragraph: “Emotional Resolution (EmRes®)…”",
+    "max": 697,
     "multiline": true,
     "direct": false
    },
-   "f80f8f0": {
+   "f68623d": {
     "type": "text",
-    "label": "Sub-heading: “What it deals with”",
+    "label": "Paragraph: “The Emotional Health Institute…”",
+    "max": 618,
+    "multiline": true,
+    "direct": false
+   }
+  },
+  "defaults": {
+   "f51992f": "How does EmRes® Work?",
+   "fde15ab": "EmRes® connects you to the origin of a difficult emotion through your physical sensations and modulates the unwanted emotional response permanently. This simple yet rarely used physiologic capacity is innate to all human beings.",
+   "fd1678b": "Emotional Resolution (EmRes®) is grounded in the latest findings of neuroscience researchers and authors such as Lisa Barrett Feldman, Bruce McEwen, Joseph Ledoux, and Peter Levine. The method is a natural, safe, and durable process. The brain has long been recognized as capable of self-regulatory activity. This process serves as the basis of Milton Erickson’s “Hypnotherapy: An Exploratory Casebook”, in which he describes the creative, solution-generating power of the unconscious mind working in parallel with and independently from the conscious mind.",
+   "f68623d": "The Emotional Health Institute was founded by a group of international professionals fascinated by the understanding of our emotional functioning and specifically how the body can naturally resolve disruptive emotional patterns. Today, through their research, studies, and practices they are committed to creating communities where individuals, children, and families are thriving emotionally; free from disruptive emotional patterns and the otherwise long-lasting effects of trauma and stress."
+  }
+ },
+ "emotional-resolution-k-faq": {
+  "label": "Section",
+  "description": "7 texts, 1 photo",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f4dfbcc": {
+    "type": "image",
+    "label": "Photo: An older couple smiling…",
+    "decorative": false
+   },
+   "f37189e": {
+    "type": "text",
+    "label": "Question: “Does it work with \"deep-seated\"…”",
+    "max": 89,
+    "multiline": false,
+    "direct": false
+   },
+   "f5e8e5f": {
+    "type": "text",
+    "label": "Answer: “To the brain and body, all…”",
+    "max": 388,
+    "multiline": true,
+    "direct": false
+   },
+   "f9888de": {
+    "type": "text",
+    "label": "Question: “How long do the results last?”",
     "max": 60,
     "multiline": false,
     "direct": false
    },
-   "f2b915e": {
+   "fe6117b": {
     "type": "text",
-    "label": "Paragraph: “Phobias, inhibitions, loss,…”",
-    "max": 400,
+    "label": "Answer: “Once the natural capacity to…”",
+    "max": 334,
     "multiline": true,
     "direct": false
    },
-   "fcc735b": {
-    "type": "richtext",
-    "label": "Paragraph: “Thomas uses EmRes® alongside…”",
-    "max": 300
+   "fa1f6c0": {
+    "type": "text",
+    "label": "Question: “How many sessions are needed?”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "fe45c6a": {
+    "type": "text",
+    "label": "Answer: “One EmRes® session permanently…”",
+    "max": 325,
+    "multiline": true,
+    "direct": false
+   },
+   "fc0c053": {
+    "type": "text",
+    "label": "Answer: “Often, there are several…”",
+    "max": 724,
+    "multiline": true,
+    "direct": false
    }
   },
   "defaults": {
-   "f114d8a": "How it works.",
-   "f210d94": "At the base of Emotional Resolution (EmRes®) is a precise process called <strong>viscero-somatic quieting</strong>. Our body keeps somatic traces of all our experiences, especially the ones that seem traumatic. When something reminds the body of a past event, that memory is reactivated and creates the base of a disruptive emotional response.",
-   "f3657e7": "EmRes® connects you to the origin of a difficult emotion through your physical sensations and quiets the unwanted response. This simple, rarely used capacity is innate to every human being, and the method is a natural, safe and durable process.",
-   "fe8c524": "It is grounded in the findings of neuroscience researchers and authors such as Lisa Feldman Barrett, Bruce McEwen, Joseph LeDoux and Peter Levine. The Emotional Health Institute was founded by a group of international professionals who study how the body can naturally resolve disruptive emotional patterns, and Thomas is certified in the practice.",
-   "f80f8f0": "What it deals with",
-   "f2b915e": "Phobias, inhibitions, loss, anxiety, grief, anger, depression, stress and avoidance. Anything that makes you or the two of you feel stuck, aggressive, annoyed, frustrated or unhappy can be brought to a session. You are not at the effect of your emotions, regardless of their intensity.",
-   "fcc735b": "Thomas uses EmRes® alongside his couples coaching. <a href=\"couples.html\">See couples coaching</a>"
+   "f4dfbcc": {
+    "src": "/assets/photos/older-couple-outdoors.jpg",
+    "alt": "An older couple smiling together outdoors"
+   },
+   "f37189e": "Does it work with \"deep-seated\" or intense emotions?",
+   "f5e8e5f": "To the brain and body, all emotions are equal and can be quickly resolved. Although the emotional pattern may be been present for years or decades, the stressful emotions related to the specific situation can easily be resolved.",
+   "f9888de": "How long do the results last?",
+   "fe6117b": "Once the natural capacity to resolve the emotional stress is accessed through the EmRes® session, the emotional reaction to the specific trigger will not return. It is the design of the body-mind.",
+   "fa1f6c0": "How many sessions are needed?",
+   "fe45c6a": "One EmRes® session permanently resolves the emotional behavior to a specific trigger. After some time has passed, a follow-up appointment is scheduled to ensure the emotion is fully resolved.",
+   "fc0c053": "Often, there are several aspects of life affected by a person's anxiety, depression, PTSD, and anger, to name a few. It is unrealistic to assume one EmRes session will resolve all anxiety or all depression. However, people often report an improvement in their anxiety in other areas of life. We simply ask our clients, \"How is your anxiety (or any emotional reaction or thought) affecting your present-day life?\" From there the client chooses which area in life they would like to permanently resolve and experience positive change. It is a simple approach with profound results."
+  }
+ },
+ "emotional-resolution-what-happens-during-an-emres-s": {
+  "label": "What happens during an EmRes®…",
+  "description": "9 texts",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f1372bb": {
+    "type": "text",
+    "label": "Section heading: “What happens during an EmRes®…”",
+    "max": 65,
+    "multiline": false,
+    "direct": false
+   },
+   "f1423b0": {
+    "type": "text",
+    "label": "Paragraph: “Emotional Resolution sessions…”",
+    "max": 138,
+    "multiline": true,
+    "direct": false
+   },
+   "f3e1e4d": {
+    "type": "text",
+    "label": "Paragraph: “You will be sitting comfortably.”",
+    "max": 60,
+    "multiline": true,
+    "direct": false
+   },
+   "f215e22": {
+    "type": "text",
+    "label": "Paragraph: “You are fully conscious during…”",
+    "max": 74,
+    "multiline": true,
+    "direct": false
+   },
+   "f33bfeb": {
+    "type": "text",
+    "label": "Paragraph: “There is no need to share any…”",
+    "max": 113,
+    "multiline": true,
+    "direct": false
+   },
+   "fa70ffd": {
+    "type": "text",
+    "label": "Paragraph: “There is no physical contact.”",
+    "max": 60,
+    "multiline": true,
+    "direct": false
+   },
+   "feb9a71": {
+    "type": "text",
+    "label": "Paragraph: “The process is like having a…”",
+    "max": 84,
+    "multiline": true,
+    "direct": false
+   },
+   "f86d459": {
+    "type": "text",
+    "label": "Paragraph: “A typical session is 15-45…”",
+    "max": 60,
+    "multiline": true,
+    "direct": false
+   },
+   "f2a0bb6": {
+    "type": "text",
+    "label": "Paragraph: “After the session, a follow-up…”",
+    "max": 133,
+    "multiline": true,
+    "direct": false
+   }
+  },
+  "defaults": {
+   "f1372bb": "What happens during an EmRes® Session?",
+   "f1423b0": "Emotional Resolution sessions are facilitated by Zoom video, phone, or in person.",
+   "f3e1e4d": "You will be sitting comfortably.",
+   "f215e22": "You are fully conscious during the session.",
+   "f33bfeb": "There is no need to share any private details or personal history.",
+   "fa70ffd": "There is no physical contact.",
+   "feb9a71": "The process is like having a casual conversation.",
+   "f86d459": "A typical session is 15-45 minutes.",
+   "f2a0bb6": "After the session, a follow-up appointment is made to ensure positive results."
   }
  },
  "emotional-resolution-in-their-own-voices": {
@@ -4174,168 +4202,23 @@ export const blockSchemas = {
    "f50d822": "Kimberly"
   }
  },
- "emotional-resolution-good-questions": {
-  "label": "Good questions.",
-  "description": "13 texts, 1 photo",
+ "emotional-resolution-finale": {
+  "label": "Section",
+  "description": "1 button or link",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f4dfbcc": {
-    "type": "image",
-    "label": "Photo: An older couple smiling…",
-    "decorative": false
-   },
-   "f5d09ae": {
-    "type": "text",
-    "label": "Section heading: “Good questions.”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f9aa909": {
-    "type": "text",
-    "label": "Question: “Is this therapy?”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f08497b": {
-    "type": "text",
-    "label": "Answer: “No. Thomas is a coach, not a…”",
-    "max": 340,
-    "multiline": true,
-    "direct": false
-   },
-   "f6935cf": {
-    "type": "text",
-    "label": "Question: “Does it work on strong or…”",
-    "max": 84,
-    "multiline": false,
-    "direct": false
-   },
-   "f7226ac": {
-    "type": "text",
-    "label": "Answer: “To the brain and body, all…”",
-    "max": 368,
-    "multiline": true,
-    "direct": false
-   },
-   "f9888de": {
-    "type": "text",
-    "label": "Question: “How long do the results last?”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fdb6fd6": {
-    "type": "text",
-    "label": "Answer: “Once your natural capacity to…”",
-    "max": 395,
-    "multiline": true,
-    "direct": false
-   },
-   "ff7442e": {
-    "type": "text",
-    "label": "Question: “How many sessions will I need?”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f52ae01": {
-    "type": "text",
-    "label": "Answer: “One session resolves the…”",
-    "max": 440,
-    "multiline": true,
-    "direct": false
-   },
-   "fb456dc": {
-    "type": "text",
-    "label": "Question: “Do I have to talk about my past?”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fd11049": {
-    "type": "text",
-    "label": "Answer: “No. You do not need to share…”",
-    "max": 160,
-    "multiline": true,
-    "direct": false
-   },
-   "f69a524": {
-    "type": "text",
-    "label": "Question: “Where do we meet?”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f998ec0": {
-    "type": "text",
-    "label": "Answer: “By Zoom or phone, or in person…”",
-    "max": 82,
-    "multiline": true,
-    "direct": false
-   }
-  },
-  "defaults": {
-   "f4dfbcc": {
-    "src": "/assets/photos/older-couple-outdoors.jpg",
-    "alt": "An older couple smiling together outdoors"
-   },
-   "f5d09ae": "Good questions.",
-   "f9aa909": "Is this therapy?",
-   "f08497b": "No. Thomas is a coach, not a therapist. EmRes® is not a diagnosis or treatment, and it is not a substitute for mental health care. If you are struggling, please also talk with a licensed professional.",
-   "f6935cf": "Does it work on strong or long-standing feelings?",
-   "f7226ac": "To the brain and body, all emotions are equal and can be quickly resolved. The emotional pattern may have been there for years or decades, and the stressful emotion tied to a specific situation can still be resolved.",
-   "f9888de": "How long do the results last?",
-   "fdb6fd6": "Once your natural capacity to resolve the stress is reached in the session, the emotional reaction to that specific trigger does not return. That is the design of the body and mind. A follow-up appointment makes sure it has settled.",
-   "ff7442e": "How many sessions will I need?",
-   "f52ae01": "One session resolves the reaction to one specific trigger, and a follow-up checks that it is fully resolved. Anxiety, depression or anger often touch several parts of life, so it is unrealistic to expect one session to resolve all of it. You choose the area you most want to change, and people often report improvement in other areas too. Results vary.",
-   "fb456dc": "Do I have to talk about my past?",
-   "fd11049": "No. You do not need to share private details or personal history. It is a simple conversation.",
-   "f69a524": "Where do we meet?",
-   "f998ec0": "By Zoom or phone, or in person in San Francisco."
-  }
- },
- "emotional-resolution-start-with-a-conversation": {
-  "label": "Start with a conversation.",
-  "description": "3 texts, 1 button or link",
-  "maxCopies": 1,
-  "required": false,
-  "fields": {
-   "fca16c1": {
-    "type": "text",
-    "label": "Section heading: “Start with a conversation.”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f624031": {
-    "type": "text",
-    "label": "Paragraph: “It is free, and you will know…”",
-    "max": 104,
-    "multiline": true,
-    "direct": false
-   },
-   "ff3cac3": {
+   "f79ffaa": {
     "type": "link",
-    "label": "Button: “Schedule a complimentary session”",
-    "labelMax": 58
-   },
-   "f1c62ff": {
-    "type": "richtext",
-    "label": "Paragraph: “Or call 916-459-5704, or write…”",
-    "max": 300
+    "label": "Button: “Book a Consultation”",
+    "labelMax": 40
    }
   },
   "defaults": {
-   "fca16c1": "Start with a conversation.",
-   "f624031": "It is free, and you will know more afterward than you do now.",
-   "ff3cac3": {
-    "label": "Schedule a complimentary session",
+   "f79ffaa": {
+    "label": "Book a Consultation",
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
-   },
-   "f1c62ff": "Or call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>. Thomas replies within 24 hours."
+   }
   }
  },
  "datenight-date-night-without-the-hard-wo": {
