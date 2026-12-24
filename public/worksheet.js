@@ -22,8 +22,10 @@
         const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ws_defs' }) });
         const j = await r.json(); if (!j || !j.ok) return;
         const T = window.TK_WORKSHEETS = window.TK_WORKSHEETS || {};
+        const B = window.TK_WS_BUILTIN = window.TK_WS_BUILTIN || Object.assign({}, T);   // the worksheets that came with the site
         Object.keys(T).forEach(k => { if (T[k] && T[k].custom) delete T[k]; });
-        Object.entries(j.defs || {}).forEach(([id, d]) => { if (!T[id]) T[id] = Object.assign({ eyebrow: 'Worksheet', sub: '', pdf: '' }, d, { id, custom: true }); });
+        Object.keys(B).forEach(k => { T[k] = B[k]; });
+        Object.entries(j.defs || {}).forEach(([id, d]) => { T[id] = Object.assign({ eyebrow: 'Worksheet', sub: '', pdf: '' }, B[id] || {}, d, { id, custom: true, edited: !!B[id] }); });
       } catch { /* built-in worksheets still work */ }
     })());
   }

@@ -256,7 +256,7 @@
     ask(it ? 'Edit' : heads[kind], b => {
       if (kind === 'worksheet') {
         wsSel = document.createElement('select'); const defs = WSDEF(), groups = {};
-        Object.keys(defs).filter(id => id !== '__preview').forEach(id => { const g = defs[id].custom ? 'My worksheets' : (defs[id].eyebrow || 'Other').split(' \u00b7 ')[0]; (groups[g] = groups[g] || []).push(id); });
+        Object.keys(defs).filter(id => id !== '__preview').forEach(id => { const g = (defs[id].custom && !defs[id].edited) ? 'My worksheets' : (defs[id].eyebrow || 'Other').split(' \u00b7 ')[0]; (groups[g] = groups[g] || []).push(id); });
         Object.keys(groups).sort((a, c) => (a === 'My worksheets' ? -1 : c === 'My worksheets' ? 1 : a.localeCompare(c))).forEach(g => { const og = document.createElement('optgroup'); og.label = g; groups[g].sort((a, c) => defs[a].title.localeCompare(defs[c].title)).forEach(id => og.append(new Option(defs[id].title, id))); wsSel.append(og); });
         const cur = it && (it.url.match(/w=([\w-]+)/) || [])[1]; if (cur) wsSel.value = cur;
         field(b, 'Which worksheet?', wsSel, 'Clients fill it in right on the page, and you read their answers under "Worksheet answers".');
@@ -354,8 +354,8 @@
   // ---- worksheet builder: Thomas makes his own fillable worksheets ----
   // A worksheet is saved as data (title, sections, questions) in the database and shows up in "+ Worksheet" inside any lesson.
   const T = () => window.TK_WORKSHEETS || {};
-  const customs = () => Object.values(T()).filter(d => d && d.custom).sort((a, b) => a.title.localeCompare(b.title));
-  const builtins = () => Object.values(T()).filter(d => d && !d.custom && d.id !== '__preview');
+  const allWs = () => Object.values(T()).filter(d => d && d.id !== '__preview');
+  const builtins = () => allWs().filter(d => !d.custom || d.edited);
   const qid = (() => { let n = 0; return () => 'q' + Date.now().toString(36) + (n++); })();
   const clone = o => JSON.parse(JSON.stringify(o));
   const KINDNAME = { text: 'Short answer', long: 'Long answer', grid: 'Table', info: 'Words only' };
@@ -365,31 +365,34 @@
     const box = $('wsbox'); box.replaceChildren(el('p', 'empty', 'Loading...'));
     await window.TKWS.defs(true); wsEdit = null; $('whead').hidden = false; renderWsList();
   }
+  let wsQuery = '';
+  const wsProgram = d => (d.eyebrow || 'My worksheets').split(' \u00b7 ')[0];
+  const wsModule = d => (d.eyebrow || '').split(' \u00b7 ').slice(1).join(' \u00b7 ');
   function renderWsList() {
     const box = $('wsbox'); box.replaceChildren(); $('whead').hidden = false;
-    const mine = customs();
-    if (!mine.length) box.append(el('p', 'empty', 'You have not built a worksheet yet. Click "New worksheet", or make an editable copy of one of the ready-made ones below.'));
-    mine.forEach(d => {
-      const n = d.sections.reduce((a, s) => a + s.fields.filter(f => f.kind !== 'info').length, 0);
-      const c = el('div', 'card prog'); const top = el('div', 'prog-top'); const txt = el('div', 'prog-txt');
-      txt.append(el('h3', null, d.title), el('p', 'meta', `${d.eyebrow || 'Worksheet'} \u00b7 ${n} question${n === 1 ? '' : 's'}`));
-      top.append(txt, btn('Preview', 'ghost sm', () => window.open('worksheet.html?w=' + encodeURIComponent(d.id), '_blank')), btn('Edit', '', () => openWsEditor(d)),
-        btn('Delete', 'danger sm', () => { if (confirm(`Delete the worksheet "${d.title}"? Lessons that use it will no longer show it. Clients' saved answers are kept.`)) act({ action: 'wsdef_delete', id: d.id }, 'Deleted').then(loadWs); }));
-      c.append(top); box.append(c);
-    });
-    const det = el('details', 'card'); const s = el('summary'); s.append(el('span', 'ttl', 'Ready-made worksheets'), el('span', 'meta', builtins().length + ' worksheets')); det.append(s);
-    const inn = el('div', 'in'); inn.append(el('p', 'a-help', 'These came with the site and cannot be edited. To change the wording, make your own copy: it is saved as a new worksheet that you can edit. Clients who already answered the original keep their answers there.'));
-    const ul = el('ul', 'list'); builtins().sort((a, b) => (a.eyebrow || '').localeCompare(b.eyebrow || '') || a.title.localeCompare(b.title)).forEach(d => {
-      const li = el('li'); li.append(el('span', 'nm', d.title), el('span', 'meta', d.eyebrow || ''), btn('Make my own copy', 'ghost sm', () => copyBuiltin(d)));
-      ul.append(li);
-    });
-    inn.append(ul); det.append(inn); box.append(det);
-  }
-  async function copyBuiltin(d) {
-    const def = clone({ title: d.title + ' (my copy)', eyebrow: 'My worksheets', sub: d.sub || '', sections: d.sections });
-    const j = await call({ action: 'wsdef_save', def });
-    if (!j.ok) { toast(j.error || 'Something went wrong'); return; }
-    await window.TKWS.defs(true); toast('Copy made. You can edit it now.'); openWsEditor(T()[j.id]);
+    const q = el('input'); q.type = 'search'; q.className = 'wb-search'; q.placeholder = 'Search worksheets by name or module'; q.value = wsQuery; q.setAttribute('aria-label', 'Search worksheets');
+    const out = el('div'); box.append(q, out);
+    const draw = () => {
+      out.replaceChildren(); const s = wsQuery.trim().toLowerCase();
+      const items = allWs().filter(d => !s || (d.title + ' ' + (d.eyebrow || '')).toLowerCase().includes(s));
+      if (!items.length) { out.append(el('p', 'empty', s ? 'No worksheet matches "' + wsQuery + '".' : 'No worksheets yet. Click "New worksheet".')); return; }
+      const groups = {}; items.forEach(d => { (groups[wsProgram(d)] = groups[wsProgram(d)] || []).push(d); });
+      Object.keys(groups).sort((a, c) => (a === 'My worksheets' ? -1 : c === 'My worksheets' ? 1 : a.localeCompare(c))).forEach(g => {
+        const det = el('details', 'card'); det.open = !!s || g === 'My worksheets'; const sm = el('summary'); sm.append(el('span', 'ttl', g), el('span', 'meta', groups[g].length + (groups[g].length === 1 ? ' worksheet' : ' worksheets'))); det.append(sm);
+        const inn = el('div', 'in'); const ul = el('ul', 'list');
+        groups[g].sort((a, c) => (wsModule(a) || '').localeCompare(wsModule(c) || '', undefined, { numeric: true }) || a.title.localeCompare(c.title)).forEach(d => {
+          const li = el('li'); const nm = el('span', 'nm', d.title); li.append(nm);
+          const mod = wsModule(d); if (mod) li.append(el('span', 'meta', mod));
+          if (d.edited) li.append(el('span', 'tag', 'Edited')); else if (d.custom) li.append(el('span', 'tag', 'Mine'));
+          li.append(btn('Preview', 'ghost sm', () => window.open('worksheet.html?w=' + encodeURIComponent(d.id), '_blank')), btn('Edit', 'sm', () => openWsEditor(d)));
+          if (d.edited) li.append(btn('Restore original', 'ghost sm', () => { if (confirm('Put "' + d.title + '" back the way it came with the site? Your changes to its wording are removed. Clients\' saved answers are kept.')) act({ action: 'wsdef_delete', id: d.id }, 'Restored').then(loadWs); }));
+          else if (d.custom) li.append(btn('Delete', 'danger sm', () => { if (confirm('Delete the worksheet "' + d.title + '"? Lessons that use it will no longer show it. Clients\' saved answers are kept.')) act({ action: 'wsdef_delete', id: d.id }, 'Deleted').then(loadWs); }));
+          ul.append(li);
+        });
+        inn.append(ul); det.append(inn); out.append(det);
+      });
+    };
+    q.addEventListener('input', () => { wsQuery = q.value; draw(); }); draw();
   }
   $('addws').addEventListener('click', () => openWsEditor(null));
 

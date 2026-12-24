@@ -180,12 +180,12 @@ export default async function handler(req, res) {
       }
       case 'wsdef_save': {
         const def = cleanDef(b.def); if (!def) return fail(res, 400, 'Please give the worksheet a title and at least one question.');
-        let id = String(b.id || ''); if (!/^c-[\w-]{1,56}$/.test(id)) id = 'c-' + slug(def.title) + '-' + Math.random().toString(36).slice(2, 6);
+        let id = String(b.id || ''); if (!/^[\w-]{1,60}$/.test(id)) id = 'c-' + slug(def.title) + '-' + Math.random().toString(36).slice(2, 6);
         await db.upsert('custom_worksheets', { id, def, updated_at: new Date().toISOString() }, 'id');
         return res.json({ ok: true, id, def });
       }
       case 'wsdef_delete': {
-        const id = String(b.id || ''); if (!/^c-[\w-]{1,56}$/.test(id)) return fail(res, 400, 'That worksheet cannot be removed here.');
+        const id = String(b.id || ''); if (!/^[\w-]{1,60}$/.test(id)) return fail(res, 400, 'That worksheet cannot be removed here.');
         await db.remove('custom_worksheets', { id });
         return res.json({ ok: true });
       }

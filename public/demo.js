@@ -294,7 +294,7 @@
       case 'ws_overview': return ok({ rows: (d.ws || []).map(x => ({ client_id: x.client_id, client: (d.clients.find(c => c.id === x.client_id) || {}).name || 'Unknown', worksheet_id: x.worksheet_id, done: x.done, updated_at: x.updated_at, answered: Object.entries(x.answers).filter(([k, v]) => !k.startsWith('__') && k !== 'name' && k !== 'date' && String(v).trim()).length })).sort((p, q) => String(q.updated_at).localeCompare(String(p.updated_at))) });
       case 'wsdef_save': {
         const def = cleanDef(b.def); if (!def) return bad(400, 'Please give the worksheet a title and at least one question.');
-        let id = String(b.id || ''); if (!/^c-[\w-]{1,56}$/.test(id)) id = 'c-' + slug(def.title) + '-' + Math.random().toString(36).slice(2, 6);
+        let id = String(b.id || ''); if (!/^[\w-]{1,60}$/.test(id)) id = 'c-' + slug(def.title) + '-' + Math.random().toString(36).slice(2, 6);
         d.wdefs = d.wdefs || {}; d.wdefs[id] = def; save(d); return ok({ id, def });
       }
       case 'wsdef_delete': { if (d.wdefs) delete d.wdefs[String(b.id || '')]; save(d); return ok({}); }
