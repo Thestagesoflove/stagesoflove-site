@@ -449,7 +449,7 @@
       const c = el('div', 'wb-chip'); c.draggable = true; c.tabIndex = 0; c.setAttribute('role', 'button');
       const i = el('i', null, ic); const t = el('span'); t.append(el('b', null, nm), el('small', null, sm)); c.append(i, t);
       c.addEventListener('click', () => addPiece(k)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); addPiece(k); } });
-      c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'new:' + k); e.dataTransfer.effectAllowed = 'copy'; });
+      c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'new:' + k); e.dataTransfer.effectAllowed = 'copyMove'; });
       pal.append(c);
     });
     grid.append(pal);
@@ -466,7 +466,7 @@
     E.items.forEach((it, i) => {
       const c = el('div', 'wb-q' + (it.kind === 'head' ? ' head' : '') + (E.sel === it.id ? ' sel' : '')); cardEls[it.id] = c; c.dataset.id = it.id;
       const grip = el('span', 'wb-grip', '\u22ee\u22ee'); grip.title = 'Drag to move'; grip.addEventListener('mousedown', () => { c.draggable = true; }); grip.addEventListener('mouseup', () => { c.draggable = false; });
-      c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'move:' + it.id); e.dataTransfer.effectAllowed = 'move'; setTimeout(() => c.classList.add('drag'), 0); });
+      c.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'move:' + it.id); e.dataTransfer.effectAllowed = 'copyMove'; setTimeout(() => c.classList.add('drag'), 0); });
       c.addEventListener('dragend', () => { c.draggable = false; c.classList.remove('drag'); line.hidden = true; });
       c.addEventListener('click', () => { if (E.sel !== it.id) { E.sel = it.id; markSel(); renderPanel(); } });
       const tag = el('span', 'wb-tag', KINDNAME2[it.kind]);
@@ -495,7 +495,7 @@
       const cards = [...list.querySelectorAll('.wb-q')]; line.hidden = false;
       if (idx >= cards.length) list.append(line); else list.insertBefore(line, cards[idx]);
     };
-    paper.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; empty.classList.add('over'); showLine(place(e)); });
+    paper.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; empty.classList.add('over'); showLine(place(e)); });
     paper.addEventListener('dragleave', e => { if (!paper.contains(e.relatedTarget)) { line.hidden = true; empty.classList.remove('over'); } });
     paper.addEventListener('drop', e => {
       e.preventDefault(); const data = e.dataTransfer.getData('text/plain') || ''; const idx = place(e); line.hidden = true;
