@@ -88,8 +88,8 @@ export const pageDefaults = {
      "f59f976": "For more than 30 years, Thomas has helped people understand themselves, their relationships, and the patterns that keep them from the love they want. He has coached couples since 1995 and designed more than 25 programs, including The Seven Stages of Love and The Date Night Project.",
      "f1b339f": "The relationship becomes the classroom.<br>The individual becomes the student.<br>Life becomes the practice.",
      "f72b456": "Clients tend to describe him the same way: direct, compassionate, insightful.",
-     "f3b61b2": {
-      "label": "More about Thomas and The Heart Path",
+     "f6dcf62": {
+      "label": "Learn more about Thomas",
       "href": "about.html"
      }
     }
