@@ -1,12 +1,38 @@
 // One endpoint for the members area. POST { action, ... } with an optional Authorization: Bearer <token>.
 // Client actions: login, library, open, done.  Admin actions: admin_login, overview, save_program, delete_program,
 // save_item, delete_item, reorder, upload_url, save_client, delete_client, regen_code, ws_overview, ws_view.
-// Worksheet answers (client): ws_get, ws_all, ws_save.
+// Worksheet answers (client): ws_get, ws_all, ws_save. Worksheets Thomas builds: ws_defs (public), wsdef_save, wsdef_delete (admin).
 import { cors, db, sign, verify, safeEqual, normCode, newCode, signedDownload, signedUpload, removeFile, DEMO } from './_members.js';
 
 const fail = (res, code, error) => res.status(code).json({ ok: false, error });
 const KINDS = ['video', 'file', 'audio', 'text', 'link'];
 const str = (v, n) => String(v ?? '').trim().slice(0, n);
+// Custom worksheets Thomas builds in the admin. Kinds: text (one line), long (paragraph), grid (rows x columns), info (words only).
+const cleanList = (a, max, len) => (Array.isArray(a) ? a : []).slice(0, max).map(x => str(x, len)).filter(Boolean);
+function cleanDef(d) {
+  if (!d || typeof d !== 'object') return null;
+  const title = str(d.title, 120); if (!title) return null;
+  const seen = new Set(); let n = 0;
+  const sections = (Array.isArray(d.sections) ? d.sections : []).slice(0, 30).map(s => {
+    s = s || {};
+    const fields = (Array.isArray(s.fields) ? s.fields : []).slice(0, 60).map(f => {
+      f = f || {};
+      const kind = ['text', 'long', 'info', 'grid'].includes(f.kind) ? f.kind : 'long';
+      let id = String(f.id || '').replace(/[^\w]/g, '').slice(0, 40);
+      if (!id || seen.has(id)) id = 'q' + Date.now().toString(36) + (n++);
+      seen.add(id);
+      if (kind === 'info') { const text = str(f.text, 2000); return text ? { id, kind, text } : null; }
+      const label = str(f.label, 400); if (!label) return null;
+      const o = { id, kind, label }; if (f.hint) o.hint = str(f.hint, 300);
+      if (kind === 'grid') { o.rowLabel = str(f.rowLabel, 30); o.rows = cleanList(f.rows, 20, 60); o.cols = cleanList(f.cols, 6, 80); if (!o.rows.length || !o.cols.length) return null; }
+      return o;
+    }).filter(Boolean);
+    return { title: str(s.title, 160), intro: str(s.intro, 1500), fields };
+  }).filter(s => s.title || s.fields.length);
+  if (!sections.length) return null;
+  return { title, eyebrow: str(d.eyebrow, 120) || 'Worksheet', sub: str(d.sub, 300), sections };
+}
+const slug = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36) || 'worksheet';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // clean a worksheet answer object: text values and the two bookkeeping keys only
 function cleanAnswers(a) {
@@ -107,6 +133,12 @@ export default async function handler(req, res) {
         return res.json({ ok: true });
       }
 
+      // worksheets Thomas has built: public, so the worksheet page and the library can show them
+      case 'ws_defs': {
+        const rows = await db.select('custom_worksheets', {});
+        return res.json({ ok: true, defs: Object.fromEntries(rows.map(r => [r.id, r.def])) });
+      }
+
       // ---------- Thomas ----------
       case 'admin_login': {
         const pw = process.env.MEMBERS_ADMIN_PASSWORD || (DEMO ? 'demo' : '');
@@ -145,6 +177,17 @@ export default async function handler(req, res) {
       case 'ws_view': {
         const [x] = await db.select('worksheet_answers', { client_id: b.client_id, worksheet_id: String(b.w || '') });
         return res.json({ ok: true, answers: x ? x.answers : null, updated_at: x?.updated_at || null });
+      }
+      case 'wsdef_save': {
+        const def = cleanDef(b.def); if (!def) return fail(res, 400, 'Please give the worksheet a title and at least one question.');
+        let id = String(b.id || ''); if (!/^c-[\w-]{1,56}$/.test(id)) id = 'c-' + slug(def.title) + '-' + Math.random().toString(36).slice(2, 6);
+        await db.upsert('custom_worksheets', { id, def, updated_at: new Date().toISOString() }, 'id');
+        return res.json({ ok: true, id, def });
+      }
+      case 'wsdef_delete': {
+        const id = String(b.id || ''); if (!/^c-[\w-]{1,56}$/.test(id)) return fail(res, 400, 'That worksheet cannot be removed here.');
+        await db.remove('custom_worksheets', { id });
+        return res.json({ ok: true });
       }
       case 'save_program': {
         const title = str(b.title, 160); if (!title) return fail(res, 400, 'Please give the program a name.');

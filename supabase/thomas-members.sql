@@ -60,6 +60,15 @@ create table if not exists worksheet_answers (
 );
 
 alter table worksheet_answers enable row level security;
+
+-- Fillable worksheets Thomas builds himself in the admin page (Worksheets tab)
+create table if not exists custom_worksheets (
+  id text primary key,
+  def jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table custom_worksheets enable row level security;
 alter table programs enable row level security;
 alter table items enable row level security;
 alter table clients enable row level security;

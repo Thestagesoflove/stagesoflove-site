@@ -13,6 +13,20 @@
     for (const [id, a] of Object.entries(remote)) { const l = local(id); if ((a.__ts || 0) > (l.__ts || 0)) { localStorage.setItem('tk_ws_' + id, JSON.stringify(a)); n++; } else if ((l.__ts || 0) > (a.__ts || 0)) push(id); }
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('tk_ws_')) { const id = k.slice(6); if (!remote[id] && Object.keys(local(id)).length) push(id); } }
     return n; }
+  /* Worksheets Thomas builds in the admin live in the database. Load them into the same table as the built-in ones. */
+  let defsP;
+  function defs(force) {
+    if (force) defsP = null;
+    return defsP || (defsP = (async () => {
+      try {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ws_defs' }) });
+        const j = await r.json(); if (!j || !j.ok) return;
+        const T = window.TK_WORKSHEETS = window.TK_WORKSHEETS || {};
+        Object.keys(T).forEach(k => { if (T[k] && T[k].custom) delete T[k]; });
+        Object.entries(j.defs || {}).forEach(([id, d]) => { if (!T[id]) T[id] = Object.assign({ eyebrow: 'Worksheet', sub: '', pdf: '' }, d, { id, custom: true }); });
+      } catch { /* built-in worksheets still work */ }
+    })());
+  }
   function mount(root, id, opts = {}) {
   const W = (window.TK_WORKSHEETS || {})[id];
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -21,7 +35,7 @@
   const KEY = 'tk_ws_' + id;
   let data = {}; try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* empty */ }
   const state = el('span', 'ws-state', ''); let timer;
-  function save() { state.className = 'ws-state'; state.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(async () => { data.__ts = Date.now(); localStorage.setItem(KEY, JSON.stringify(data)); const synced = tok() ? await push(id) : false; state.className = 'ws-state ok'; state.textContent = synced ? 'Saved. Thomas can see your answers, and you can pick this up on any device.' : 'Saved on this device. You can close this and come back any time.'; }, 500); }
+  function save() { if (opts.preview) return; state.className = 'ws-state'; state.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(async () => { data.__ts = Date.now(); localStorage.setItem(KEY, JSON.stringify(data)); const synced = tok() ? await push(id) : false; state.className = 'ws-state ok'; state.textContent = synced ? 'Saved. Thomas can see your answers, and you can pick this up on any device.' : 'Saved on this device. You can close this and come back any time.'; }, 500); }
   const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 0) + 'px'; };
   function input(kind, key, label, hint) {
     const box = el('div', 'ws-f'); const lab = el('label', 'l', label); lab.htmlFor = 'f_' + key;
@@ -100,7 +114,7 @@
   window.addEventListener('afterprint', () => document.body.classList.remove('pr-ws'));
   return { state, tools, print: () => pr.click(), download: () => dl.click() };
   }
-  window.TKWS = { mount, push, hydrate };
+  window.TKWS = { mount, push, hydrate, defs };
   const r = document.getElementById('ws');
-  if (r && !r.dataset.manual) mount(r, new URLSearchParams(location.search).get('w') || 'heart-path-1');
+  if (r && !r.dataset.manual) defs().then(() => mount(r, new URLSearchParams(location.search).get('w') || 'heart-path-1'));
 })();

@@ -59,6 +59,7 @@
     if (!j.ok) { $('gnote').className = 'm-note bad'; $('gnote').textContent = j.error || ''; return; }
     gate.hidden = true; lib.hidden = false;
     programs = j.programs; name = j.name || '';
+    try { await window.TKWS.defs(); } catch { /* built-in worksheets still show */ }
     try { await window.TKWS.hydrate(); } catch { /* answers stay on this device */ }
     if (keep) return;
     const want = fromHash();

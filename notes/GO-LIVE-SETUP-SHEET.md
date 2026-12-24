@@ -16,7 +16,8 @@ Where: supabase.com, signed in as Thomas, project already created or create one 
    1. `supabase/001_site_editor.sql` (the site editor's tables)
    2. `supabase/thomas-members.sql` (programs, lessons, clients, progress, **worksheet answers**, the private file bucket)
    3. `supabase/thomas-library-seed.sql` (loads the whole Client Library: 9 programs, 173 lessons and files, plus one TEST client. Run it ONCE only)
-   4. Later, only when Thomas says Relationship ReFresh and Partners for Life are up to date: `supabase/optional-refresh-and-partners-content.sql` (80 items). Until then those two programs show "Updated content is coming soon." so nothing old is visible, as promised to Thomas on Dec 21-22.
+   4. `supabase/add-custom-worksheets.sql` (the table for worksheets Thomas builds himself in the admin Worksheets tab). Only needed if `thomas-members.sql` was run BEFORE Dec 23; a fresh run of the current `thomas-members.sql` already includes it. Safe to run twice.
+   5. Later, only when Thomas says Relationship ReFresh and Partners for Life are up to date: `supabase/optional-refresh-and-partners-content.sql` (80 items). Until then those two programs show "Updated content is coming soon." so nothing old is visible, as promised to Thomas on Dec 21-22.
 3. **Copy two values** (Project Settings > **API** or "API Keys"):
    - **Project URL**, looks like `https://abcdefgh.supabase.co`  -> this is `SUPABASE_URL`
    - The **service_role** key (on the newer screen it is called the **secret** key, starts `sb_secret_...`; the old style is a long `eyJ...` string) -> this is `SUPABASE_SERVICE_KEY`
@@ -75,6 +76,7 @@ In the site repo folder: `npm run editor:set-code -- --sql` prints one SQL state
 - [ ] `/members.html`: sign in with the TEST code. All programs show; Relationship ReFresh and Partners for Life say "coming soon".
 - [ ] Open a lesson > Worksheets > type something. The note under it says "Thomas can see your answers". Reload; the answer is still there. Open the same code in a private window; the answer is there too (this proves it is in the database, not the browser).
 - [ ] Tap **I am finished with this worksheet**. Thomas gets an email "Test client finished a worksheet".
+- [ ] `/admin.html` > Worksheets > New worksheet: add two questions, Save, then add it to a lesson with "+ Worksheet", open it as the TEST client and answer it.
 - [ ] `/admin.html`: sign in with `MEMBERS_ADMIN_PASSWORD`. **Worksheet answers** tab shows the answer. Open it with **Read**.
 - [ ] Admin > Clients: add a real client, copy their code, sign in as them in a private window.
 - [ ] Admin > Clients: **delete the TEST client**.

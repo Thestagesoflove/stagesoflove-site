@@ -36,7 +36,7 @@ export const safeEqual = (a, b) => {
 };
 
 // ---- store: Supabase over REST, or memory in demo mode ----
-const mem = { programs: [], items: [], clients: [], client_programs: [], progress: [], worksheet_answers: [] };
+const mem = { programs: [], items: [], clients: [], client_programs: [], progress: [], worksheet_answers: [], custom_worksheets: [] };
 let seeded = false;
 function seedDemo() {
   if (seeded) return; seeded = true;

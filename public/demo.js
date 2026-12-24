@@ -203,6 +203,32 @@
   // ---------- the same actions the real server answers ----------
   const WORDS = ['HEART', 'LOVE', 'SPARK', 'TRUST', 'GRACE', 'BLOOM', 'LIGHT', 'JOY', 'HOME', 'PATH'];
   const newCode = d => { for (;;) { const c = WORDS[Math.floor(Math.random() * WORDS.length)] + '-' + (1000 + Math.floor(Math.random() * 9000)); if (!d.clients.some(x => x.code === c)) return c; } };
+  // Custom worksheets Thomas builds in the admin. Kinds: text (one line), long (paragraph), grid (rows x columns), info (words only).
+  const cleanList = (a, max, len) => (Array.isArray(a) ? a : []).slice(0, max).map(x => str(x, len)).filter(Boolean);
+  function cleanDef(d) {
+    if (!d || typeof d !== 'object') return null;
+    const title = str(d.title, 120); if (!title) return null;
+    const seen = new Set(); let n = 0;
+    const sections = (Array.isArray(d.sections) ? d.sections : []).slice(0, 30).map(s => {
+      s = s || {};
+      const fields = (Array.isArray(s.fields) ? s.fields : []).slice(0, 60).map(f => {
+        f = f || {};
+        const kind = ['text', 'long', 'info', 'grid'].includes(f.kind) ? f.kind : 'long';
+        let id = String(f.id || '').replace(/[^\w]/g, '').slice(0, 40);
+        if (!id || seen.has(id)) id = 'q' + Date.now().toString(36) + (n++);
+        seen.add(id);
+        if (kind === 'info') { const text = str(f.text, 2000); return text ? { id, kind, text } : null; }
+        const label = str(f.label, 400); if (!label) return null;
+        const o = { id, kind, label }; if (f.hint) o.hint = str(f.hint, 300);
+        if (kind === 'grid') { o.rowLabel = str(f.rowLabel, 30); o.rows = cleanList(f.rows, 20, 60); o.cols = cleanList(f.cols, 6, 80); if (!o.rows.length || !o.cols.length) return null; }
+        return o;
+      }).filter(Boolean);
+      return { title: str(s.title, 160), intro: str(s.intro, 1500), fields };
+    }).filter(s => s.title || s.fields.length);
+    if (!sections.length) return null;
+    return { title, eyebrow: str(d.eyebrow, 120) || 'Worksheet', sub: str(d.sub, 300), sections };
+  }
+  const slug = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36) || 'worksheet';
   const ok = o => [200, { ok: true, ...o }];
   const bad = (code, error) => [code, { ok: false, error }];
   const norm = c => String(c || '').toUpperCase().replace(/\s+/g, '');
@@ -253,6 +279,7 @@
         if (ex) Object.assign(ex, row); else d.ws.push(row);
         save(d); return ok({});
       }
+      case 'ws_defs': return ok({ defs: d.wdefs || {} });
       case 'admin_login': return b.password === 'demo' ? ok({ token: 'demo-admin' }) : bad(401, 'That password is not right.');
     }
     if (role?.r !== 'admin') return bad(401, 'Please sign in.');
@@ -265,6 +292,12 @@
           status: Object.fromEntries(pr.map(p => [p.item_id, { opened: !!p.opened_at, done: !!p.done_at, at: p.done_at || p.opened_at }])) };
       }) });
       case 'ws_overview': return ok({ rows: (d.ws || []).map(x => ({ client_id: x.client_id, client: (d.clients.find(c => c.id === x.client_id) || {}).name || 'Unknown', worksheet_id: x.worksheet_id, done: x.done, updated_at: x.updated_at, answered: Object.entries(x.answers).filter(([k, v]) => !k.startsWith('__') && k !== 'name' && k !== 'date' && String(v).trim()).length })).sort((p, q) => String(q.updated_at).localeCompare(String(p.updated_at))) });
+      case 'wsdef_save': {
+        const def = cleanDef(b.def); if (!def) return bad(400, 'Please give the worksheet a title and at least one question.');
+        let id = String(b.id || ''); if (!/^c-[\w-]{1,56}$/.test(id)) id = 'c-' + slug(def.title) + '-' + Math.random().toString(36).slice(2, 6);
+        d.wdefs = d.wdefs || {}; d.wdefs[id] = def; save(d); return ok({ id, def });
+      }
+      case 'wsdef_delete': { if (d.wdefs) delete d.wdefs[String(b.id || '')]; save(d); return ok({}); }
       case 'ws_view': { const x = (d.ws || []).find(y => y.client_id === b.client_id && y.worksheet_id === b.w); return ok({ answers: x ? x.answers : null, updated_at: x ? x.updated_at : null }); }
       case 'save_program': {
         const title = str(b.title, 160); if (!title) return bad(400, 'Please give the program a name.');

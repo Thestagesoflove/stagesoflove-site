@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="worksheet.css">
 </head>
 <body>
 <header class="a-top"><span class="a-brand">The <em>Stages</em> of Love <small>Client Library admin</small></span><button class="a-btn ghost" id="out" hidden>Sign out</button></header>
@@ -22,6 +23,7 @@
 <section id="app" hidden>
   <nav class="a-tabs" role="tablist">
     <button role="tab" data-t="content" aria-selected="true">Programs &amp; content</button>
+    <button role="tab" data-t="worksheets" aria-selected="false">Worksheets</button>
     <button role="tab" data-t="clients" aria-selected="false">Clients &amp; codes</button>
     <button role="tab" data-t="progress" aria-selected="false">Progress</button>
     <button role="tab" data-t="answers" aria-selected="false">Worksheet answers</button>
@@ -32,6 +34,12 @@
     <div id="phead"><div class="a-bar"><h2>Programs</h2><button class="a-btn" id="addprog">Add a program</button></div>
     <p class="a-help">A program is a course, like &ldquo;The Couples Tune Up&rdquo;. Open one to build it: sections, then lessons, then the video, worksheet and downloads in each lesson.</p></div>
     <div id="programs"></div>
+  </div>
+
+  <div id="t-worksheets" hidden>
+    <div id="whead"><div class="a-bar"><h2>Worksheets</h2><button class="a-btn" id="addws">New worksheet</button></div>
+    <p class="a-help">Fillable worksheets your clients complete right on the site. Build one here, then add it to any lesson with &ldquo;+ Worksheet&rdquo;. Their answers appear under Worksheet answers.</p></div>
+    <div id="wsbox"></div>
   </div>
 
   <div id="t-clients" hidden>
@@ -60,6 +68,7 @@
 <script src="worksheets-more.js"></script>
 <script src="worksheets-assign.js"></script>
 <script src="worksheets-extra.js"></script>
+<script src="worksheet.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

@@ -259,3 +259,4 @@ blockquote{font:italic 400 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);margin:1.
 @media(max-width:560px){.choose{grid-template-columns:1fr}}
 .asks{font:500 .9rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .7rem}
 
+.shelf-link{display:grid;gap:1rem;align-content:start;color:inherit;text-decoration:none}.shelf-link:hover b{color:var(--coral)}.shelf-link:hover .cover{transform:translateY(-4px)}.cover{transition:transform .2s}
