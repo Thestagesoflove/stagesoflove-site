@@ -1182,6 +1182,10 @@ export const pageDefaults = {
       "label": "Ask Thomas how to get it",
       "href": "contact.html"
      },
+     "f246c57": {
+      "label": "Play the game",
+      "href": "datenight-play.html"
+     },
      "fff3b7c": {
       "label": "See how it works",
       "href": "#how"
@@ -1440,6 +1444,10 @@ export const pageDefaults = {
      "fac2fe7": {
       "label": "Webinars",
       "href": "webinars.html"
+     },
+     "f54923b": {
+      "label": "Date Night Project",
+      "href": "datenight.html"
      },
      "f5a95ed": {
       "label": "Contact",

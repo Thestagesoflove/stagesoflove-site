@@ -4223,7 +4223,7 @@ export const blockSchemas = {
  },
  "datenight-date-night-without-the-hard-wo": {
   "label": "Top banner",
-  "description": "6 texts, 2 buttons or links, 1 photo",
+  "description": "6 texts, 3 buttons or links, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -4265,6 +4265,11 @@ export const blockSchemas = {
     "label": "Button: “Ask Thomas how to get it”",
     "labelMax": 44
    },
+   "f246c57": {
+    "type": "link",
+    "label": "Link: “Play the game”",
+    "labelMax": 40
+   },
    "fff3b7c": {
     "type": "link",
     "label": "Link: “See how it works”",
@@ -4292,6 +4297,10 @@ export const blockSchemas = {
    "fd57c77": {
     "label": "Ask Thomas how to get it",
     "href": "contact.html"
+   },
+   "f246c57": {
+    "label": "Play the game",
+    "href": "datenight-play.html"
    },
    "fff3b7c": {
     "label": "See how it works",
@@ -5119,6 +5128,11 @@ export const blockSchemas = {
     "label": "Link: “Webinars”",
     "labelMax": 40
    },
+   "f54923b": {
+    "type": "link",
+    "label": "Link: “Date Night Project”",
+    "labelMax": 40
+   },
    "f5a95ed": {
     "type": "link",
     "label": "Link: “Contact”",
@@ -5170,6 +5184,10 @@ export const blockSchemas = {
    "fac2fe7": {
     "label": "Webinars",
     "href": "webinars.html"
+   },
+   "f54923b": {
+    "label": "Date Night Project",
+    "href": "datenight.html"
    },
    "f5a95ed": {
     "label": "Contact",
