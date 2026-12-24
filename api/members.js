@@ -1,12 +1,33 @@
 // One endpoint for the members area. POST { action, ... } with an optional Authorization: Bearer <token>.
 // Client actions: login, library, open, done.  Admin actions: admin_login, overview, save_program, delete_program,
-// save_item, delete_item, reorder, upload_url, save_client, delete_client, regen_code.
+// save_item, delete_item, reorder, upload_url, save_client, delete_client, regen_code, ws_overview, ws_view.
+// Worksheet answers (client): ws_get, ws_all, ws_save.
 import { cors, db, sign, verify, safeEqual, normCode, newCode, signedDownload, signedUpload, removeFile, DEMO } from './_members.js';
 
 const fail = (res, code, error) => res.status(code).json({ ok: false, error });
 const KINDS = ['video', 'file', 'audio', 'text', 'link'];
 const str = (v, n) => String(v ?? '').trim().slice(0, n);
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// clean a worksheet answer object: text values and the two bookkeeping keys only
+function cleanAnswers(a) {
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
+  const out = {};
+  for (const [k, v] of Object.entries(a)) {
+    if (!/^[\w.\-]{1,80}$/.test(k)) continue;
+    if (k === '__ts') { const n = Number(v); if (Number.isFinite(n)) out.__ts = n; } else if (typeof v === 'string') out[k] = v.slice(0, 6000);
+  }
+  return JSON.stringify(out).length > 150000 ? null : out;
+}
+const answered = a => Object.entries(a || {}).filter(([k, v]) => !k.startsWith('__') && k !== 'name' && k !== 'date' && String(v).trim()).length;
+async function notifyFinished(clientName, worksheet) {
+  const key = process.env.RESEND_API_KEY, to = process.env.TK_NOTIFY_EMAIL; if (!key || !to || DEMO) return;
+  try {
+    const { Resend } = await import('resend');
+    const site = process.env.QUIZ_SITE_URL || '';
+    await new Resend(key).emails.send({ from: process.env.TK_FROM_EMAIL || 'onboarding@resend.dev', to, subject: clientName + ' finished a worksheet',
+      text: clientName + ' marked a worksheet finished (' + worksheet + ').\n\nRead their answers: ' + site + '/admin.html (Worksheet answers tab).' });
+  } catch (e) { console.error('notify:', e.message); }
+}
 
 export default async function handler(req, res) {
   cors(res);
@@ -52,7 +73,7 @@ export default async function handler(req, res) {
         if (!mine) return fail(res, 403, 'Not available');
         const [ex] = await db.select('progress', { client_id: auth.cid, item_id: i.id });
         await db.upsert('progress', { client_id: auth.cid, item_id: i.id, opened_at: ex?.opened_at || new Date().toISOString(), done_at: ex?.done_at || null }, 'client_id,item_id');
-        const url = i.file_path ? await signedDownload(i.file_path) : i.url;
+        const url = i.file_path ? (/^files\//.test(i.file_path) ? '/' + i.file_path : await signedDownload(i.file_path)) : i.url;
         return res.json({ ok: true, url });
       }
       case 'done': {
@@ -64,6 +85,25 @@ export default async function handler(req, res) {
         const [ex] = await db.select('progress', { client_id: auth.cid, item_id: i.id });
         const now = new Date().toISOString();
         await db.upsert('progress', { client_id: auth.cid, item_id: i.id, opened_at: ex?.opened_at || now, done_at: b.done ? now : null }, 'client_id,item_id');
+        return res.json({ ok: true });
+      }
+
+      // ---------- worksheet answers (the client's own) ----------
+      case 'ws_get': case 'ws_all': case 'ws_save': {
+        if (auth?.role !== 'client') return fail(res, 401, 'Please enter your code again.');
+        const [c] = await db.select('clients', { id: auth.cid });
+        if (!c || !c.active) return fail(res, 401, 'This code is no longer active.');
+        if (b.action === 'ws_all') {
+          const rows = await db.select('worksheet_answers', { client_id: c.id });
+          return res.json({ ok: true, answers: Object.fromEntries(rows.map(x => [x.worksheet_id, x.answers])) });
+        }
+        const w = String(b.w || ''); if (!/^[\w-]{1,60}$/.test(w)) return fail(res, 400, 'Unknown worksheet.');
+        const [ex] = await db.select('worksheet_answers', { client_id: c.id, worksheet_id: w });
+        if (b.action === 'ws_get') return res.json({ ok: true, answers: ex ? ex.answers : null });
+        const answers = cleanAnswers(b.answers); if (!answers) return fail(res, 400, 'Those answers could not be saved.');
+        const done = !!answers.__done;
+        await db.upsert('worksheet_answers', { client_id: c.id, worksheet_id: w, answers, done, updated_at: new Date().toISOString() }, 'client_id,worksheet_id');
+        if (done && !ex?.done) await notifyFinished(c.name, w);
         return res.json({ ok: true });
       }
 
@@ -96,6 +136,16 @@ export default async function handler(req, res) {
           })
         });
       }
+      case 'ws_overview': {
+        const [rows, clients] = await Promise.all([db.select('worksheet_answers', {}), db.select('clients', {})]);
+        const nm = Object.fromEntries(clients.map(c => [c.id, c.name]));
+        return res.json({ ok: true, rows: rows.map(x => ({ client_id: x.client_id, client: nm[x.client_id] || 'Unknown', worksheet_id: x.worksheet_id, done: !!x.done, updated_at: x.updated_at, answered: answered(x.answers) }))
+          .sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at))) });
+      }
+      case 'ws_view': {
+        const [x] = await db.select('worksheet_answers', { client_id: b.client_id, worksheet_id: String(b.w || '') });
+        return res.json({ ok: true, answers: x ? x.answers : null, updated_at: x?.updated_at || null });
+      }
       case 'save_program': {
         const title = str(b.title, 160); if (!title) return fail(res, 400, 'Please give the program a name.');
         const row = { title, description: str(b.description, 2000) };
@@ -114,7 +164,7 @@ export default async function handler(req, res) {
         const kind = KINDS.includes(b.kind) ? b.kind : null; const title = str(b.title, 200);
         if (!kind || !title) return fail(res, 400, 'Please choose a type and give it a title.');
         const row = { kind, title, body: str(b.body, 6000), url: str(b.url, 600), file_path: str(b.file_path, 300), section: str(b.section, 120), lesson: str(b.lesson, 160) };
-        if (kind === 'video' || kind === 'link') { if (!/^https?:\/\//i.test(row.url)) return fail(res, 400, 'Please paste a full link starting with https://'); }
+        if (kind === 'video' || kind === 'link') { if (!/^https?:\/\//i.test(row.url) && !(kind === 'link' && /^worksheet\.html\?w=[\w-]+$/.test(row.url))) return fail(res, 400, 'Please paste a full link starting with https://'); }
         if (b.id) { await db.update('items', { id: b.id }, row); return res.json({ ok: true, id: b.id }); }
         const sib = await db.select('items', { program_id: b.program_id });
         const it = await db.insert('items', { ...row, program_id: b.program_id, sort: sib.length ? Math.max(...sib.map(x => x.sort)) + 1 : 1 });
@@ -147,7 +197,7 @@ export default async function handler(req, res) {
         const code = await newCode(); await db.update('clients', { id: b.id }, { code }); return res.json({ ok: true, code });
       }
       case 'delete_client': {
-        await db.remove('progress', { client_id: b.id }); await db.remove('client_programs', { client_id: b.id });
+        await db.remove('progress', { client_id: b.id }); await db.remove('worksheet_answers', { client_id: b.id }); await db.remove('client_programs', { client_id: b.id });
         await db.remove('clients', { id: b.id }); return res.json({ ok: true });
       }
       default: return fail(res, 400, 'Unknown action');

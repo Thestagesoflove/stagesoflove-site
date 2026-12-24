@@ -49,6 +49,17 @@ create table if not exists progress (
   primary key (client_id, item_id)
 );
 
+-- What each client typed into the fillable worksheets. One row per client per worksheet.
+create table if not exists worksheet_answers (
+  client_id uuid not null references clients(id) on delete cascade,
+  worksheet_id text not null,         -- the worksheet's id, like 'heart-path-1' or 'ls-trust'
+  answers jsonb not null default '{}',
+  done boolean not null default false, -- the client tapped I am finished
+  updated_at timestamptz not null default now(),
+  primary key (client_id, worksheet_id)
+);
+
+alter table worksheet_answers enable row level security;
 alter table programs enable row level security;
 alter table items enable row level security;
 alter table clients enable row level security;

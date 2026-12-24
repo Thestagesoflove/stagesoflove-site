@@ -33,7 +33,8 @@
 
   document.querySelectorAll('.a-tabs button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.a-tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    ['content', 'clients', 'progress'].forEach(t => $('t-' + t).hidden = t !== b.dataset.t);
+    ['content', 'clients', 'progress', 'answers'].forEach(t => $('t-' + t).hidden = t !== b.dataset.t);
+    if (b.dataset.t === 'answers') loadAnswers();
   }));
 
   // ---- dialog helper ----
@@ -206,6 +207,46 @@
       tbl.append(tb); inn.append(tbl); d.append(inn); box.append(d);
     });
   }
+
+  // ---- worksheet answers ----
+  const WS = () => window.TK_WORKSHEETS || {};
+  async function loadAnswers() {
+    const box = $('answers'); box.replaceChildren(el('p', 'empty', 'Loading...'));
+    const j = await call({ action: 'ws_overview' }); box.replaceChildren();
+    if (!j.ok) { box.append(el('p', 'empty', j.error || 'Could not load answers.')); return; }
+    if (!j.rows.length) { box.append(el('p', 'empty', 'No answers yet. They show up here as clients fill in their worksheets.')); return; }
+    const byClient = new Map(); j.rows.forEach(r => { if (!byClient.has(r.client_id)) byClient.set(r.client_id, { name: r.client, rows: [] }); byClient.get(r.client_id).rows.push(r); });
+    byClient.forEach((c, cid) => {
+      const d = el('details', 'card'); const s = el('summary');
+      s.append(el('span', 'ttl', c.name), el('span', 'meta', c.rows.length + ' worksheet' + (c.rows.length === 1 ? '' : 's') + ' · last ' + when(c.rows[0].updated_at))); d.append(s);
+      const inn = el('div', 'in'); const ul = el('ul', 'list');
+      c.rows.forEach(r => {
+        const li = el('li'); const def = WS()[r.worksheet_id];
+        li.append(el('span', 'tag', r.done ? 'Finished' : 'In progress'), el('span', 'nm', def ? def.title : r.worksheet_id), el('span', 'meta', r.answered + ' answered · ' + when(r.updated_at)));
+        li.append(btn('Read', 'ghost sm', () => viewAnswers(cid, c.name, r)));
+        ul.append(li);
+      });
+      inn.append(ul); d.append(inn); box.append(d);
+    });
+  }
+  async function viewAnswers(cid, who, r) {
+    const j = await call({ action: 'ws_view', client_id: cid, w: r.worksheet_id });
+    if (!j.ok || !j.answers) { toast('Nothing saved there yet'); return; }
+    const a = j.answers, def = WS()[r.worksheet_id];
+    ask((def ? def.title : r.worksheet_id) + ' · ' + who, b => {
+      const wrap = el('div', 'ans'); wrap.style.cssText = 'max-height:60vh;overflow:auto;padding-right:.5rem';
+      const row = (q, v) => { const p = el('div'); p.style.margin = '0 0 1rem'; const l = el('strong', null, q); l.style.display = 'block'; const t = el('div', null, String(v || '').trim() || '(no answer)'); t.style.whiteSpace = 'pre-wrap'; if (!String(v || '').trim()) t.style.opacity = '.5'; p.append(l, t); wrap.append(p); };
+      if (a.name || a.date) row('Name and date', [a.name, a.date].filter(Boolean).join('  ·  '));
+      if (def) def.sections.forEach(s => s.fields.forEach(f => {
+        if (f.kind === 'info') return;
+        if (f.kind === 'grid') f.rows.forEach((rw, ri) => f.cols.forEach((c, ci) => { const v = a[f.id + '__' + ri + '__' + ci]; if (v && v.trim()) row((f.label || '') + ' · ' + (f.rowLabel || '') + ' ' + rw + ' · ' + c, v); }));
+        else row(f.label, a[f.id]);
+      }));
+      else Object.entries(a).filter(([k]) => !k.startsWith('__')).forEach(([k, v]) => row(k, v));
+      b.append(wrap);
+    }, async () => '', 'Close');
+  }
+  $('ansrefresh').addEventListener('click', loadAnswers);
 
   if (token) start();
 })();

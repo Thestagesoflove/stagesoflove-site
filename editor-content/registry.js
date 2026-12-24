@@ -430,9 +430,9 @@ export const blockSchemas = {
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f8a77be": {
+   "f6964db": {
     "type": "image",
-    "label": "Photo: A couple talking in their kitchen",
+    "label": "Photo: Thomas Kuster smiling on a boat",
     "decorative": false
    },
    "fec6bcd": {
@@ -461,9 +461,9 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "f8a77be": {
-    "src": "/assets/photos/couple-breakfast.jpg",
-    "alt": "A couple talking in their kitchen"
+   "f6964db": {
+    "src": "/assets/photos/thomas-boat.jpg",
+    "alt": "Thomas Kuster smiling on a boat"
    },
    "fec6bcd": "The first step is just a conversation.",
    "f3fb1e8": "In your complimentary session you talk with Thomas about what is happening, what you would like to change, and whether working together feels like the right fit. You can meet by Zoom or FaceTime, or in person in San Francisco.",
@@ -900,7 +900,7 @@ export const blockSchemas = {
  },
  "couples-how-it-works": {
   "label": "How it works.",
-  "description": "7 texts",
+  "description": "7 texts, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -952,6 +952,11 @@ export const blockSchemas = {
     "max": 293,
     "multiline": true,
     "direct": false
+   },
+   "f2fbb58": {
+    "type": "image",
+    "label": "Photo: A couple at their kitchen…",
+    "decorative": false
    }
   },
   "defaults": {
@@ -961,7 +966,11 @@ export const blockSchemas = {
    "fb6c45d": "Choose a package",
    "f7ebbf6": "Pick the one that suits where you are, or talk it over with Thomas first. The prices are below, and there are no surprises.",
    "f1dee4c": "Sessions at your pace",
-   "fd3e56c": "Sessions are used in 15-minute pieces, and minutes never expire, so you spend them the way your relationship needs. Meet by Zoom or FaceTime, or in person in San Francisco."
+   "fd3e56c": "Sessions are used in 15-minute pieces, and minutes never expire, so you spend them the way your relationship needs. Meet by Zoom or FaceTime, or in person in San Francisco.",
+   "f2fbb58": {
+    "src": "/assets/photos/couple-kitchen-table.jpg",
+    "alt": "A couple at their kitchen table, talking and smiling"
+   }
   }
  },
  "couples-k-band": {
@@ -1130,7 +1139,7 @@ export const blockSchemas = {
  },
  "couples-a-map-for-what-is-happening-be": {
   "label": "A map for what is happening…",
-  "description": "10 texts",
+  "description": "10 texts, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -1201,6 +1210,11 @@ export const blockSchemas = {
     "type": "richtext",
     "label": "Paragraph: “Thomas has coached couples…”",
     "max": 300
+   },
+   "f9a7bd0": {
+    "type": "image",
+    "label": "Photo: Thomas Kuster smiling, with his…",
+    "decorative": false
    }
   },
   "defaults": {
@@ -1213,7 +1227,11 @@ export const blockSchemas = {
    "fe2fe19": "Co-Creating",
    "f7ee1c9": "The Itch",
    "f03f5b2": "The Awakening",
-   "f967420": "Thomas has coached couples since 1995. <a href=\"about.html\">More about Thomas</a>"
+   "f967420": "Thomas has coached couples since 1995. <a href=\"about.html\">More about Thomas</a>",
+   "f9a7bd0": {
+    "src": "/assets/photos/thomas-garden.jpg",
+    "alt": "Thomas Kuster smiling, with his arms around a friend, in a garden at dusk"
+   }
   }
  },
  "couples-good-questions": {
@@ -1420,10 +1438,10 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f3e59b7": {
+   "f8f2145": {
     "type": "image",
-    "label": "Photo 1",
-    "decorative": true
+    "label": "Photo: Thomas Kuster, relaxed and smiling",
+    "decorative": false
    }
   },
   "defaults": {
@@ -1439,9 +1457,9 @@ export const blockSchemas = {
     "href": "#who"
    },
    "f575ab7": "The first conversation is free. No pressure, no obligation. Thomas replies within 24 hours.",
-   "f3e59b7": {
-    "src": "/assets/photos/couple-window-coffee.jpg",
-    "alt": ""
+   "f8f2145": {
+    "src": "/assets/photos/thomas-casual.jpg",
+    "alt": "Thomas Kuster, relaxed and smiling"
    }
   }
  },
@@ -1999,6 +2017,25 @@ export const blockSchemas = {
    "f36a108": "HeartMath Institute",
    "ff77665": "Awakening Coaching Alliance",
    "f641d70": "Emotional Health Institute"
+  }
+ },
+ "about-a-moment": {
+  "label": "Section",
+  "description": "1 photo",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f6964db": {
+    "type": "image",
+    "label": "Photo: Thomas Kuster taking a selfie…",
+    "decorative": false
+   }
+  },
+  "defaults": {
+   "f6964db": {
+    "src": "/assets/photos/thomas-boat.jpg",
+    "alt": "Thomas Kuster taking a selfie on a boat, smiling, with two friends and a green hillside behind"
+   }
   }
  },
  "about-what-this-work-is-really-about": {

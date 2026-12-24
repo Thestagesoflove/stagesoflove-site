@@ -2,6 +2,17 @@
    and lets the client print / save as PDF or download their answers as a text file.
    Demo: answers are kept in this browser. Live: the same answers go to the client's record (api/members.js, ws_get / ws_save). */
 (() => {
+  /* Signed-in clients: answers also go to their record on the server (api/members.js ws_save / ws_get / ws_all), so Thomas can read them and they follow the client to any device. Without a login (the public Webinars page) answers stay in this browser. */
+  const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api/members' : (window.MEMBERS_ENDPOINT || '/api/members');
+  const tok = () => localStorage.getItem('tk_members_token') || '';
+  async function api(body) { const t = tok(); if (!t) return null; try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(body) }); return await r.json(); } catch { return null; } }
+  const local = id => { try { return JSON.parse(localStorage.getItem('tk_ws_' + id)) || {}; } catch { return {}; } };
+  async function push(id) { const a = local(id); if (!tok() || !Object.keys(a).length) return false; const j = await api({ action: 'ws_save', w: id, answers: a }); return !!(j && j.ok); }
+  async function hydrate() { /* pull this client's saved answers; push anything only this browser has */
+    const j = await api({ action: 'ws_all' }); if (!j || !j.ok) return 0; let n = 0; const remote = j.answers || {};
+    for (const [id, a] of Object.entries(remote)) { const l = local(id); if ((a.__ts || 0) > (l.__ts || 0)) { localStorage.setItem('tk_ws_' + id, JSON.stringify(a)); n++; } else if ((l.__ts || 0) > (a.__ts || 0)) push(id); }
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('tk_ws_')) { const id = k.slice(6); if (!remote[id] && Object.keys(local(id)).length) push(id); } }
+    return n; }
   function mount(root, id, opts = {}) {
   const W = (window.TK_WORKSHEETS || {})[id];
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -10,7 +21,7 @@
   const KEY = 'tk_ws_' + id;
   let data = {}; try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* empty */ }
   const state = el('span', 'ws-state', ''); let timer;
-  function save() { state.className = 'ws-state'; state.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(() => { localStorage.setItem(KEY, JSON.stringify(data)); state.className = 'ws-state ok'; state.textContent = 'Saved. You can close this and come back any time.'; }, 500); }
+  function save() { state.className = 'ws-state'; state.textContent = 'Saving…'; clearTimeout(timer); timer = setTimeout(async () => { data.__ts = Date.now(); localStorage.setItem(KEY, JSON.stringify(data)); const synced = tok() ? await push(id) : false; state.className = 'ws-state ok'; state.textContent = synced ? 'Saved. Thomas can see your answers, and you can pick this up on any device.' : 'Saved on this device. You can close this and come back any time.'; }, 500); }
   const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 0) + 'px'; };
   function input(kind, key, label, hint) {
     const box = el('div', 'ws-f'); const lab = el('label', 'l', label); lab.htmlFor = 'f_' + key;
@@ -82,13 +93,14 @@
     const a = el('a'); a.href = URL.createObjectURL(new Blob([out.join('\n')], { type: 'text/plain' })); a.download = W.id + '-my-answers.txt'; document.body.append(a); a.click(); a.remove();
   });
   tools.append(pr, dl); root.append(tools);
-  root.append(el('p', 'ws-note', 'Everything is optional. Your answers save as you type, and only you and Thomas can see them.'));
+  root.append(el('p', 'ws-note', 'Everything is optional. Your answers save as you type, and if you are signed in to the Client Library, only you and Thomas can see them.'));
   root.querySelectorAll('textarea').forEach(grow);
+  if (tok() && !opts.synced) api({ action: 'ws_get', w: id }).then(j => { if (j && j.ok && j.answers && (j.answers.__ts || 0) > (local(id).__ts || 0)) { localStorage.setItem(KEY, JSON.stringify(j.answers)); mount(root, id, { ...opts, synced: true }); } else if (j && j.ok && (local(id).__ts || 0) > ((j.answers || {}).__ts || 0)) push(id); });
   window.addEventListener('beforeprint', () => root.querySelectorAll('textarea').forEach(grow));
   window.addEventListener('afterprint', () => document.body.classList.remove('pr-ws'));
   return { state, tools, print: () => pr.click(), download: () => dl.click() };
   }
-  window.TKWS = { mount };
+  window.TKWS = { mount, push, hydrate };
   const r = document.getElementById('ws');
   if (r && !r.dataset.manual) mount(r, new URLSearchParams(location.search).get('w') || 'heart-path-1');
 })();

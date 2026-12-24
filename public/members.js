@@ -1,6 +1,6 @@
 (() => {
   const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? '/api/members' : (window.MEMBERS_ENDPOINT || 'https://creativelywedesign.com/api/members');
+    ? '/api/members' : (window.MEMBERS_ENDPOINT || '/api/members');
   const KEY = 'tk_members_token';
   const $ = id => document.getElementById(id);
   const gate = $('gate-wrap'), lib = $('library');
@@ -59,6 +59,7 @@
     if (!j.ok) { $('gnote').className = 'm-note bad'; $('gnote').textContent = j.error || ''; return; }
     gate.hidden = true; lib.hidden = false;
     programs = j.programs; name = j.name || '';
+    try { await window.TKWS.hydrate(); } catch { /* answers stay on this device */ }
     if (keep) return;
     const want = fromHash();
     if (want) openProgram(want.p, want.key); else if (programs.length === 1) openProgram(programs[0]); else home();
@@ -205,7 +206,7 @@
           finPaint();
         };
         const back = el('button', 'cv-wback', '\u2190 All worksheets'); back.type = 'button'; back.addEventListener('click', () => { open = -1; wsOpen[cur.key] = -1; show(); });
-        const finPaint = () => { fin.replaceChildren(); const d = defs[sel], a = got(d.id); const b = el('button', a.__done ? 'btn-sm' : 'btn-sm solid', a.__done ? '\u2713 Marked finished (tap to undo)' : 'I am finished with this worksheet'); b.type = 'button'; b.addEventListener('click', async () => { const x = got(d.id); x.__done = x.__done ? '' : new Date().toISOString(); localStorage.setItem('tk_ws_' + d.id, JSON.stringify(x)); const want = !!x.__done; const mine = cur.items.filter(i => wsId(i) === d.id); mine.forEach(i => { i.done = want; }); const allFin = defs.every(q => got(q.id).__done); const was = lessonDone(cur); const flip = want ? (allFin ? cur.items : []) : (was ? cur.items : []); flip.forEach(i => { i.done = want; }); show(); await Promise.all([...new Set([...mine, ...flip])].map(i => call({ action: 'done', item: i.id, done: want }))); if (flip.length) renderAll(); }); fin.append(b); };
+        const finPaint = () => { fin.replaceChildren(); const d = defs[sel], a = got(d.id); const b = el('button', a.__done ? 'btn-sm' : 'btn-sm solid', a.__done ? '\u2713 Marked finished (tap to undo)' : 'I am finished with this worksheet'); b.type = 'button'; b.addEventListener('click', async () => { const x = got(d.id); x.__done = x.__done ? '' : new Date().toISOString(); x.__ts = Date.now(); localStorage.setItem('tk_ws_' + d.id, JSON.stringify(x)); window.TKWS.push(d.id); const want = !!x.__done; const mine = cur.items.filter(i => wsId(i) === d.id); mine.forEach(i => { i.done = want; }); const allFin = defs.every(q => got(q.id).__done); const was = lessonDone(cur); const flip = want ? (allFin ? cur.items : []) : (was ? cur.items : []); flip.forEach(i => { i.done = want; }); show(); await Promise.all([...new Set([...mine, ...flip])].map(i => call({ action: 'done', item: i.id, done: want }))); if (flip.length) renderAll(); }); fin.append(b); };
         defs.forEach(d => { const w = el('div', 'cv-wsheet'); const m = el('div', 'ws'); w.append(m); panel.append(w); window.TKWS.mount(m, d.id, { noBack: true, keepTitle: true }); m.addEventListener('input', () => setTimeout(() => { paint(); finPaint(); }, 700)); });
         work.append(tabs, cards, back, panel, fin);
         show();

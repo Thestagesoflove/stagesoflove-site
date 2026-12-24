@@ -10,14 +10,14 @@ The site runs as a pure demo with no server: `demo.js` answers the quiz email, c
 - `members.html` / `members.js`: clients enter an access code, see only their programs, open items, tick "done".
 - `admin.html` / `admin.js`: Thomas's page. Programs and content, clients and codes, progress.
 - `/api/members` (in the main site's `api/members.js` + `api/_members.js`): the one server endpoint both pages talk to.
-- `supabase/thomas-members.sql` (tables + private file bucket) and `supabase/thomas-members-seed.sql` (his starting programs).
+- `supabase/thomas-members.sql` (tables + private file bucket) and `supabase/thomas-library-seed.sql` (his starting programs).
 
 ## Try it locally (no accounts needed)
 `node stagesoflove-site/dev/server.mjs` then open http://localhost:5412/members.html
 Sample client code: `HEART-1234`. Admin page: `/admin.html`, password `demo`. Data resets when the server stops.
 
 ## Go live checklist
-1. Create a Supabase project (one for Thomas). In the SQL editor run `supabase/thomas-members.sql`, then `thomas-members-seed.sql`.
+1. Create a Supabase project (one for Thomas). In the SQL editor run `supabase/thomas-members.sql`, then `thomas-library-seed.sql`.
 2. In Vercel (the project that serves `/api`), add env vars:
    - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (server only, never in the browser)
    - `MEMBERS_SECRET` (long random string that signs login tokens)

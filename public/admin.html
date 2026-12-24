@@ -24,6 +24,7 @@
     <button role="tab" data-t="content" aria-selected="true">Programs &amp; content</button>
     <button role="tab" data-t="clients" aria-selected="false">Clients &amp; codes</button>
     <button role="tab" data-t="progress" aria-selected="false">Progress</button>
+    <button role="tab" data-t="answers" aria-selected="false">Worksheet answers</button>
   </nav>
   <p class="a-toast" id="toast" role="status"></p>
 
@@ -39,6 +40,12 @@
     <div id="clients"></div>
   </div>
 
+  <div id="t-answers" hidden>
+    <div class="a-bar"><h2>Worksheet answers</h2><button class="a-btn ghost" id="ansrefresh">Refresh</button></div>
+    <p class="a-help">What clients typed into the fillable worksheets. Newest first. Click a worksheet to read it. &ldquo;Finished&rdquo; means the client tapped &ldquo;I am finished&rdquo;.</p>
+    <div id="answers"></div>
+  </div>
+
   <div id="t-progress" hidden>
     <div class="a-bar"><h2>Progress</h2></div>
     <p class="a-help">What each client has opened and finished. Click a name to see item by item.</p>
@@ -48,8 +55,11 @@
 </main>
 
 <dialog id="dlg"><form method="dialog" id="dform"><h3 id="dtitle"></h3><div id="dbody"></div><p class="a-msg" id="dmsg" role="status"></p><div class="a-row end"><button class="a-btn ghost" value="cancel" id="dcancel" type="button">Cancel</button><button class="a-btn" id="dsave" type="submit">Save</button></div></form></dialog>
-<script src="mode.js"></script>
 <script src="demo.js"></script>
+<script src="worksheets.js"></script>
+<script src="worksheets-more.js"></script>
+<script src="worksheets-assign.js"></script>
+<script src="worksheets-extra.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

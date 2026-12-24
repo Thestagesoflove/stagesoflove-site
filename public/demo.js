@@ -240,6 +240,19 @@
         if (i.file_path && /^files\//.test(i.file_path)) return ok({ url: i.file_path }); if (i.file_path) { const html = '<!doctype html><meta charset="utf-8"><title>' + i.title + '</title><body style="font:18px Georgia;max-width:34rem;margin:4rem auto"><h1>' + i.title + '</h1><p>This is a placeholder in the demo. In the real Client Library, Thomas\u2019s workbook or PDF opens here.</p>'; return ok({ url: URL.createObjectURL(new Blob([html], { type: 'text/html' })) }); }
         return ok({ url: i.url });
       }
+      case 'ws_get': case 'ws_all': case 'ws_save': {
+        const c = role?.r === 'client' && d.clients.find(x => x.id === role.cid);
+        if (!c) return bad(401, 'Please enter your code again.');
+        d.ws = d.ws || [];
+        if (b.action === 'ws_all') return ok({ answers: Object.fromEntries(d.ws.filter(x => x.client_id === c.id).map(x => [x.worksheet_id, x.answers])) });
+        const w = String(b.w || ''); if (!/^[\w-]{1,60}$/.test(w)) return bad(400, 'Unknown worksheet.');
+        const ex = d.ws.find(x => x.client_id === c.id && x.worksheet_id === w);
+        if (b.action === 'ws_get') return ok({ answers: ex ? ex.answers : null });
+        const a = {}; Object.entries(b.answers || {}).forEach(([k, v]) => { if (k === '__ts') a.__ts = Number(v) || 0; else if (/^[\w.\-]{1,80}$/.test(k) && typeof v === 'string') a[k] = v.slice(0, 6000); });
+        const row = { client_id: c.id, worksheet_id: w, answers: a, done: !!a.__done, updated_at: iso() };
+        if (ex) Object.assign(ex, row); else d.ws.push(row);
+        save(d); return ok({});
+      }
       case 'admin_login': return b.password === 'demo' ? ok({ token: 'demo-admin' }) : bad(401, 'That password is not right.');
     }
     if (role?.r !== 'admin') return bad(401, 'Please sign in.');
@@ -251,6 +264,8 @@
         return { ...c, program_ids: pids, total: mine.length, done: mine.filter(i => pr.some(p => p.item_id === i.id && p.done_at)).length, last_active: times[times.length - 1] || null,
           status: Object.fromEntries(pr.map(p => [p.item_id, { opened: !!p.opened_at, done: !!p.done_at, at: p.done_at || p.opened_at }])) };
       }) });
+      case 'ws_overview': return ok({ rows: (d.ws || []).map(x => ({ client_id: x.client_id, client: (d.clients.find(c => c.id === x.client_id) || {}).name || 'Unknown', worksheet_id: x.worksheet_id, done: x.done, updated_at: x.updated_at, answered: Object.entries(x.answers).filter(([k, v]) => !k.startsWith('__') && k !== 'name' && k !== 'date' && String(v).trim()).length })).sort((p, q) => String(q.updated_at).localeCompare(String(p.updated_at))) });
+      case 'ws_view': { const x = (d.ws || []).find(y => y.client_id === b.client_id && y.worksheet_id === b.w); return ok({ answers: x ? x.answers : null, updated_at: x ? x.updated_at : null }); }
       case 'save_program': {
         const title = str(b.title, 160); if (!title) return bad(400, 'Please give the program a name.');
         if (b.id) { Object.assign(d.programs.find(p => p.id === b.id) || {}, { title, description: str(b.description, 2000) }); save(d); return ok({ id: b.id }); }
@@ -277,7 +292,7 @@
         save(d); return ok({ id: c.id, code });
       }
       case 'regen_code': { const c = d.clients.find(x => x.id === b.id); const code = newCode(d); if (c) c.code = code; save(d); return ok({ code }); }
-      case 'delete_client': d.progress = d.progress.filter(p => p.client_id !== b.id); d.client_programs = d.client_programs.filter(l => l.client_id !== b.id); d.clients = d.clients.filter(c => c.id !== b.id); save(d); return ok({});
+      case 'delete_client': d.ws = (d.ws || []).filter(x => x.client_id !== b.id); d.progress = d.progress.filter(p => p.client_id !== b.id); d.client_programs = d.client_programs.filter(l => l.client_id !== b.id); d.clients = d.clients.filter(c => c.id !== b.id); save(d); return ok({});
     }
     return bad(400, 'Unknown action');
   }
