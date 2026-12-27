@@ -617,161 +617,525 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
   "id": "pfl-workbook",
   "eyebrow": "Partners for Life · Workbook",
   "title": "Partners for Life Workbook",
-  "sub": "Accompanies the Partners for Life webinar. Each partner fills in their own.",
+  "sub": "The Unedited WHY edition. This is individual discovery work first, shared conversation second. Pause the presentation when prompted. Write what is true, not what looks impressive.",
   "sections": [
    {
-    "title": "Your Bad Relationship Habit",
-    "intro": "Every habit follows a sequence: trigger, behavior, toll and reward. Start by naming yours.",
+    "title": "How to use the workbook",
+    "intro": "The four pillars: 1. Discover a Bad Relationship Habit and its pattern. 2. Practice a Do-Over. 3. Name your Deepest Desire and express it. 4. Discover your Unedited WHY in three stages; then examine Conditions of Satisfaction as needs and boundaries. Bring to your coaching session at least one identified Bad Relationship Habit, one completed Deconstruction Model, and one actual example of playing (or practicing) the Do-Over Game. Thomas’s own examples are at the back of the printable workbook.",
+    "fields": []
+   },
+   {
+    "title": "1 / Notice your habit",
+    "intro": "Select your own recurring pattern, not your partner’s.",
     "fields": [
      {
-      "kind": "text",
-      "label": "My Bad Relationship Habit:",
-      "id": "q1"
+      "kind": "long",
+      "label": "When this relationship gets tense, the way I most often become is…",
+      "id": "p1"
      },
      {
       "kind": "long",
-      "label": "Triggers: one or two triggers that relate to my habit",
-      "hint": "What happens right before you react?",
-      "id": "q2"
+      "label": "One recent example with a date / place / moment:",
+      "id": "p2"
      },
      {
       "kind": "long",
-      "label": "Behaviors: one or two behaviors that relate to my habit",
-      "hint": "What do you do after the trigger?",
-      "id": "q3"
-     },
-     {
-      "kind": "long",
-      "label": "Tolls: one or two tolls that relate to my habit",
-      "hint": "What does it cost you, your partner, or your connection?",
-      "id": "q4"
-     },
-     {
-      "kind": "long",
-      "label": "Rewards: one or two rewards that relate to my habit",
-      "hint": "What do you get out of it, even if it is a poor trade?",
-      "id": "q5"
+      "label": "What do I usually tell myself to justify this reaction?",
+      "id": "p3"
      }
     ]
    },
    {
-    "title": "The Deconstruction Model",
-    "intro": "Now deconstruct your own habit, from trigger to reward.",
+    "title": "2 / Deconstruction Model",
+    "intro": "Trigger → Behavior → Toll → Reward. Complete all four for ONE incident.",
     "fields": [
      {
       "kind": "long",
-      "label": "My Bad Relationship Habits are:",
-      "id": "q6"
+      "label": "TRIGGER. What happened immediately before I reacted? What could a camera observe?",
+      "id": "p4"
      },
      {
       "kind": "long",
-      "label": "My triggers are:",
-      "id": "q7"
+      "label": "BEHAVIOR. What did I say, do, avoid, or communicate through tone?",
+      "id": "p5"
      },
      {
       "kind": "long",
-      "label": "My behaviors are:",
-      "id": "q8"
+      "label": "TOLL / COST. What happened to our connection? What did it cost me?",
+      "id": "p6"
      },
      {
       "kind": "long",
-      "label": "The tolls (on my relationship, my partner, or myself) are:",
-      "id": "q9"
-     },
-     {
-      "kind": "long",
-      "label": "My rewards are:",
-      "id": "q10"
+      "label": "REWARD. What did I get out of the reaction, even for a moment?",
+      "id": "p7"
      }
     ]
    },
    {
-    "title": "The Do-Over Game",
-    "intro": "The rules: both partners agree and play lovingly. When you notice your habit, ask for a Do-Over right away, with no excuses or apologies. The partner accepts. Use it in the spirit of both of you winning.",
+    "title": "3 / Look under the reward",
+    "intro": "The reward is often a short-lived substitute for something you truly want.",
     "fields": [
      {
       "kind": "long",
-      "label": "How I will invite my partner to play the Do-Over Game:",
-      "id": "q11"
+      "label": "My reward seems to give me...",
+      "id": "p8"
      },
      {
       "kind": "long",
-      "label": "One Do-Over I practiced, and what happened:",
-      "id": "q12"
+      "label": "What was I trying to protect or avoid?",
+      "id": "p9"
+     },
+     {
+      "kind": "long",
+      "label": "What might have been possible if I had not run the habit?",
+      "id": "p10"
      }
     ]
    },
    {
-    "title": "Your Deepest Desire",
-    "intro": "Your Deepest Desire lives in your heart, not your head. Choose the one that rings most true, say it out loud, then test it.",
+    "title": "4 / The Do-Over Game",
+    "intro": "Agree on the game first. Make it safe and playful; keep it accountable.",
     "fields": [
      {
-      "kind": "text",
-      "label": "My Deepest Desire is:",
-      "id": "q13"
+      "kind": "long",
+      "label": "The habitual line or action I want to replace:",
+      "id": "p11"
      },
      {
       "kind": "long",
-      "label": "My Bad Relationship Habit reward (from above):",
-      "id": "q14"
+      "label": "“Can I get a do-over?” — What I will say or do differently:",
+      "id": "p12"
      },
+     {
+      "kind": "long",
+      "label": "How will we ask for a pause when one of us is too activated to replay immediately?",
+      "id": "p13"
+     },
+     {
+      "kind": "long",
+      "label": "Our first practice (what happened and what changed):",
+      "id": "p14"
+     }
+    ]
+   },
+   {
+    "title": "5 / Discover your Deepest Desire",
+    "intro": "Don’t rush. A useful answer is one that feels honest, not necessarily noble.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "What do I desire?",
+      "id": "p15"
+     },
+     {
+      "kind": "long",
+      "label": "What do I ache for?",
+      "id": "p16"
+     },
+     {
+      "kind": "long",
+      "label": "What do I yearn for?",
+      "id": "p17"
+     },
+     {
+      "kind": "long",
+      "label": "My Deepest Desire, said out loud: “I deeply desire...”",
+      "id": "p18"
+     }
+    ]
+   },
+   {
+    "title": "6 / Test desire against reward",
+    "intro": "Return to the REWARD in the Deconstruction Model.",
+    "fields": [
      {
       "kind": "long",
       "label": "What does my reward protect me from?",
-      "id": "q15"
+      "id": "p19"
      },
      {
       "kind": "long",
-      "label": "What does my reward provide for me emotionally?",
-      "id": "q16"
+      "label": "What does it give me emotionally?",
+      "id": "p20"
      },
      {
       "kind": "long",
-      "label": "What can my reward be a substitute for?",
-      "id": "q17"
+      "label": "What could it be a substitute for?",
+      "id": "p21"
      },
      {
       "kind": "long",
-      "label": "Does the Deepest Desire I chose match my answer to the third question? If not, which one fits better?",
-      "id": "q18"
-     },
-     {
-      "kind": "long",
-      "label": "How I will \"give away\" my Deepest Desire as my Unique Contribution:",
-      "id": "q19"
+      "label": "What Deepest Desire do these answers point toward?",
+      "id": "p22"
      }
     ]
    },
    {
-    "title": "Your Why",
-    "intro": "Getting to your Why is all you are after right now. Do not judge your answers; you can refine them later.",
+    "title": "7 / Give it away",
+    "intro": "Your Deepest Desire becomes a Good Relationship Habit when you express it.",
+    "fields": [
+     {
+      "kind": "text",
+      "label": "I will be someone who provides ________ to my partner and other people.",
+      "id": "p23"
+     },
+     {
+      "kind": "long",
+      "label": "Five small ways I can express this today:",
+      "id": "p24"
+     },
+     {
+      "kind": "long",
+      "label": "What might I stop demanding once I begin giving it away?",
+      "id": "p25"
+     }
+    ]
+   },
+   {
+    "title": "8 / The Unedited WHY: Beginning",
+    "intro": "STAGE 1 - Why did I get INTO this relationship? Write what was true THEN.",
     "fields": [
      {
       "kind": "long",
-      "label": "My Conditions of Satisfaction (at least twenty items or so):",
-      "id": "q20"
+      "label": "What did I want or hope for at the beginning?",
+      "id": "p26"
      },
      {
       "kind": "long",
-      "label": "My list narrowed to the conditions I absolutely must have:",
-      "hint": "Ask of each: if I did not have this, how would it affect me? Could I live without it?",
-      "id": "q21"
+      "label": "Who was I then, and what did this person or relationship make possible?",
+      "id": "p27"
+     },
+     {
+      "kind": "long",
+      "label": "Was I drawn to who they were, how they made me feel, or the life I imagined?",
+      "id": "p28"
+     }
+    ]
+   },
+   {
+    "title": "9 / The Unedited WHY: Today",
+    "intro": "STAGE 2 - Why am I still HERE? Practical, uncomfortable, and loving answers are all welcome.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "What am I genuinely getting out of this relationship today?",
+      "id": "p29"
+     },
+     {
+      "kind": "long",
+      "label": "What reasons have me here right now - not five or twenty years ago?",
+      "id": "p30"
+     },
+     {
+      "kind": "long",
+      "label": "Which of these reasons am I tempted to disguise because they sound less noble?",
+      "id": "p31"
+     }
+    ]
+   },
+   {
+    "title": "10 / The Unedited WHY: Look deeper",
+    "intro": "STAGE 2 continued - Four questions. Truth over appearances.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "What am I getting from staying in this relationship?",
+      "id": "p32"
+     },
+     {
+      "kind": "long",
+      "label": "What am I afraid I would lose if it ended?",
+      "id": "p33"
+     },
+     {
+      "kind": "long",
+      "label": "What is it costing me to remain under the conditions that exist today?",
+      "id": "p34"
+     },
+     {
+      "kind": "long",
+      "label": "If nothing substantially changed, would these reasons still be enough?",
+      "id": "p35"
+     }
+    ]
+   },
+   {
+    "title": "11 / The Unedited WHY: Choice",
+    "intro": "STAGE 3 - Why would I consciously CHOOSE this relationship TODAY?",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "If I were choosing this relationship today, what would make it worth choosing?",
+      "id": "p36"
+     },
+     {
+      "kind": "long",
+      "label": "What could we create now - rather than merely preserve from the past?",
+      "id": "p37"
+     },
+     {
+      "kind": "long",
+      "label": "If my answer is not yet clear, what do I need to understand or address?",
+      "id": "p38"
+     }
+    ]
+   },
+   {
+    "title": "12 / Your three WHYs",
+    "intro": "Look at the difference between the reason you entered, the reason you remain, and your conscious choice.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "I originally entered this relationship because...",
+      "id": "p39"
+     },
+     {
+      "kind": "long",
+      "label": "I am still in this relationship today because...",
+      "id": "p40"
+     },
+     {
+      "kind": "long",
+      "label": "If I consciously chose this relationship going forward, my WHY would be...",
+      "id": "p41"
+     }
+    ]
+   },
+   {
+    "title": "13 / Conditions of Satisfaction",
+    "intro": "This is a NEW kind of inquiry: what do I need or want in a workable relationship? It is not a replacement for my WHY.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "Make a long list: affection, trust, sex, companionship, space, values, shared responsibility, and whatever genuinely matters to YOU.",
+      "id": "p42"
+     },
+     {
+      "kind": "long",
+      "label": "Important deal breakers or boundaries I need to acknowledge:",
+      "id": "p43"
+     }
+    ]
+   },
+   {
+    "title": "14 / Filter the conditions",
+    "intro": "Use the original Partners for Life questions: If this were absent, how would that affect me? Could I live without it?",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "What is a preference or something I can reasonably negotiate?",
+      "id": "p44"
+     },
+     {
+      "kind": "long",
+      "label": "What is an actual need for the relationship to work?",
+      "id": "p45"
+     },
+     {
+      "kind": "long",
+      "label": "What are firm boundaries or deal breakers - not trade-offs?",
+      "id": "p46"
+     }
+    ]
+   },
+   {
+    "title": "15 / My top five to seven",
+    "intro": "Keep the originals top five to seven - but use them to identify essentials, not to invent an attractive WHY.",
+    "fields": [
+     {
+      "kind": "text",
+      "label": "1.",
+      "id": "p47"
      },
      {
       "kind": "text",
-      "label": "My Deepest Desire:",
-      "id": "q22"
+      "label": "2.",
+      "id": "p48"
+     },
+     {
+      "kind": "text",
+      "label": "3.",
+      "id": "p49"
+     },
+     {
+      "kind": "text",
+      "label": "4.",
+      "id": "p50"
+     },
+     {
+      "kind": "text",
+      "label": "5.",
+      "id": "p51"
+     },
+     {
+      "kind": "text",
+      "label": "6. (optional)",
+      "id": "p52"
+     },
+     {
+      "kind": "text",
+      "label": "7. (optional)",
+      "id": "p53"
+     }
+    ]
+   },
+   {
+    "title": "16 / Alignment and next action",
+    "intro": "Bring your Reward, Deepest Desire, Unedited WHY, and Conditions of Satisfaction into one honest picture.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "What do my current WHY and consciously chosen WHY reveal about my relationship?",
+      "id": "p54"
      },
      {
       "kind": "long",
-      "label": "Do I say \"yes\" to each top Condition of Satisfaction when I apply my Deepest Desire to it?",
-      "id": "q23"
+      "label": "Where do my essential conditions support - or challenge - what I discovered?",
+      "id": "p55"
      },
      {
       "kind": "long",
-      "label": "My Why:",
-      "hint": "If you were asked why you have a relationship, what is your answer so far?",
-      "id": "q24"
+      "label": "Where am I withholding the expression of my Deepest Desire?",
+      "id": "p56"
+     },
+     {
+      "kind": "long",
+      "label": "One Love Spark, agreement, boundary, or conversation I will take on next:",
+      "id": "p57"
+     }
+    ]
+   },
+   {
+    "title": "Additional reflection: Feeling trapped",
+    "intro": "If “I am trapped” emerged, pause to distinguish felt helplessness from actual constraints or risks. Both may be true. Note safety, finances, housing, dependents, coercion, health, and needed support. The purpose is understanding, not pressure to stay or leave.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "What seems emotionally difficult, and what seems practically constrained?",
+      "id": "p58"
+     }
+    ]
+   },
+   {
+    "title": "The seven-day practice",
+    "intro": "Practice is the bridge between discovering something and becoming someone different.",
+    "fields": [
+     {
+      "id": "pweek1",
+      "kind": "grid",
+      "label": "Your seven days",
+      "rowLabel": "Day",
+      "rows": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "cols": [
+       "Did I notice my BRH?",
+       "Did I practice a Do-Over?",
+       "How did I give away my Deepest Desire?"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Visualization / The Mental Do-Over V1: Choose one real moment",
+    "intro": "You have already discovered a Bad Relationship Habit. Now choose one ordinary, repeatable moment in which that habit shows up. Keep the scene manageable rather than highly distressing.",
+    "fields": [
+     {
+      "kind": "long",
+      "label": "The person and the ordinary situation I want to rehearse:",
+      "id": "p59"
+     },
+     {
+      "kind": "long",
+      "label": "The TRIGGER / What actually happens?",
+      "id": "p60"
+     },
+     {
+      "kind": "long",
+      "label": "My usual BEHAVIOR / What do I say or do?",
+      "id": "p61"
+     },
+     {
+      "kind": "long",
+      "label": "The TOLL / What does my response cost us?",
+      "id": "p62"
+     },
+     {
+      "kind": "long",
+      "label": "The REWARD / What do I get for a moment?",
+      "id": "p63"
+     },
+     {
+      "kind": "long",
+      "label": "Who do I want to BE when this happens again?",
+      "id": "p64"
+     },
+     {
+      "kind": "long",
+      "label": "My new response, in words I would actually say:",
+      "id": "p65"
+     }
+    ]
+   },
+   {
+    "title": "V2: Rewind. Rehearse. Repeat.",
+    "intro": "Pause the video now. If comfortable, close your eyes or soften your gaze. See the scene from your own point of view. You are not imagining the other person changing; you are practicing your choice.",
+    "fields": [
+     {
+      "kind": "text",
+      "label": "PASS 1 — NOTICE. See the real trigger. Notice your posture, breath, voice, and impulse to react. Do not judge it. Did you complete this mental rehearsal?",
+      "id": "p66"
+     },
+     {
+      "kind": "text",
+      "label": "PASS 2 — CHOOSE. Rewind a few seconds. Picture yourself pausing. Hear the words of your new response. Rehearse your face and tone. Did you complete this mental rehearsal?",
+      "id": "p67"
+     },
+     {
+      "kind": "text",
+      "label": "PASS 3 — STAY GROUNDED. Rewind again. This time the other person may still disagree or be upset. Practice your honesty, dignity, and boundaries anyway. Did you complete this mental rehearsal?",
+      "id": "p68"
+     },
+     {
+      "kind": "long",
+      "label": "The words or action that felt most authentic to me:",
+      "id": "p69"
+     }
+    ]
+   },
+   {
+    "title": "V3: Seven days of practice",
+    "intro": "Spend one minute each day rehearsing your new response. Look for one real moment to try it. If you miss the moment, notice it and practice again. Progress is not the same as perfection.",
+    "fields": [
+     {
+      "id": "pweek2",
+      "kind": "grid",
+      "label": "Seven days of practice",
+      "rowLabel": "Day",
+      "rows": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "cols": [
+       "Mental rehearsal? (Yes / Not yet)",
+       "Real-world moment / what I noticed"
+      ]
+     },
+     {
+      "kind": "long",
+      "label": "At the end of the week: What is different about the way I notice and respond?",
+      "id": "p70"
      }
     ]
    }

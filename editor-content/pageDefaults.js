@@ -67,7 +67,7 @@ export const pageDefaults = {
     "data": {
      "f9496b8": "Have a different conversation, not another version of the same disagreement.",
      "f05d1cc": "This is not about deciding who is right and who is wrong. It is about seeing what is actually happening between you, finding what each of you truly longs for, and learning to choose one another differently.",
-     "f0bb5f9": "You don’t need a perfect relationship. You need a new way forward. Thomas will not diagnose you, label you, or take a side. He is a coach, not a therapist, and he is honest with you in a way that feels kind.",
+     "f84a2f1": "You don’t need a perfect relationship. You need a new way forward. Thomas will not diagnose you, label you, or take a side. He is an Educator and Coach, and he is honest with you in a way that feels kind.",
      "f58c063": {
       "src": "/assets/photos/couple-bench.jpg",
       "alt": "An older couple laughing together on a bench"
@@ -240,7 +240,7 @@ export const pageDefaults = {
     "userAdded": false,
     "data": {
      "f04be35": "Couples coaching with <em>Thomas Kuster</em>",
-     "f7bd30f": "For couples who love each other that still end up feeling stuck. Honest, kind and practical, with clear pricing below.",
+     "f0686e1": "For couples who love each other, AND still end up feeling stuck. Honest, kind and practical, with clear pricing below.",
      "ff3cac3": {
       "label": "Schedule a complimentary session",
       "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
@@ -366,7 +366,7 @@ export const pageDefaults = {
      },
      "f5d09ae": "Good questions.",
      "f9aa909": "Is this therapy?",
-     "f93877f": "No. Thomas is a coach, not a therapist. He will not diagnose you, label you or take a side, and coaching is not a substitute for mental health care. If you are in an unsafe situation, please call the National Domestic Violence Hotline at 1-800-799-7233.",
+     "f08c521": "No. Thomas is an Educator and Coach; this work is not a substitute for mental health care. He will not diagnose you, label you or take a side. If you are in an unsafe situation, please call the National Domestic Violence Hotline at 1-800-799-7233.",
      "f3aab96": "Do we both have to come?",
      "f57d09d": "Many couples come together. If your partner is not sure yet, you can start on your own. <a href=\"individuals.html\">Thomas works with individuals too</a>.",
      "f829e31": "Do the minutes really never expire?",
@@ -494,7 +494,7 @@ export const pageDefaults = {
      },
      "f5d09ae": "Good questions.",
      "f9aa909": "Is this therapy?",
-     "fb41460": "No. Thomas is a coach, not a therapist. He will not diagnose you or label you, and coaching is not a substitute for mental health care. If you are in an unsafe situation, please call the National Domestic Violence Hotline at 1-800-799-7233.",
+     "ff994bb": "No. Thomas is an Educator and Coach; this work is not a substitute for mental health care. He will not diagnose you or label you. If you are in an unsafe situation, please call the National Domestic Violence Hotline at 1-800-799-7233.",
      "f637cb2": "Do I need to be in a relationship?",
      "f51312c": "No. Many people come after a relationship has ended, or to understand why the same patterns keep showing up.",
      "fce71cc": "What if my partner wants to join later?",
@@ -1400,7 +1400,7 @@ export const pageDefaults = {
      "fcb84e2": "Do we both need to come?",
      "f0cbecf": "No. Many couples come together, and Thomas also works with individuals. If your partner is not sure yet, you can come first.",
      "f9aa909": "Is this therapy?",
-     "fe4b53d": "No. Thomas is a coach, not a therapist. He does not diagnose or label you, and coaching is not a substitute for mental health care.",
+     "f361817": "No. Thomas is an Educator and Coach; this work is not a substitute for mental health care. He does not diagnose or label you.",
      "f69a524": "Where do we meet?",
      "fbab2e3": "By Zoom or FaceTime, or in person in San Francisco.",
      "fdd48b8": "How soon will I hear back?",
@@ -1445,8 +1445,8 @@ export const pageDefaults = {
       "label": "Webinars",
       "href": "webinars.html"
      },
-     "f54923b": {
-      "label": "Date Night Project",
+     "f7a65bb": {
+      "label": "The Date Night Project",
       "href": "datenight.html"
      },
      "f5a95ed": {
@@ -1475,7 +1475,7 @@ export const pageDefaults = {
       "alt": "The Stages of Love"
      },
      "f6a8ed5": "Online and in San Francisco.",
-     "fbe855c": "Thomas Kuster is a coach, not a therapist. Coaching is not a substitute for mental health care.",
+     "f1b5063": "Thomas is an Educator and Coach; this work is not a substitute for mental health care.",
      "f00d575": {
       "label": "Coaching for individuals",
       "href": "individuals.html"
