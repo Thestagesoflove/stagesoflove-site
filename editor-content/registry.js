@@ -5884,10 +5884,10 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fc6d848": {
+   "f583b14": {
     "type": "link",
-    "label": "Link: “Ask Thomas about Love Bytes”",
-    "labelMax": 49
+    "label": "Link: “Buy Love Bytes”",
+    "labelMax": 40
    }
   },
   "defaults": {
@@ -5895,9 +5895,9 @@ export const blockSchemas = {
    "f3fda24": "Fifty-two cards that inspire simple but effective actions that help a couple feel closer and more intimate, with instructions for different ways to use them. Draw a card and take the action. Add a little creativity and it becomes a date night.",
    "f809115": "Love Bytes, Deck One.",
    "f482c77": "$35",
-   "fc6d848": {
-    "label": "Ask Thomas about Love Bytes",
-    "href": "/contact.html"
+   "f583b14": {
+    "label": "Buy Love Bytes",
+    "href": "https://square.link/u/5Ut8QH03"
    }
   }
  },
@@ -5942,9 +5942,9 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f67925c": {
+   "f438c8d": {
     "type": "link",
-    "label": "Button: “Ask Thomas how to get it”",
+    "label": "Button: “Buy the Date Night Cards”",
     "labelMax": 44
    },
    "f4671f6": {
@@ -5959,9 +5959,9 @@ export const blockSchemas = {
    "ff66ba0": "$75",
    "ff259b0": "$99",
    "f219d67": "plus a flat $9.95 shipping anywhere in the United States",
-   "f67925c": {
-    "label": "Ask Thomas how to get it",
-    "href": "/contact.html"
+   "f438c8d": {
+    "label": "Buy the Date Night Cards",
+    "href": "https://square.link/u/mZmEEWm6"
    },
    "f4671f6": {
     "src": "/assets/photos/date-night-cards.jpg",
