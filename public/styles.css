@@ -266,3 +266,6 @@ blockquote{font:italic 400 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);margin:1.
 
 /* phone and tablet menu: one left-aligned list, Resources links indented underneath */
 @media (max-width:1060px){.nav.open{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto}.nav.open>a{align-self:flex-start}.nav .drop{flex-direction:column;align-items:flex-start}.nav .drop-menu{display:grid;position:static;box-shadow:none;background:none;border-radius:0;padding:0 0 0 1rem;margin:0 0 .25rem .15rem;border-left:2px solid rgba(166,71,64,.35);min-width:0;justify-items:start}.nav .drop-menu a{padding:.55rem 0}.nav .drop-menu a:hover{background:none}}
+
+/* book covers and titles open the book */
+.bk>a{display:contents}.bk h2 a{color:inherit;text-decoration:none}.bk h2 a:hover{text-decoration:underline}

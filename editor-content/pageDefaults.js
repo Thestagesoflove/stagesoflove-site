@@ -201,11 +201,11 @@ export const pageDefaults = {
       "alt": "The 7 Habits of a Breathtaking Relationship"
      },
      "f8b7708": "The 7 Habits of a Breathtaking Relationship",
-     "f5f07f5": {
-      "src": "/assets/cover-blue.jpg",
-      "alt": "The 7 Stages of Love Training Program"
+     "f935668": {
+      "src": "/assets/cover-heartpath.jpg",
+      "alt": "The Heart Path by Thomas Kuster"
      },
-     "f7f8df8": "The Seven Stages of Love",
+     "f71a64a": "The Heart Path",
      "f95e500": {
       "src": "/assets/cover-rr.jpg",
       "alt": "Relationship Refresh by Thomas Kuster"
@@ -645,11 +645,11 @@ export const pageDefaults = {
       "alt": "The 7 Habits of a Breathtaking Relationship"
      },
      "f8b7708": "The 7 Habits of a Breathtaking Relationship",
-     "f5f07f5": {
-      "src": "/assets/cover-blue.jpg",
-      "alt": "The Seven Stages of Love"
+     "f935668": {
+      "src": "/assets/cover-heartpath.jpg",
+      "alt": "The Heart Path by Thomas Kuster"
      },
-     "f7f8df8": "The Seven Stages of Love",
+     "f71a64a": "The Heart Path",
      "f95e500": {
       "src": "/assets/cover-rr.jpg",
       "alt": "Relationship Refresh by Thomas Kuster"
@@ -828,7 +828,10 @@ export const pageDefaults = {
       "src": "/assets/cover-lovesparks.jpg",
       "alt": "Love Sparks by Thomas Kuster"
      },
-     "f90cdb5": "Love Sparks: Igniting Relationships",
+     "ff0ab27": {
+      "label": "Love Sparks: Igniting Relationships",
+      "href": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
+     },
      "fd3742f": "A book by Thomas Kuster, available on Amazon.",
      "f5ff43d": {
       "label": "Find it on Amazon",
@@ -838,34 +841,47 @@ export const pageDefaults = {
       "src": "/assets/cover-ebook.jpg",
       "alt": "The 7 Habits of a Breathtaking Relationship by Thomas Kuster"
      },
-     "f8b7708": "The 7 Habits of a Breathtaking Relationship",
-     "f0d2d7f": {
+     "f2beda5": {
+      "label": "The 7 Habits of a Breathtaking Relationship",
+      "href": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
+     },
+     "f764537": {
       "label": "Get it on Amazon",
-      "href": "https://www.amazon.com/7-Habits-Breathtaking-Relationship/dp/B097C4WD48?tag=TKuster104-20"
+      "href": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
      },
-     "f5f07f5": {
-      "src": "/assets/cover-blue.jpg",
-      "alt": "The Seven Stages of Love by Thomas Kuster"
-     },
-     "f7f8df8": "The Seven Stages of Love",
-     "fe24f1a": "A method for patterns, issues and behaviors that get in the way of being happy and keeping your peace of mind.",
-     "f084afd": "Available as an ebook. Ask Thomas for your copy.",
      "f935668": {
       "src": "/assets/cover-heartpath.jpg",
       "alt": "The Heart Path by Thomas Kuster"
      },
      "f71a64a": "The Heart Path",
-     "fbd9684": "A book by Thomas Kuster.",
+     "f6072a5": "The Practice of Honoring Life Unfolding. A free ebook from Thomas Kuster.",
+     "f691ece": {
+      "label": "Download it free",
+      "href": "files/heart-path/the-heart-path.pdf"
+     },
+     "f808bcc": {
+      "src": "/assets/cover-stagesoflove.jpg",
+      "alt": "The Stages of Love by Thomas Kuster"
+     },
+     "f318b75": "The Stages of Love",
+     "f6830ee": "A free ebook from Thomas Kuster.",
+     "f80ed5f": {
+      "label": "Download it free",
+      "href": "files/stages-of-love/the-stages-of-love.pdf"
+     },
      "f95e500": {
       "src": "/assets/cover-rr.jpg",
       "alt": "Relationship Refresh by Thomas Kuster"
      },
-     "fe05ab8": "Relationship Refresh",
+     "f05c215": {
+      "label": "Relationship Refresh",
+      "href": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
+     },
      "f0659f8": "Achieve your deepest desire and experience true, lasting love.",
      "f79fe2d": "Available on Amazon.",
-     "f83b38a": {
+     "f04cfcf": {
       "label": "Find it on Amazon",
-      "href": "https://www.amazon.com/s?k=Relationship+Refresh+Thomas+Kuster&tag=TKuster104-20"
+      "href": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
      }
     }
    },
