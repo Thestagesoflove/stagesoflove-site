@@ -2926,22 +2926,22 @@ export const blockSchemas = {
     "label": "Main heading: “Books by Thomas Kuster.”",
     "max": 300
    },
-   "fe09586": {
+   "f8ae553": {
     "type": "text",
     "label": "Paragraph: “Thirty years of coaching…”",
-    "max": 148,
+    "max": 121,
     "multiline": true,
     "direct": false
    }
   },
   "defaults": {
    "f15aaee": "Books by <em>Thomas Kuster.</em>",
-   "fe09586": "Thirty years of coaching couples, written down so you can take it home. Start anywhere."
+   "f8ae553": "Thirty years of coaching couples, written down so you can take it home."
   }
  },
- "books-love-sparks-igniting-relations": {
-  "label": "Love Sparks: Igniting…",
-  "description": "7 texts, 8 buttons or links, 5 photos",
+ "books-b-list": {
+  "label": "Section",
+  "description": "7 texts, 5 photos",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -2950,37 +2950,43 @@ export const blockSchemas = {
     "label": "Photo: Love Sparks by Thomas Kuster",
     "decorative": false
    },
-   "ff0ab27": {
-    "type": "link",
-    "label": "Link: “Love Sparks: Igniting…”",
-    "labelMax": 63
-   },
-   "fd3742f": {
+   "f90cdb5": {
     "type": "text",
-    "label": "Paragraph: “A book by Thomas Kuster,…”",
-    "max": 77,
-    "multiline": true,
+    "label": "Text: “Love Sparks: Igniting…”",
+    "max": 60,
+    "multiline": false,
     "direct": false
    },
-   "f5ff43d": {
-    "type": "link",
-    "label": "Button: “Find it on Amazon”",
-    "labelMax": 40
+   "f4d6220": {
+    "type": "text",
+    "label": "Text: “On Amazon”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
    },
    "f6a5ae9": {
     "type": "image",
     "label": "Photo: The 7 Habits of a Breathtaking…",
     "decorative": false
    },
-   "f2beda5": {
-    "type": "link",
-    "label": "Link: “The 7 Habits of a Breathtaking…”",
-    "labelMax": 78
+   "f8b7708": {
+    "type": "text",
+    "label": "Text: “The 7 Habits of a Breathtaking…”",
+    "max": 74,
+    "multiline": false,
+    "direct": false
    },
-   "f764537": {
-    "type": "link",
-    "label": "Button: “Get it on Amazon”",
-    "labelMax": 40
+   "f95e500": {
+    "type": "image",
+    "label": "Photo: Relationship Refresh by Thomas…",
+    "decorative": false
+   },
+   "fe05ab8": {
+    "type": "text",
+    "label": "Text: “Relationship Refresh”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
    },
    "f935668": {
     "type": "image",
@@ -2989,22 +2995,17 @@ export const blockSchemas = {
    },
    "f71a64a": {
     "type": "text",
-    "label": "Section heading: “The Heart Path”",
+    "label": "Text: “The Heart Path”",
     "max": 60,
     "multiline": false,
     "direct": false
    },
-   "f6072a5": {
+   "fb1ad2a": {
     "type": "text",
-    "label": "Paragraph: “The Practice of Honoring Life…”",
-    "max": 125,
-    "multiline": true,
+    "label": "Text: “Free download”",
+    "max": 60,
+    "multiline": false,
     "direct": false
-   },
-   "f691ece": {
-    "type": "link",
-    "label": "Button: “Download it free”",
-    "labelMax": 40
    },
    "f808bcc": {
     "type": "image",
@@ -3013,51 +3014,10 @@ export const blockSchemas = {
    },
    "f318b75": {
     "type": "text",
-    "label": "Section heading: “The Stages of Love”",
+    "label": "Text: “The Stages of Love”",
     "max": 60,
     "multiline": false,
     "direct": false
-   },
-   "f6830ee": {
-    "type": "text",
-    "label": "Paragraph: “A free ebook from Thomas Kuster.”",
-    "max": 60,
-    "multiline": true,
-    "direct": false
-   },
-   "f80ed5f": {
-    "type": "link",
-    "label": "Button: “Download it free”",
-    "labelMax": 40
-   },
-   "f95e500": {
-    "type": "image",
-    "label": "Photo: Relationship Refresh by Thomas…",
-    "decorative": false
-   },
-   "f05c215": {
-    "type": "link",
-    "label": "Link: “Relationship Refresh”",
-    "labelMax": 40
-   },
-   "f0659f8": {
-    "type": "text",
-    "label": "Paragraph: “Achieve your deepest desire and…”",
-    "max": 106,
-    "multiline": true,
-    "direct": false
-   },
-   "f79fe2d": {
-    "type": "text",
-    "label": "Paragraph: “Available on Amazon.”",
-    "max": 60,
-    "multiline": true,
-    "direct": false
-   },
-   "f04cfcf": {
-    "type": "link",
-    "label": "Button: “Find it on Amazon”",
-    "labelMax": 40
    }
   },
   "defaults": {
@@ -3065,61 +3025,29 @@ export const blockSchemas = {
     "src": "/assets/cover-lovesparks.jpg",
     "alt": "Love Sparks by Thomas Kuster"
    },
-   "ff0ab27": {
-    "label": "Love Sparks: Igniting Relationships",
-    "href": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
-   },
-   "fd3742f": "A book by Thomas Kuster, available on Amazon.",
-   "f5ff43d": {
-    "label": "Find it on Amazon",
-    "href": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
-   },
+   "f90cdb5": "Love Sparks: Igniting Relationships",
+   "f4d6220": "On Amazon",
    "f6a5ae9": {
     "src": "/assets/cover-ebook.jpg",
     "alt": "The 7 Habits of a Breathtaking Relationship by Thomas Kuster"
    },
-   "f2beda5": {
-    "label": "The 7 Habits of a Breathtaking Relationship",
-    "href": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
+   "f8b7708": "The 7 Habits of a Breathtaking Relationship",
+   "f95e500": {
+    "src": "/assets/cover-rr.jpg",
+    "alt": "Relationship Refresh by Thomas Kuster"
    },
-   "f764537": {
-    "label": "Get it on Amazon",
-    "href": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
-   },
+   "fe05ab8": "Relationship Refresh",
    "f935668": {
     "src": "/assets/cover-heartpath.jpg",
     "alt": "The Heart Path by Thomas Kuster"
    },
    "f71a64a": "The Heart Path",
-   "f6072a5": "The Practice of Honoring Life Unfolding. A free ebook from Thomas Kuster.",
-   "f691ece": {
-    "label": "Download it free",
-    "href": "files/heart-path/the-heart-path.pdf"
-   },
+   "fb1ad2a": "Free download",
    "f808bcc": {
     "src": "/assets/cover-stagesoflove.jpg",
     "alt": "The Stages of Love by Thomas Kuster"
    },
-   "f318b75": "The Stages of Love",
-   "f6830ee": "A free ebook from Thomas Kuster.",
-   "f80ed5f": {
-    "label": "Download it free",
-    "href": "files/stages-of-love/the-stages-of-love.pdf"
-   },
-   "f95e500": {
-    "src": "/assets/cover-rr.jpg",
-    "alt": "Relationship Refresh by Thomas Kuster"
-   },
-   "f05c215": {
-    "label": "Relationship Refresh",
-    "href": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
-   },
-   "f0659f8": "Achieve your deepest desire and experience true, lasting love.",
-   "f79fe2d": "Available on Amazon.",
-   "f04cfcf": {
-    "label": "Find it on Amazon",
-    "href": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
-   }
+   "f318b75": "The Stages of Love"
   }
  },
  "books-books-thomas-recommends": {
@@ -3133,11 +3061,11 @@ export const blockSchemas = {
     "label": "Section heading: “Books Thomas recommends.”",
     "max": 300
    },
-   "f5e52c0": {
+   "f9ec140": {
     "type": "text",
-    "label": "Paragraph: “The writers who shaped his…”",
-    "max": 99,
-    "multiline": true,
+    "label": "Text: “See the list”",
+    "max": 60,
+    "multiline": false,
     "direct": false
    },
    "feb6596": {
@@ -3353,7 +3281,7 @@ export const blockSchemas = {
   },
   "defaults": {
    "f23df92": "Books Thomas <em>recommends.</em>",
-   "f5e52c0": "The writers who shaped his work. Each one opens on Amazon.",
+   "f9ec140": "See the list",
    "feb6596": "Love Is Letting Go Of Fear",
    "fcf1587": "Dr. Gerald Jampolsky",
    "fc6a1ae": "Teach Only Love",
@@ -3384,41 +3312,6 @@ export const blockSchemas = {
    "f78ce3e": "Atomic Habits",
    "f040226": "James Clear",
    "f7aacb4": "Letting Go"
-  }
- },
- "books-a-book-is-a-good-start-a-conve": {
-  "label": "A book is a good start. A…",
-  "description": "2 texts, 1 button or link",
-  "maxCopies": 1,
-  "required": false,
-  "fields": {
-   "f10792d": {
-    "type": "text",
-    "label": "Section heading: “A book is a good start. A…”",
-    "max": 84,
-    "multiline": false,
-    "direct": false
-   },
-   "f6c8911": {
-    "type": "text",
-    "label": "Paragraph: “If you would like company with…”",
-    "max": 194,
-    "multiline": true,
-    "direct": false
-   },
-   "ff3cac3": {
-    "type": "link",
-    "label": "Button: “Schedule a complimentary session”",
-    "labelMax": 58
-   }
-  },
-  "defaults": {
-   "f10792d": "A book is a good start. A conversation is better.",
-   "f6c8911": "If you would like company with what you read, Thomas offers a free first conversation. No pressure, no obligation.",
-   "ff3cac3": {
-    "label": "Schedule a complimentary session",
-    "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
-   }
   }
  },
  "webinars-short-webinars-from-thomas": {

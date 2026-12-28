@@ -815,12 +815,12 @@ export const pageDefaults = {
     "userAdded": false,
     "data": {
      "f15aaee": "Books by <em>Thomas Kuster.</em>",
-     "fe09586": "Thirty years of coaching couples, written down so you can take it home. Start anywhere."
+     "f8ae553": "Thirty years of coaching couples, written down so you can take it home."
     }
    },
    {
-    "id": "love-sparks-igniting-relations",
-    "type": "books-love-sparks-igniting-relations",
+    "id": "b-list",
+    "type": "books-b-list",
     "hidden": false,
     "userAdded": false,
     "data": {
@@ -828,61 +828,29 @@ export const pageDefaults = {
       "src": "/assets/cover-lovesparks.jpg",
       "alt": "Love Sparks by Thomas Kuster"
      },
-     "ff0ab27": {
-      "label": "Love Sparks: Igniting Relationships",
-      "href": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
-     },
-     "fd3742f": "A book by Thomas Kuster, available on Amazon.",
-     "f5ff43d": {
-      "label": "Find it on Amazon",
-      "href": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
-     },
+     "f90cdb5": "Love Sparks: Igniting Relationships",
+     "f4d6220": "On Amazon",
      "f6a5ae9": {
       "src": "/assets/cover-ebook.jpg",
       "alt": "The 7 Habits of a Breathtaking Relationship by Thomas Kuster"
      },
-     "f2beda5": {
-      "label": "The 7 Habits of a Breathtaking Relationship",
-      "href": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
+     "f8b7708": "The 7 Habits of a Breathtaking Relationship",
+     "f95e500": {
+      "src": "/assets/cover-rr.jpg",
+      "alt": "Relationship Refresh by Thomas Kuster"
      },
-     "f764537": {
-      "label": "Get it on Amazon",
-      "href": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
-     },
+     "fe05ab8": "Relationship Refresh",
      "f935668": {
       "src": "/assets/cover-heartpath.jpg",
       "alt": "The Heart Path by Thomas Kuster"
      },
      "f71a64a": "The Heart Path",
-     "f6072a5": "The Practice of Honoring Life Unfolding. A free ebook from Thomas Kuster.",
-     "f691ece": {
-      "label": "Download it free",
-      "href": "files/heart-path/the-heart-path.pdf"
-     },
+     "fb1ad2a": "Free download",
      "f808bcc": {
       "src": "/assets/cover-stagesoflove.jpg",
       "alt": "The Stages of Love by Thomas Kuster"
      },
-     "f318b75": "The Stages of Love",
-     "f6830ee": "A free ebook from Thomas Kuster.",
-     "f80ed5f": {
-      "label": "Download it free",
-      "href": "files/stages-of-love/the-stages-of-love.pdf"
-     },
-     "f95e500": {
-      "src": "/assets/cover-rr.jpg",
-      "alt": "Relationship Refresh by Thomas Kuster"
-     },
-     "f05c215": {
-      "label": "Relationship Refresh",
-      "href": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
-     },
-     "f0659f8": "Achieve your deepest desire and experience true, lasting love.",
-     "f79fe2d": "Available on Amazon.",
-     "f04cfcf": {
-      "label": "Find it on Amazon",
-      "href": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
-     }
+     "f318b75": "The Stages of Love"
     }
    },
    {
@@ -892,7 +860,7 @@ export const pageDefaults = {
     "userAdded": false,
     "data": {
      "f23df92": "Books Thomas <em>recommends.</em>",
-     "f5e52c0": "The writers who shaped his work. Each one opens on Amazon.",
+     "f9ec140": "See the list",
      "feb6596": "Love Is Letting Go Of Fear",
      "fcf1587": "Dr. Gerald Jampolsky",
      "fc6a1ae": "Teach Only Love",
@@ -923,20 +891,6 @@ export const pageDefaults = {
      "f78ce3e": "Atomic Habits",
      "f040226": "James Clear",
      "f7aacb4": "Letting Go"
-    }
-   },
-   {
-    "id": "a-book-is-a-good-start-a-conve",
-    "type": "books-a-book-is-a-good-start-a-conve",
-    "hidden": false,
-    "userAdded": false,
-    "data": {
-     "f10792d": "A book is a good start. A conversation is better.",
-     "f6c8911": "If you would like company with what you read, Thomas offers a free first conversation. No pressure, no obligation.",
-     "ff3cac3": {
-      "label": "Schedule a complimentary session",
-      "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
-     }
     }
    }
   ]

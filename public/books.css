@@ -1,24 +1,24 @@
 .nav a[aria-current]:not(.nav-members){color:var(--ink);border-color:var(--coral)}
-.b-hero{padding:clamp(3.5rem,8vw,6.5rem) 0 calc(44px + clamp(2rem,4vw,3.5rem))}
+.b-hero{padding:clamp(2.5rem,5vw,4rem) 0 2rem;text-align:center}.b-hero p{margin-inline:auto}
 .b-hero h1{margin-bottom:1.25rem}.b-lede{font-size:1.25rem;color:var(--ink-2)}
 .b-hero h1,.b-lede{animation:rise 1s var(--ease) both}.b-lede{animation-delay:.1s}
-.b-list{background:var(--paper)}
-.b-list .wrap{display:grid;gap:clamp(2.5rem,5vw,4rem)}
-.bk{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.bk:nth-child(even){grid-template-columns:1fr minmax(150px,230px)}.bk:nth-child(even) .cover{order:2}
-.bk h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:.8rem}.bk p{color:var(--ink-2);margin-bottom:1.25rem}
-.bk .btn{margin-top:.25rem}.bk-soon{font-size:.95rem}
-.bk-first h2{font-size:clamp(2.1rem,4vw,3.1rem)}
-.b-next{background:var(--ink);color:#F6EFE4}
-.b-next h2{margin-bottom:1.25rem}.b-next p{margin:0 auto 2rem;color:#E6DCCB}
-.b-next .btn{background:#D8695F;color:#1F1D1B;box-shadow:none}.b-next .btn:hover{background:#E58077}
-@media (max-width:700px){.bk,.bk:nth-child(even){grid-template-columns:1fr}.bk .cover,.bk:nth-child(even) .cover{order:0;max-width:200px}}
 
 .b-reads{background:var(--linen)}
-.reads-head{max-width:34rem;margin-bottom:clamp(2rem,4vw,3rem)}.reads-head h2{margin-bottom:.8rem}.reads-head p{color:var(--ink-2)}
-.reads{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem 1.25rem}
-.reads li{display:flex;gap:1rem;align-items:center;background:var(--paper);border-radius:14px;padding:.35rem 1.1rem .35rem .5rem;box-shadow:0 1px 0 rgba(43,41,39,.06)}
-.reads .n{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--coral);color:#FFFBF5;display:grid;place-items:center;font-weight:600;font-size:.95rem}
-.reads a{display:flex;flex-direction:column;gap:.1rem;padding:.75rem 0;color:var(--ink);text-decoration:none;flex:1}.reads a b{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.3rem;line-height:1.15}.reads a i{font-style:normal;color:var(--ink-2);font-size:.95rem}
-.reads li:hover{box-shadow:0 6px 18px rgba(43,41,39,.12);transform:translateY(-2px)}.reads li{transition:box-shadow .3s,transform .3s}
-@media (max-width:760px){.reads{grid-template-columns:1fr}}
+
+.b-list{padding:0 0 clamp(3rem,6vw,5rem)}
+.shelf5{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem 1.75rem}
+.shelf5 li{width:calc((100% - 7rem)/5)}.shelf5 a{display:flex;flex-direction:column;gap:.45rem;text-decoration:none;color:var(--ink)}
+.shelf5 img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 14px 24px -16px rgba(43,41,39,.55);transition:transform .3s var(--ease);margin-bottom:.5rem}
+.shelf5 a:hover img{transform:translateY(-5px)}
+.shelf5 b{font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.15}.shelf5 span{color:var(--coral);font-weight:600;font-size:.9rem}
+@media (max-width:900px){.shelf5 li{width:calc((100% - 3.5rem)/3)}}
+@media (max-width:600px){.shelf5{gap:1.75rem 1rem}.shelf5 li{width:calc((100% - 1rem)/2)}}
+.b-reads{background:var(--linen);padding:2rem 0}
+.b-reads summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;cursor:pointer;list-style:none}.b-reads summary::-webkit-details-marker{display:none}
+.b-reads summary h2{font-size:1.9rem}.b-reads summary span{color:var(--coral);font-weight:600;text-decoration:underline;text-underline-offset:4px}.b-reads details[open] summary span{visibility:hidden}
+.reads{list-style:none;margin:1.5rem 0 0;padding:0;columns:2;column-gap:3rem}.reads li{break-inside:avoid;border-bottom:1px solid rgba(43,41,39,.14)}.reads .n{display:none}
+.reads a{display:flex;flex-direction:column;padding:.65rem 0;color:var(--ink);text-decoration:none}.reads a:hover b{color:var(--coral)}.reads a b{font-weight:500}.reads a i{font-style:normal;color:var(--ink-2);font-size:.9rem}
+@media (max-width:700px){.reads{columns:1}}
+.bookspage main>section.b-hero{margin-top:0;border-radius:0;box-shadow:none;padding:clamp(2.5rem,5vw,4rem) 0 0}
+.bookspage main>section.b-list{margin-top:0;border-radius:0;box-shadow:none;background:transparent;padding:2.5rem 0 clamp(3.5rem,6vw,5rem)}
+.bookspage main>section.b-reads{margin-top:0;padding:2.25rem 0}
