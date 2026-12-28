@@ -268,3 +268,4 @@ blockquote{font:italic 400 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);margin:1.
 
 /* book covers and titles open the book */
 .bk>a{display:contents}.bk h2 a{color:inherit;text-decoration:none}.bk h2 a:hover{text-decoration:underline}
+.foot img.foot-mark{filter:none} /* his logo keeps its own colors on the dark footer */
