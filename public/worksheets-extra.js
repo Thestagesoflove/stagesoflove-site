@@ -621,7 +621,7 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
   "sections": [
    {
     "title": "How to use the workbook",
-    "intro": "The four pillars: 1. Discover a Bad Relationship Habit and its pattern. 2. Practice a Do-Over. 3. Name your Deepest Desire and express it. 4. Discover your Unedited WHY in three stages; then examine Conditions of Satisfaction as needs and boundaries. Bring to your coaching session at least one identified Bad Relationship Habit, one completed Deconstruction Model, and one actual example of playing (or practicing) the Do-Over Game. Thomas’s own examples are at the back of the printable workbook.",
+    "intro": "The four pillars: 1. Discover a Bad Relationship Habit and its pattern. 2. Practice a Do-Over. 3. Name your Deepest Desire and express it. 4. Discover your Unedited WHY in three stages; then examine Conditions of Satisfaction as needs and boundaries. Bring to your coaching session at least one identified Bad Relationship Habit, one completed Deconstruction Model, and one actual example of playing (or practicing) the Do-Over Game. Thomas’ own examples are at the back of the printable workbook.",
     "fields": []
    },
    {

@@ -151,7 +151,7 @@ export const pageDefaults = {
      "ff95067": "Six sessions, 240 minutes. For couples ready to move past the problem of the moment.",
      "fb5438b": "$995",
      "f474bfd": "Deluxe",
-     "fb0479e": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’s original program. For couples ready for deeper, lasting change.",
+     "f07a038": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’ original program. For couples ready for deeper, lasting change.",
      "f395d30": "$1,595",
      "fc513d1": "Relationship ReFresh",
      "f27c5f3": "A structured 90 days of private coaching, guided conversations, assessments and practices, with up to 900 minutes of coaching.",
@@ -317,7 +317,7 @@ export const pageDefaults = {
      "ff95067": "Six sessions, 240 minutes. For couples ready to move past the problem of the moment.",
      "fb5438b": "$995",
      "f474bfd": "Deluxe",
-     "fb0479e": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’s original program. For couples ready for deeper, lasting change.",
+     "f07a038": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’ original program. For couples ready for deeper, lasting change.",
      "f395d30": "$1,595",
      "fc513d1": "Relationship ReFresh",
      "f27c5f3": "A structured 90 days of private coaching, guided conversations, assessments and practices, with up to 900 minutes of coaching.",
@@ -339,7 +339,7 @@ export const pageDefaults = {
     "userAdded": false,
     "data": {
      "f489220": "A map for what is happening between you.",
-     "f96966e": "Thomas’s work is built on The Seven Stages of Love, a method for the patterns, issues and behaviors that get in the way of being happy and keeping your peace of mind. Seeing where you are is often the first relief.",
+     "f1449de": "Thomas’ work is built on The Seven Stages of Love, a method for the patterns, issues and behaviors that get in the way of being happy and keeping your peace of mind. Seeing where you are is often the first relief.",
      "fd75cbe": {
       "label": "H.I.G.H.",
       "href": "seven-stages.html#high"
@@ -431,7 +431,7 @@ export const pageDefaults = {
     "data": {
      "ffeb7f3": "Coaching for individuals",
      "f7d1442": "You do not need a partner in the room to <em>change your relationships.</em>",
-     "fc5105c": "Half of Thomas’s clients come on their own. Maybe your partner is not ready, maybe something has ended, maybe life has simply changed. You are welcome here, and there is a real reason to be.",
+     "fce4d7e": "Half of Thomas’ clients come on their own. Maybe your partner is not ready, maybe something has ended, maybe life has simply changed. You are welcome here, and there is a real reason to be.",
      "ff3cac3": {
       "label": "Schedule a complimentary session",
       "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
@@ -1695,7 +1695,6 @@ export const pageDefaults = {
       "label": "Ask Thomas how to get it",
       "href": "contact.html"
      },
-     "fba583b": "Online ordering is coming to this site. For now, Thomas will take care of you directly. Call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>.",
      "f4671f6": {
       "src": "/assets/photos/date-night-cards.jpg",
       "alt": "Four Date Night Project cards: a date, a creativity card, a conversation starter and a Love Byte"

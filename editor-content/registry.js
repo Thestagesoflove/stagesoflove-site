@@ -520,10 +520,10 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fb0479e": {
+   "f07a038": {
     "type": "text",
     "label": "Paragraph: “Twelve sessions, 480 minutes,…”",
-    "max": 221,
+    "max": 220,
     "multiline": true,
     "direct": false
    },
@@ -573,7 +573,7 @@ export const blockSchemas = {
    "ff95067": "Six sessions, 240 minutes. For couples ready to move past the problem of the moment.",
    "fb5438b": "$995",
    "f474bfd": "Deluxe",
-   "fb0479e": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’s original program. For couples ready for deeper, lasting change.",
+   "f07a038": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’ original program. For couples ready for deeper, lasting change.",
    "f395d30": "$1,595",
    "fc513d1": "Relationship ReFresh",
    "f27c5f3": "A structured 90 days of private coaching, guided conversations, assessments and practices, with up to 900 minutes of coaching.",
@@ -1048,10 +1048,10 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fb0479e": {
+   "f07a038": {
     "type": "text",
     "label": "Paragraph: “Twelve sessions, 480 minutes,…”",
-    "max": 221,
+    "max": 220,
     "multiline": true,
     "direct": false
    },
@@ -1122,7 +1122,7 @@ export const blockSchemas = {
    "ff95067": "Six sessions, 240 minutes. For couples ready to move past the problem of the moment.",
    "fb5438b": "$995",
    "f474bfd": "Deluxe",
-   "fb0479e": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’s original program. For couples ready for deeper, lasting change.",
+   "f07a038": "Twelve sessions, 480 minutes, built on Partners for Life, Thomas’ original program. For couples ready for deeper, lasting change.",
    "f395d30": "$1,595",
    "fc513d1": "Relationship ReFresh",
    "f27c5f3": "A structured 90 days of private coaching, guided conversations, assessments and practices, with up to 900 minutes of coaching.",
@@ -1150,10 +1150,10 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f96966e": {
+   "f1449de": {
     "type": "text",
-    "label": "Paragraph: “Thomas’s work is built on The…”",
-    "max": 364,
+    "label": "Paragraph: “Thomas’ work is built on The…”",
+    "max": 363,
     "multiline": true,
     "direct": false
    },
@@ -1210,7 +1210,7 @@ export const blockSchemas = {
   },
   "defaults": {
    "f489220": "A map for what is happening between you.",
-   "f96966e": "Thomas’s work is built on The Seven Stages of Love, a method for the patterns, issues and behaviors that get in the way of being happy and keeping your peace of mind. Seeing where you are is often the first relief.",
+   "f1449de": "Thomas’ work is built on The Seven Stages of Love, a method for the patterns, issues and behaviors that get in the way of being happy and keeping your peace of mind. Seeing where you are is often the first relief.",
    "fd75cbe": {
     "label": "H.I.G.H.",
     "href": "seven-stages.html#high"
@@ -1430,10 +1430,10 @@ export const blockSchemas = {
     "label": "Main heading: “You do not need a partner in…”",
     "max": 300
    },
-   "fc5105c": {
+   "fce4d7e": {
     "type": "text",
-    "label": "Paragraph: “Half of Thomas’s clients come…”",
-    "max": 323,
+    "label": "Paragraph: “Half of Thomas’ clients come on…”",
+    "max": 322,
     "multiline": true,
     "direct": false
    },
@@ -1463,7 +1463,7 @@ export const blockSchemas = {
   "defaults": {
    "ffeb7f3": "Coaching for individuals",
    "f7d1442": "You do not need a partner in the room to <em>change your relationships.</em>",
-   "fc5105c": "Half of Thomas’s clients come on their own. Maybe your partner is not ready, maybe something has ended, maybe life has simply changed. You are welcome here, and there is a real reason to be.",
+   "fce4d7e": "Half of Thomas’ clients come on their own. Maybe your partner is not ready, maybe something has ended, maybe life has simply changed. You are welcome here, and there is a real reason to be.",
    "ff3cac3": {
     "label": "Schedule a complimentary session",
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
@@ -6292,7 +6292,7 @@ export const blockSchemas = {
  },
  "datenight-cards": {
   "label": "Want the cards in your hands?",
-  "description": "6 texts, 1 button or link, 1 photo",
+  "description": "5 texts, 1 button or link, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -6336,11 +6336,6 @@ export const blockSchemas = {
     "label": "Button: “Ask Thomas how to get it”",
     "labelMax": 44
    },
-   "fba583b": {
-    "type": "richtext",
-    "label": "Paragraph: “Online ordering is coming to…”",
-    "max": 300
-   },
    "f4671f6": {
     "type": "image",
     "label": "Photo: Four Date Night Project cards:…",
@@ -6357,7 +6352,6 @@ export const blockSchemas = {
     "label": "Ask Thomas how to get it",
     "href": "contact.html"
    },
-   "fba583b": "Online ordering is coming to this site. For now, Thomas will take care of you directly. Call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>.",
    "f4671f6": {
     "src": "/assets/photos/date-night-cards.jpg",
     "alt": "Four Date Night Project cards: a date, a creativity card, a conversation starter and a Love Byte"
