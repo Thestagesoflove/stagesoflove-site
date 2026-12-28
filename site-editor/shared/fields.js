@@ -12,5 +12,7 @@ export const link = (opts = {}) => ({ type: 'link', labelMax: 40, ...opts });
 export const choice = (options, opts = {}) => ({ type: 'choice', options, ...opts });
 export const number = (opts = {}) => ({ type: 'number', min: 0, maxValue: 1_000_000, ...opts });
 export const icon = (options, opts = {}) => ({ type: 'icon', options, ...opts });
+export const youtube = (opts = {}) => ({ type: 'youtube', ...opts });
+export const url = (opts = {}) => ({ type: 'url', ...opts });
 export const list = (item, opts = {}) => ({ type: 'list', item, min: 0, max: 12, ...opts });
 export const group = (fields, opts = {}) => ({ type: 'group', fields, ...opts });

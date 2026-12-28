@@ -16,7 +16,9 @@
 //   reorder(ids)            -> void        put the sections in this order, leaving untagged sections where they are
 // }
 
-export const A = { id: 'data-ed', kind: 'data-ed-k', direct: 'data-ed-d', prop: 'data-ed-p', sec: 'data-ed-sec' };
+import { renderList } from './lists.js';
+
+export const A = { id: 'data-ed', kind: 'data-ed-k', direct: 'data-ed-d', prop: 'data-ed-p', sec: 'data-ed-sec', list: 'data-ed-list' };
 
 // A picture address, made safe to sit inside url('...') inside a style attribute.
 export const cssUrl = (src) => `url('${String(src).replace(/[\\'"()\s<>]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'))}')`;
@@ -39,6 +41,8 @@ export function isOriginal(field, value, original, normalize) {
       return same(value, original);
     case 'link':
       return Boolean(original) && value?.label === original.label && value?.href === original.href;
+    case 'list':
+      return JSON.stringify(value) === JSON.stringify(original);
     case 'image':
       return Boolean(original) && value?.src === original.src && (value?.alt ?? '') === (original.alt ?? '');
     default:
@@ -54,6 +58,9 @@ function applyField(api, el, field, value) {
       break;
     case 'richtext':
       api.setHtml(el, value);
+      break;
+    case 'list':
+      api.setHtml(el, renderList(api.attr(el, A.list), value));
       break;
     case 'link':
       if (value?.label) api.setText(el, value.label, direct);

@@ -108,7 +108,7 @@ export const blockSchemas = {
  },
  "home-welcome": {
   "label": "Hear it from Thomas first.",
-  "description": "5 texts, 1 button or link",
+  "description": "3 texts, 1 button or link, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -136,19 +136,29 @@ export const blockSchemas = {
     "label": "Button: “Schedule a complimentary session”",
     "labelMax": 58
    },
-   "f3ccc8d": {
-    "type": "text",
-    "label": "Text: “For couples”",
+   "list-shorts": {
+    "type": "list",
+    "label": "Videos",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f4e8f7b": {
-    "type": "text",
-    "label": "Text: “Here on your own?”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "video": "",
+     "name": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "video": {
+       "type": "youtube",
+       "label": "YouTube link"
+      },
+      "name": {
+       "type": "text",
+       "label": "Name shown on the video",
+       "max": 60
+      }
+     }
+    }
    }
   },
   "defaults": {
@@ -159,8 +169,16 @@ export const blockSchemas = {
     "label": "Schedule a complimentary session",
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
    },
-   "f3ccc8d": "For couples",
-   "f4e8f7b": "Here on your own?"
+   "list-shorts": [
+    {
+     "video": "https://youtu.be/5bjcmM42ROQ",
+     "name": "For couples"
+    },
+    {
+     "video": "https://youtu.be/Z08lvF4YTCw",
+     "name": "Here on your own?"
+    }
+   ]
   }
  },
  "home-loop": {
@@ -295,7 +313,7 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f6dcf62": {
+   "fe3ac1e": {
     "type": "link",
     "label": "Link: “Learn more about Thomas”",
     "labelMax": 42
@@ -310,15 +328,15 @@ export const blockSchemas = {
    "f59f976": "For more than 30 years, Thomas has helped people understand themselves, their relationships, and the patterns that keep them from the love they want. He has coached couples since 1995 and designed more than 25 programs, including The Seven Stages of Love and The Date Night Project.",
    "f1b339f": "The relationship becomes the classroom.<br>The individual becomes the student.<br>Life becomes the practice.",
    "f72b456": "Clients tend to describe him the same way: direct, compassionate, insightful.",
-   "f6dcf62": {
+   "fe3ac1e": {
     "label": "Learn more about Thomas",
-    "href": "about.html"
+    "href": "/about.html"
    }
   }
  },
  "home-stories": {
   "label": "What couples say after.",
-  "description": "10 texts, 2 buttons or links",
+  "description": "7 texts, 2 buttons or links, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -371,28 +389,31 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fd1ada8": {
-    "type": "text",
-    "label": "Text: “Jim and Cathy”",
+   "list-videos": {
+    "type": "list",
+    "label": "Videos",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "video": "",
+     "name": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "video": {
+       "type": "youtube",
+       "label": "YouTube link"
+      },
+      "name": {
+       "type": "text",
+       "label": "Name shown on the video",
+       "max": 60
+      }
+     }
+    }
    },
-   "f645f90": {
-    "type": "text",
-    "label": "Text: “Antonia and Cliff”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f99cd3f": {
-    "type": "text",
-    "label": "Text: “Brandon and Megan”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "ff3f493": {
+   "f41eaf9": {
     "type": "link",
     "label": "Link: “Read and watch more couples”",
     "labelMax": 49
@@ -411,12 +432,23 @@ export const blockSchemas = {
    "f46ffd2": "Alan and Ronda",
    "f80970f": "Because of him, we were able to focus on what was truly important and from that, we chose each other.",
    "f23d4de": "George and Cindy",
-   "fd1ada8": "Jim and Cathy",
-   "f645f90": "Antonia and Cliff",
-   "f99cd3f": "Brandon and Megan",
-   "ff3f493": {
+   "list-videos": [
+    {
+     "video": "https://youtu.be/kOgyTx9Muac",
+     "name": "Jim and Cathy"
+    },
+    {
+     "video": "https://youtu.be/kjiZ-4Sqgyo",
+     "name": "Antonia and Cliff"
+    },
+    {
+     "video": "https://youtu.be/8lCYrTJVPaM",
+     "name": "Brandon and Megan"
+    }
+   ],
+   "f41eaf9": {
     "label": "Read and watch more couples",
-    "href": "testimonials.html"
+    "href": "/testimonials.html"
    },
    "f4e65b9": {
     "label": "Start with a free conversation",
@@ -605,7 +637,7 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f2a99bc": {
+   "feef963": {
     "type": "link",
     "label": "Button: “Take the free questionnaire”",
     "labelMax": 49
@@ -635,9 +667,9 @@ export const blockSchemas = {
   "defaults": {
    "f82c153": "Not ready to book? Try the free questionnaire first.",
    "f9d0d06": "Eight questions, about five minutes. This isn’t a test. There is no score and nobody is graded. You’ll see which of three descriptions is closest to you, right away, with no email needed.",
-   "f2a99bc": {
+   "feef963": {
     "label": "Take the free questionnaire",
-    "href": "quiz.html"
+    "href": "/quiz.html"
    },
    "f478ebc": "Stuck in the same disagreement",
    "fb85418": "Close, but running on autopilot",
@@ -646,7 +678,7 @@ export const blockSchemas = {
  },
  "home-books": {
   "label": "Books by Thomas Kuster",
-  "description": "6 texts, 1 button or link, 4 photos",
+  "description": "2 texts, 1 button or link, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -657,58 +689,43 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f4eb9bd": {
+   "f39dcb2": {
     "type": "link",
     "label": "Link: “See all books”",
     "labelMax": 40
    },
-   "f235090": {
-    "type": "image",
-    "label": "Photo: Love Sparks by Thomas Kuster",
-    "decorative": false
-   },
-   "f90cdb5": {
-    "type": "text",
-    "label": "Text: “Love Sparks: Igniting…”",
+   "list-shelf": {
+    "type": "list",
+    "label": "Books",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f6a5ae9": {
-    "type": "image",
-    "label": "Photo: The 7 Habits of a Breathtaking…",
-    "decorative": false
-   },
-   "f8b7708": {
-    "type": "text",
-    "label": "Text: “The 7 Habits of a Breathtaking…”",
-    "max": 74,
-    "multiline": false,
-    "direct": false
-   },
-   "f935668": {
-    "type": "image",
-    "label": "Photo: The Heart Path by Thomas Kuster",
-    "decorative": false
-   },
-   "f71a64a": {
-    "type": "text",
-    "label": "Text: “The Heart Path”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f95e500": {
-    "type": "image",
-    "label": "Photo: Relationship Refresh by Thomas…",
-    "decorative": false
-   },
-   "fe05ab8": {
-    "type": "text",
-    "label": "Text: “Relationship Refresh”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "title": "",
+     "cover": {
+      "src": "",
+      "alt": ""
+     },
+     "url": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "title": {
+       "type": "text",
+       "label": "Title",
+       "max": 120
+      },
+      "cover": {
+       "type": "image",
+       "label": "Cover picture",
+       "decorative": true
+      },
+      "url": {
+       "type": "url",
+       "label": "Where it goes"
+      }
+     }
+    }
    },
    "f2f04f1": {
     "type": "richtext",
@@ -718,30 +735,44 @@ export const blockSchemas = {
   },
   "defaults": {
    "f9349b2": "Books by Thomas Kuster",
-   "f4eb9bd": {
+   "f39dcb2": {
     "label": "See all books",
-    "href": "books.html"
+    "href": "/books.html"
    },
-   "f235090": {
-    "src": "/assets/cover-lovesparks.jpg",
-    "alt": "Love Sparks by Thomas Kuster"
-   },
-   "f90cdb5": "Love Sparks: Igniting Relationships",
-   "f6a5ae9": {
-    "src": "/assets/cover-ebook.jpg",
-    "alt": "The 7 Habits of a Breathtaking Relationship"
-   },
-   "f8b7708": "The 7 Habits of a Breathtaking Relationship",
-   "f935668": {
-    "src": "/assets/cover-heartpath.jpg",
-    "alt": "The Heart Path by Thomas Kuster"
-   },
-   "f71a64a": "The Heart Path",
-   "f95e500": {
-    "src": "/assets/cover-rr.jpg",
-    "alt": "Relationship Refresh by Thomas Kuster"
-   },
-   "fe05ab8": "Relationship Refresh",
+   "list-shelf": [
+    {
+     "title": "Love Sparks: Igniting Relationships",
+     "cover": {
+      "src": "/assets/cover-lovesparks.jpg",
+      "alt": "Love Sparks by Thomas Kuster"
+     },
+     "url": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
+    },
+    {
+     "title": "The 7 Habits of a Breathtaking Relationship",
+     "cover": {
+      "src": "/assets/cover-ebook.jpg",
+      "alt": "The 7 Habits of a Breathtaking Relationship"
+     },
+     "url": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
+    },
+    {
+     "title": "The Heart Path",
+     "cover": {
+      "src": "/assets/cover-heartpath.jpg",
+      "alt": "The Heart Path by Thomas Kuster"
+     },
+     "url": "/books.html"
+    },
+    {
+     "title": "Relationship Refresh",
+     "cover": {
+      "src": "/assets/cover-rr.jpg",
+      "alt": "Relationship Refresh by Thomas Kuster"
+     },
+     "url": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
+    }
+   ],
    "f2f04f1": "Looking for a night out that actually brings you closer? <a href=\"datenight.html\">See The Date Night Project</a>."
   }
  },
@@ -1157,42 +1188,42 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "fd75cbe": {
+   "f672bc8": {
     "type": "link",
     "label": "Link: “H.I.G.H.”",
     "labelMax": 40
    },
-   "f727fe2": {
+   "f922cc0": {
     "type": "link",
     "label": "Link: “Coming Down”",
     "labelMax": 40
    },
-   "fd7f34a": {
+   "f58fbe2": {
     "type": "link",
     "label": "Link: “Reality or Choice”",
     "labelMax": 40
    },
-   "fe8cbeb": {
+   "f489bed": {
     "type": "link",
     "label": "Link: “The Brain Dance”",
     "labelMax": 40
    },
-   "fa9c6e4": {
+   "f5b8acc": {
     "type": "link",
     "label": "Link: “Co-Creating”",
     "labelMax": 40
    },
-   "fa30f70": {
+   "f1f0570": {
     "type": "link",
     "label": "Link: “The Itch”",
     "labelMax": 40
    },
-   "fc05d72": {
+   "fa806e7": {
     "type": "link",
     "label": "Link: “The Awakening”",
     "labelMax": 40
    },
-   "f472617": {
+   "f5684ff": {
     "type": "link",
     "label": "Link: “Read about all seven stages”",
     "labelMax": 49
@@ -1211,37 +1242,37 @@ export const blockSchemas = {
   "defaults": {
    "f489220": "A map for what is happening between you.",
    "f1449de": "Thomas’ work is built on The Seven Stages of Love, a method for the patterns, issues and behaviors that get in the way of being happy and keeping your peace of mind. Seeing where you are is often the first relief.",
-   "fd75cbe": {
+   "f672bc8": {
     "label": "H.I.G.H.",
-    "href": "seven-stages.html#high"
+    "href": "/seven-stages.html#high"
    },
-   "f727fe2": {
+   "f922cc0": {
     "label": "Coming Down",
-    "href": "seven-stages.html#coming-down"
+    "href": "/seven-stages.html#coming-down"
    },
-   "fd7f34a": {
+   "f58fbe2": {
     "label": "Reality or Choice",
-    "href": "seven-stages.html#reality-or-choice"
+    "href": "/seven-stages.html#reality-or-choice"
    },
-   "fe8cbeb": {
+   "f489bed": {
     "label": "The Brain Dance",
-    "href": "seven-stages.html#brain-dance"
+    "href": "/seven-stages.html#brain-dance"
    },
-   "fa9c6e4": {
+   "f5b8acc": {
     "label": "Co-Creating",
-    "href": "seven-stages.html#co-creating"
+    "href": "/seven-stages.html#co-creating"
    },
-   "fa30f70": {
+   "f1f0570": {
     "label": "The Itch",
-    "href": "seven-stages.html#the-itch"
+    "href": "/seven-stages.html#the-itch"
    },
-   "fc05d72": {
+   "fa806e7": {
     "label": "The Awakening",
-    "href": "seven-stages.html#awakening"
+    "href": "/seven-stages.html#awakening"
    },
-   "f472617": {
+   "f5684ff": {
     "label": "Read about all seven stages",
-    "href": "seven-stages.html"
+    "href": "/seven-stages.html"
    },
    "f967420": "Thomas has coached couples since 1995. <a href=\"about.html\">More about Thomas</a>",
    "f9a7bd0": {
@@ -1481,16 +1512,33 @@ export const blockSchemas = {
  },
  "individuals-a-minute-and-a-half-with-thoma": {
   "label": "A minute and a half with Thomas.",
-  "description": "3 texts, 1 button or link",
+  "description": "2 texts, 1 button or link, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f4e8f7b": {
-    "type": "text",
-    "label": "Text: “Here on your own?”",
+   "list-shorts": {
+    "type": "list",
+    "label": "Videos",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "video": "",
+     "name": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "video": {
+       "type": "youtube",
+       "label": "YouTube link"
+      },
+      "name": {
+       "type": "text",
+       "label": "Name shown on the video",
+       "max": 60
+      }
+     }
+    }
    },
    "f901378": {
     "type": "text",
@@ -1513,7 +1561,12 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "f4e8f7b": "Here on your own?",
+   "list-shorts": [
+    {
+     "video": "https://youtu.be/Z08lvF4YTCw",
+     "name": "Here on your own?"
+    }
+   ],
    "f901378": "A minute and a half with Thomas.",
    "fb0e6b4": "If you only have a minute, watch this. He explains exactly who he works with and what it is like, in his own words.",
    "f3a337b": {
@@ -2107,7 +2160,7 @@ export const blockSchemas = {
  },
  "about-books": {
   "label": "Books by Thomas Kuster",
-  "description": "5 texts, 4 photos",
+  "description": "1 text, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -2118,77 +2171,76 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f235090": {
-    "type": "image",
-    "label": "Photo: Love Sparks by Thomas Kuster",
-    "decorative": false
-   },
-   "f90cdb5": {
-    "type": "text",
-    "label": "Text: “Love Sparks: Igniting…”",
+   "list-shelf": {
+    "type": "list",
+    "label": "Books",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f6a5ae9": {
-    "type": "image",
-    "label": "Photo: The 7 Habits of a Breathtaking…",
-    "decorative": false
-   },
-   "f8b7708": {
-    "type": "text",
-    "label": "Text: “The 7 Habits of a Breathtaking…”",
-    "max": 74,
-    "multiline": false,
-    "direct": false
-   },
-   "f935668": {
-    "type": "image",
-    "label": "Photo: The Heart Path by Thomas Kuster",
-    "decorative": false
-   },
-   "f71a64a": {
-    "type": "text",
-    "label": "Text: “The Heart Path”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f95e500": {
-    "type": "image",
-    "label": "Photo: Relationship Refresh by Thomas…",
-    "decorative": false
-   },
-   "fe05ab8": {
-    "type": "text",
-    "label": "Text: “Relationship Refresh”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "title": "",
+     "cover": {
+      "src": "",
+      "alt": ""
+     },
+     "url": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "title": {
+       "type": "text",
+       "label": "Title",
+       "max": 120
+      },
+      "cover": {
+       "type": "image",
+       "label": "Cover picture",
+       "decorative": true
+      },
+      "url": {
+       "type": "url",
+       "label": "Where it goes"
+      }
+     }
+    }
    }
   },
   "defaults": {
    "f9349b2": "Books by Thomas Kuster",
-   "f235090": {
-    "src": "/assets/cover-lovesparks.jpg",
-    "alt": "Love Sparks by Thomas Kuster"
-   },
-   "f90cdb5": "Love Sparks: Igniting Relationships",
-   "f6a5ae9": {
-    "src": "/assets/cover-ebook.jpg",
-    "alt": "The 7 Habits of a Breathtaking Relationship"
-   },
-   "f8b7708": "The 7 Habits of a Breathtaking Relationship",
-   "f935668": {
-    "src": "/assets/cover-heartpath.jpg",
-    "alt": "The Heart Path by Thomas Kuster"
-   },
-   "f71a64a": "The Heart Path",
-   "f95e500": {
-    "src": "/assets/cover-rr.jpg",
-    "alt": "Relationship Refresh by Thomas Kuster"
-   },
-   "fe05ab8": "Relationship Refresh"
+   "list-shelf": [
+    {
+     "title": "Love Sparks: Igniting Relationships",
+     "cover": {
+      "src": "/assets/cover-lovesparks.jpg",
+      "alt": "Love Sparks by Thomas Kuster"
+     },
+     "url": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
+    },
+    {
+     "title": "The 7 Habits of a Breathtaking Relationship",
+     "cover": {
+      "src": "/assets/cover-ebook.jpg",
+      "alt": "The 7 Habits of a Breathtaking Relationship"
+     },
+     "url": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
+    },
+    {
+     "title": "The Heart Path",
+     "cover": {
+      "src": "/assets/cover-heartpath.jpg",
+      "alt": "The Heart Path by Thomas Kuster"
+     },
+     "url": "/books.html"
+    },
+    {
+     "title": "Relationship Refresh",
+     "cover": {
+      "src": "/assets/cover-rr.jpg",
+      "alt": "Relationship Refresh by Thomas Kuster"
+     },
+     "url": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
+    }
+   ]
   }
  },
  "about-listen": {
@@ -2405,7 +2457,7 @@ export const blockSchemas = {
  },
  "testimonials-in-their-own-voices": {
   "label": "In their own voices.",
-  "description": "20 texts, 1 button or link",
+  "description": "2 texts, 1 button or link, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -2416,131 +2468,38 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f7b7ff9": {
-    "type": "text",
-    "label": "Text: “Blanca and Greg”",
+   "list-videos": {
+    "type": "list",
+    "label": "Videos",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fd1ada8": {
-    "type": "text",
-    "label": "Text: “Jim and Cathy”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f645f90": {
-    "type": "text",
-    "label": "Text: “Antonia and Cliff”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f99cd3f": {
-    "type": "text",
-    "label": "Text: “Brandon and Megan”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f60f1d6": {
-    "type": "text",
-    "label": "Text: “Rasha and Ed”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f896c0f": {
-    "type": "text",
-    "label": "Text: “Maria”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f15c7ff": {
-    "type": "text",
-    "label": "Text: “Cara”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "ffc6970": {
-    "type": "text",
-    "label": "Text: “Shawn”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f29f2a2": {
-    "type": "text",
-    "label": "Text: “Deb Sue”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f7d0bf9": {
-    "type": "text",
-    "label": "Text: “Robert”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fa07131": {
-    "type": "text",
-    "label": "Text: “Teri”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f19def5": {
-    "type": "text",
-    "label": "Text: “Mark”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f15e434": {
-    "type": "text",
-    "label": "Text: “Ariana”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "faea65e": {
-    "type": "text",
-    "label": "Text: “Tamie”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "faa078f": {
-    "type": "text",
-    "label": "Text: “Amelia”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f656648": {
-    "type": "text",
-    "label": "Text: “Jo Anne”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f176e0b": {
-    "type": "text",
-    "label": "Text: “Dagmar”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f50d822": {
-    "type": "text",
-    "label": "Text: “Kimberly”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "video": "",
+     "name": "",
+     "audience": "Couple"
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "video": {
+       "type": "youtube",
+       "label": "YouTube link"
+      },
+      "name": {
+       "type": "text",
+       "label": "Name shown on the video",
+       "max": 60
+      },
+      "audience": {
+       "type": "choice",
+       "label": "Shows under",
+       "options": [
+        "Couple",
+        "Individual"
+       ]
+      }
+     }
+    }
    },
    "fe4b2ce": {
     "type": "text",
@@ -2557,24 +2516,98 @@ export const blockSchemas = {
   },
   "defaults": {
    "f7c108b": "In their own voices.",
-   "f7b7ff9": "Blanca and Greg",
-   "fd1ada8": "Jim and Cathy",
-   "f645f90": "Antonia and Cliff",
-   "f99cd3f": "Brandon and Megan",
-   "f60f1d6": "Rasha and Ed",
-   "f896c0f": "Maria",
-   "f15c7ff": "Cara",
-   "ffc6970": "Shawn",
-   "f29f2a2": "Deb Sue",
-   "f7d0bf9": "Robert",
-   "fa07131": "Teri",
-   "f19def5": "Mark",
-   "f15e434": "Ariana",
-   "faea65e": "Tamie",
-   "faa078f": "Amelia",
-   "f656648": "Jo Anne",
-   "f176e0b": "Dagmar",
-   "f50d822": "Kimberly",
+   "list-videos": [
+    {
+     "video": "https://youtu.be/1w6-Kt6HD38",
+     "name": "Blanca and Greg",
+     "audience": "Couple"
+    },
+    {
+     "video": "https://youtu.be/kOgyTx9Muac",
+     "name": "Jim and Cathy",
+     "audience": "Couple"
+    },
+    {
+     "video": "https://youtu.be/kjiZ-4Sqgyo",
+     "name": "Antonia and Cliff",
+     "audience": "Couple"
+    },
+    {
+     "video": "https://youtu.be/8lCYrTJVPaM",
+     "name": "Brandon and Megan",
+     "audience": "Couple"
+    },
+    {
+     "video": "https://youtu.be/kdhyrYneQxY",
+     "name": "Rasha and Ed",
+     "audience": "Couple"
+    },
+    {
+     "video": "https://youtu.be/01ba_1FLil4",
+     "name": "Maria",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/omiScnjF9D0",
+     "name": "Cara",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/_QQnWFqjYMw",
+     "name": "Shawn",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/zIc4CYZzon4",
+     "name": "Deb Sue",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/OHhLXOudtko",
+     "name": "Robert",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/8w6nh-_Wg1U",
+     "name": "Teri",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/wIO7P3QMsrA",
+     "name": "Mark",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/-4Pv7rqFOTM",
+     "name": "Ariana",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/d2tSkQ230Z8",
+     "name": "Tamie",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/bZWiWd-tLh0",
+     "name": "Amelia",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/2f5ZhPaX1KI",
+     "name": "Jo Anne",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/IAI3z9ZEoig",
+     "name": "Dagmar",
+     "audience": "Individual"
+    },
+    {
+     "video": "https://youtu.be/0KFtk9xnNrM",
+     "name": "Kimberly",
+     "audience": "Individual"
+    }
+   ],
    "fe4b2ce": "If you like what you hear, schedule your free complimentary session.",
    "ff3cac3": {
     "label": "Schedule a complimentary session",
@@ -2940,119 +2973,104 @@ export const blockSchemas = {
   }
  },
  "books-b-list": {
-  "label": "Section",
-  "description": "7 texts, 5 photos",
+  "label": "Our books",
+  "description": "1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f235090": {
-    "type": "image",
-    "label": "Photo: Love Sparks by Thomas Kuster",
-    "decorative": false
-   },
-   "f90cdb5": {
-    "type": "text",
-    "label": "Text: “Love Sparks: Igniting…”",
+   "list-books": {
+    "type": "list",
+    "label": "Books",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f4d6220": {
-    "type": "text",
-    "label": "Text: “On Amazon”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f6a5ae9": {
-    "type": "image",
-    "label": "Photo: The 7 Habits of a Breathtaking…",
-    "decorative": false
-   },
-   "f8b7708": {
-    "type": "text",
-    "label": "Text: “The 7 Habits of a Breathtaking…”",
-    "max": 74,
-    "multiline": false,
-    "direct": false
-   },
-   "f95e500": {
-    "type": "image",
-    "label": "Photo: Relationship Refresh by Thomas…",
-    "decorative": false
-   },
-   "fe05ab8": {
-    "type": "text",
-    "label": "Text: “Relationship Refresh”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f935668": {
-    "type": "image",
-    "label": "Photo: The Heart Path by Thomas Kuster",
-    "decorative": false
-   },
-   "f71a64a": {
-    "type": "text",
-    "label": "Text: “The Heart Path”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fb1ad2a": {
-    "type": "text",
-    "label": "Text: “Free download”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f808bcc": {
-    "type": "image",
-    "label": "Photo: The Stages of Love by Thomas…",
-    "decorative": false
-   },
-   "f318b75": {
-    "type": "text",
-    "label": "Text: “The Stages of Love”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "title": "",
+     "cover": {
+      "src": "",
+      "alt": ""
+     },
+     "words": "",
+     "url": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "title": {
+       "type": "text",
+       "label": "Title",
+       "max": 120
+      },
+      "cover": {
+       "type": "image",
+       "label": "Cover picture",
+       "decorative": true
+      },
+      "words": {
+       "type": "text",
+       "label": "Button words",
+       "max": 40
+      },
+      "url": {
+       "type": "url",
+       "label": "Where it goes"
+      }
+     }
+    }
    }
   },
   "defaults": {
-   "f235090": {
-    "src": "/assets/cover-lovesparks.jpg",
-    "alt": "Love Sparks by Thomas Kuster"
-   },
-   "f90cdb5": "Love Sparks: Igniting Relationships",
-   "f4d6220": "On Amazon",
-   "f6a5ae9": {
-    "src": "/assets/cover-ebook.jpg",
-    "alt": "The 7 Habits of a Breathtaking Relationship by Thomas Kuster"
-   },
-   "f8b7708": "The 7 Habits of a Breathtaking Relationship",
-   "f95e500": {
-    "src": "/assets/cover-rr.jpg",
-    "alt": "Relationship Refresh by Thomas Kuster"
-   },
-   "fe05ab8": "Relationship Refresh",
-   "f935668": {
-    "src": "/assets/cover-heartpath.jpg",
-    "alt": "The Heart Path by Thomas Kuster"
-   },
-   "f71a64a": "The Heart Path",
-   "fb1ad2a": "Free download",
-   "f808bcc": {
-    "src": "/assets/cover-stagesoflove.jpg",
-    "alt": "The Stages of Love by Thomas Kuster"
-   },
-   "f318b75": "The Stages of Love"
+   "list-books": [
+    {
+     "title": "Love Sparks: Igniting Relationships",
+     "cover": {
+      "src": "/assets/cover-lovesparks.jpg",
+      "alt": "Love Sparks by Thomas Kuster"
+     },
+     "words": "On Amazon",
+     "url": "https://www.amazon.com/dp/B0GC7TD2PQ?tag=TKuster104-20"
+    },
+    {
+     "title": "The 7 Habits of a Breathtaking Relationship",
+     "cover": {
+      "src": "/assets/cover-ebook.jpg",
+      "alt": "The 7 Habits of a Breathtaking Relationship by Thomas Kuster"
+     },
+     "words": "On Amazon",
+     "url": "https://www.amazon.com/7-Habits-Breathtaking-Relationship-ebook/dp/B0971ZJHZX?tag=TKuster104-20"
+    },
+    {
+     "title": "Relationship Refresh",
+     "cover": {
+      "src": "/assets/cover-rr.jpg",
+      "alt": "Relationship Refresh by Thomas Kuster"
+     },
+     "words": "On Amazon",
+     "url": "https://www.amazon.com/Relationship-Refresh-Achieve-Deepest-Experience-ebook/dp/B09GCG4ZQW?tag=TKuster104-20"
+    },
+    {
+     "title": "The Heart Path",
+     "cover": {
+      "src": "/assets/cover-heartpath.jpg",
+      "alt": "The Heart Path by Thomas Kuster"
+     },
+     "words": "Free download",
+     "url": "/files/heart-path/the-heart-path.pdf"
+    },
+    {
+     "title": "The Stages of Love",
+     "cover": {
+      "src": "/assets/cover-stagesoflove.jpg",
+      "alt": "The Stages of Love by Thomas Kuster"
+     },
+     "words": "Free download",
+     "url": "/files/stages-of-love/the-stages-of-love.pdf"
+    }
+   ]
   }
  },
  "books-books-thomas-recommends": {
   "label": "Books Thomas recommends.",
-  "description": "32 texts",
+  "description": "2 texts, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -3068,250 +3086,132 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "feb6596": {
-    "type": "text",
-    "label": "Text: “Love Is Letting Go Of Fear”",
+   "list-reads": {
+    "type": "list",
+    "label": "Recommended books",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fcf1587": {
-    "type": "text",
-    "label": "Text: “Dr. Gerald Jampolsky”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fc6a1ae": {
-    "type": "text",
-    "label": "Text: “Teach Only Love”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f4416ba": {
-    "type": "text",
-    "label": "Text: “Letting Go, the Pathway to…”",
-    "max": 62,
-    "multiline": false,
-    "direct": false
-   },
-   "f260a97": {
-    "type": "text",
-    "label": "Text: “David Hawkins”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f9a6102": {
-    "type": "text",
-    "label": "Text: “The Untethered Soul”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f7f1e0a": {
-    "type": "text",
-    "label": "Text: “Michael Singer”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f006a2c": {
-    "type": "text",
-    "label": "Text: “Mindfulness”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f8f40b4": {
-    "type": "text",
-    "label": "Text: “The Surrender Experiment”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fc1c0aa": {
-    "type": "text",
-    "label": "Text: “The Eye of the I”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fac3daf": {
-    "type": "text",
-    "label": "Text: “Transcending the Levels of…”",
-    "max": 68,
-    "multiline": false,
-    "direct": false
-   },
-   "f1c4d45": {
-    "type": "text",
-    "label": "Text: “Einstein’s Dreams”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fa92243": {
-    "type": "text",
-    "label": "Text: “Alan Lightman”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f396018": {
-    "type": "text",
-    "label": "Text: “Who’s Really Running Your Life”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f94cd94": {
-    "type": "text",
-    "label": "Text: “Peter K. Gerlach”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f4bf25e": {
-    "type": "text",
-    "label": "Text: “Reality Is a Buffet of Frequencies”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fc930df": {
-    "type": "text",
-    "label": "Text: “Kidest Om”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f98ca46": {
-    "type": "text",
-    "label": "Text: “Breaking the Habit of Being…”",
-    "max": 62,
-    "multiline": false,
-    "direct": false
-   },
-   "fc16a2c": {
-    "type": "text",
-    "label": "Text: “Joe Dispenza”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fee44c6": {
-    "type": "text",
-    "label": "Text: “Leap Before You Look”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "ffb2785": {
-    "type": "text",
-    "label": "Text: “Arjuna Ardagh”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f3d8ab3": {
-    "type": "text",
-    "label": "Text: “The Biology of Desire”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f314ddd": {
-    "type": "text",
-    "label": "Text: “Marc Lewis, PhD”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f7127bc": {
-    "type": "text",
-    "label": "Text: “The Body Keeps the Score”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f6d8333": {
-    "type": "text",
-    "label": "Text: “Bessel van der Kolk, MD”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "ff3a31c": {
-    "type": "text",
-    "label": "Text: “Start with Why”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fa00659": {
-    "type": "text",
-    "label": "Text: “Simon Sinek”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f78ce3e": {
-    "type": "text",
-    "label": "Text: “Atomic Habits”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f040226": {
-    "type": "text",
-    "label": "Text: “James Clear”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f7aacb4": {
-    "type": "text",
-    "label": "Text: “Letting Go”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "title": "",
+     "author": "",
+     "url": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "title": {
+       "type": "text",
+       "label": "Title",
+       "max": 120
+      },
+      "author": {
+       "type": "text",
+       "label": "Author",
+       "max": 80
+      },
+      "url": {
+       "type": "url",
+       "label": "Where it goes"
+      }
+     }
+    }
    }
   },
   "defaults": {
    "f23df92": "Books Thomas <em>recommends.</em>",
    "f9ec140": "See the list",
-   "feb6596": "Love Is Letting Go Of Fear",
-   "fcf1587": "Dr. Gerald Jampolsky",
-   "fc6a1ae": "Teach Only Love",
-   "f4416ba": "Letting Go, the Pathway to Surrender",
-   "f260a97": "David Hawkins",
-   "f9a6102": "The Untethered Soul",
-   "f7f1e0a": "Michael Singer",
-   "f006a2c": "Mindfulness",
-   "f8f40b4": "The Surrender Experiment",
-   "fc1c0aa": "The Eye of the I",
-   "fac3daf": "Transcending the Levels of Consciousness",
-   "f1c4d45": "Einstein’s Dreams",
-   "fa92243": "Alan Lightman",
-   "f396018": "Who’s Really Running Your Life",
-   "f94cd94": "Peter K. Gerlach",
-   "f4bf25e": "Reality Is a Buffet of Frequencies",
-   "fc930df": "Kidest Om",
-   "f98ca46": "Breaking the Habit of Being Yourself",
-   "fc16a2c": "Joe Dispenza",
-   "fee44c6": "Leap Before You Look",
-   "ffb2785": "Arjuna Ardagh",
-   "f3d8ab3": "The Biology of Desire",
-   "f314ddd": "Marc Lewis, PhD",
-   "f7127bc": "The Body Keeps the Score",
-   "f6d8333": "Bessel van der Kolk, MD",
-   "ff3a31c": "Start with Why",
-   "fa00659": "Simon Sinek",
-   "f78ce3e": "Atomic Habits",
-   "f040226": "James Clear",
-   "f7aacb4": "Letting Go"
+   "list-reads": [
+    {
+     "title": "Love Is Letting Go Of Fear",
+     "author": "Dr. Gerald Jampolsky",
+     "url": "https://www.amazon.com/dp/1587611961?tag=TKuster104-20"
+    },
+    {
+     "title": "Teach Only Love",
+     "author": "Dr. Gerald Jampolsky",
+     "url": "https://www.amazon.com/dp/1582700338?tag=TKuster104-20"
+    },
+    {
+     "title": "Letting Go, the Pathway to Surrender",
+     "author": "David Hawkins",
+     "url": "https://www.amazon.com/dp/1401945015?tag=TKuster104-20"
+    },
+    {
+     "title": "The Untethered Soul",
+     "author": "Michael Singer",
+     "url": "https://www.amazon.com/dp/1572245379?tag=TKuster104-20"
+    },
+    {
+     "title": "Mindfulness",
+     "author": "Michael Singer",
+     "url": "https://www.amazon.com/s?k=Mindfulness+Michael+Singer&tag=TKuster104-20"
+    },
+    {
+     "title": "The Surrender Experiment",
+     "author": "Michael Singer",
+     "url": "https://www.amazon.com/dp/0804141118?tag=TKuster104-20"
+    },
+    {
+     "title": "The Eye of the I",
+     "author": "David Hawkins",
+     "url": "https://www.amazon.com/dp/0964326191?tag=TKuster104-20"
+    },
+    {
+     "title": "Transcending the Levels of Consciousness",
+     "author": "David Hawkins",
+     "url": "https://www.amazon.com/dp/1401945058?tag=TKuster104-20"
+    },
+    {
+     "title": "Einstein’s Dreams",
+     "author": "Alan Lightman",
+     "url": "https://www.amazon.com/dp/140007780X?tag=TKuster104-20"
+    },
+    {
+     "title": "Who’s Really Running Your Life",
+     "author": "Peter K. Gerlach",
+     "url": "https://www.amazon.com/dp/0738836311?tag=TKuster104-20"
+    },
+    {
+     "title": "Reality Is a Buffet of Frequencies",
+     "author": "Kidest Om",
+     "url": "https://www.amazon.com/dp/1493690124?tag=TKuster104-20"
+    },
+    {
+     "title": "Breaking the Habit of Being Yourself",
+     "author": "Joe Dispenza",
+     "url": "https://www.amazon.com/dp/1401938094?tag=TKuster104-20"
+    },
+    {
+     "title": "Leap Before You Look",
+     "author": "Arjuna Ardagh",
+     "url": "https://www.amazon.com/dp/1591796369?tag=TKuster104-20"
+    },
+    {
+     "title": "The Biology of Desire",
+     "author": "Marc Lewis, PhD",
+     "url": "https://www.amazon.com/dp/1610394372?tag=TKuster104-20"
+    },
+    {
+     "title": "The Body Keeps the Score",
+     "author": "Bessel van der Kolk, MD",
+     "url": "https://www.amazon.com/dp/0143127748?tag=TKuster104-20"
+    },
+    {
+     "title": "Start with Why",
+     "author": "Simon Sinek",
+     "url": "https://www.amazon.com/dp/1591844517?tag=TKuster104-20"
+    },
+    {
+     "title": "Atomic Habits",
+     "author": "James Clear",
+     "url": "https://www.amazon.com/dp/0735211299?tag=TKuster104-20"
+    },
+    {
+     "title": "Letting Go",
+     "author": "David Hawkins",
+     "url": "https://www.amazon.com/dp/1401945015?tag=TKuster104-20"
+    }
+   ]
   }
  },
  "webinars-short-webinars-from-thomas": {
@@ -3340,317 +3240,128 @@ export const blockSchemas = {
  },
  "webinars-trust": {
   "label": "Trust",
-  "description": "19 texts, 17 buttons or links",
+  "description": "1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
-   "f7d1507": {
-    "type": "text",
-    "label": "Section heading: “Trust”",
+   "list-webinars": {
+    "type": "list",
+    "label": "Webinars",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fc2709a": {
-    "type": "text",
-    "label": "Button: “Watch”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fc29d0e": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f96efdf": {
-    "type": "text",
-    "label": "Button: “Copy link”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f6f734c": {
-    "type": "text",
-    "label": "Section heading: “Conscious Commitment”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fd8d815": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "fa2bed6": {
-    "type": "text",
-    "label": "Section heading: “Bad Relationship Habits”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fa18dca": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f1a6152": {
-    "type": "text",
-    "label": "Section heading: “Underneath Our Stories”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fb4d2be": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "fc89211": {
-    "type": "text",
-    "label": "Section heading: “The Resentful Yes”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f77420b": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f01d7e5": {
-    "type": "text",
-    "label": "Section heading: “The Power Pause”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f8e57bd": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "fb3ffb4": {
-    "type": "text",
-    "label": "Section heading: “Protecting The Us”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fc7eecc": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f1ef4a2": {
-    "type": "text",
-    "label": "Section heading: “True Love”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f2e2f7d": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "ffb242c": {
-    "type": "text",
-    "label": "Section heading: “The Language of Love”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fa8ddef": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "ff14b01": {
-    "type": "text",
-    "label": "Section heading: “The Feeling Habit”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f157cff": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f223da4": {
-    "type": "text",
-    "label": "Section heading: “Ask For What You Want”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f000b77": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f91e2ea": {
-    "type": "text",
-    "label": "Section heading: “Why”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fe96d31": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f5ff45c": {
-    "type": "text",
-    "label": "Section heading: “What We Step Over”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f8fb3fd": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f24e6ac": {
-    "type": "text",
-    "label": "Section heading: “The Do-over Game”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fb3c513": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "ff26af0": {
-    "type": "text",
-    "label": "Section heading: “Your Deepest Desire”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "fc8cdc6": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f3959bb": {
-    "type": "text",
-    "label": "Section heading: “The Mirror”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "ff08e51": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
-   },
-   "f4bd8a3": {
-    "type": "text",
-    "label": "Section heading: “Why They No Longer Tell You”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "facc245": {
-    "type": "link",
-    "label": "Link: “Fill in the worksheet”",
-    "labelMax": 40
+    "blank": {
+     "title": "",
+     "video": "",
+     "worksheet": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "title": {
+       "type": "text",
+       "label": "Title",
+       "max": 80
+      },
+      "video": {
+       "type": "youtube",
+       "label": "YouTube link"
+      },
+      "worksheet": {
+       "type": "url",
+       "label": "Worksheet link (optional)"
+      }
+     }
+    }
    }
   },
   "defaults": {
-   "f7d1507": "Trust",
-   "fc2709a": "Watch",
-   "fc29d0e": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-trust"
-   },
-   "f96efdf": "Copy link",
-   "f6f734c": "Conscious Commitment",
-   "fd8d815": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-conscious-commitment"
-   },
-   "fa2bed6": "Bad Relationship Habits",
-   "fa18dca": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-bad-habits"
-   },
-   "f1a6152": "Underneath Our Stories",
-   "fb4d2be": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-underneath-stories"
-   },
-   "fc89211": "The Resentful Yes",
-   "f77420b": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-resentful-yes"
-   },
-   "f01d7e5": "The Power Pause",
-   "f8e57bd": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-power-pause"
-   },
-   "fb3ffb4": "Protecting The Us",
-   "fc7eecc": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-protecting-us"
-   },
-   "f1ef4a2": "True Love",
-   "f2e2f7d": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-true-love"
-   },
-   "ffb242c": "The Language of Love",
-   "fa8ddef": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-language-of-love"
-   },
-   "ff14b01": "The Feeling Habit",
-   "f157cff": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-feeling-habit"
-   },
-   "f223da4": "Ask For What You Want",
-   "f000b77": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-ask-for-what-you-want"
-   },
-   "f91e2ea": "Why",
-   "fe96d31": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-why"
-   },
-   "f5ff45c": "What We Step Over",
-   "f8fb3fd": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-what-we-step-over"
-   },
-   "f24e6ac": "The Do-over Game",
-   "fb3c513": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-do-over-game"
-   },
-   "ff26af0": "Your Deepest Desire",
-   "fc8cdc6": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-deepest-desire"
-   },
-   "f3959bb": "The Mirror",
-   "ff08e51": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-the-mirror"
-   },
-   "f4bd8a3": "Why They No Longer Tell You",
-   "facc245": {
-    "label": "Fill in the worksheet",
-    "href": "worksheet.html?w=ls-why-they-no-longer-tell-you"
-   }
+   "list-webinars": [
+    {
+     "title": "Trust",
+     "video": "https://youtu.be/PoIRzuGMoyY",
+     "worksheet": "/worksheet.html?w=ls-trust"
+    },
+    {
+     "title": "Conscious Commitment",
+     "video": "https://youtu.be/1cGU3CVLnbA",
+     "worksheet": "/worksheet.html?w=ls-conscious-commitment"
+    },
+    {
+     "title": "Bad Relationship Habits",
+     "video": "https://youtu.be/K9vahGHK4Z4",
+     "worksheet": "/worksheet.html?w=ls-bad-habits"
+    },
+    {
+     "title": "Underneath Our Stories",
+     "video": "https://youtu.be/zrf6OZRG6Ws",
+     "worksheet": "/worksheet.html?w=ls-underneath-stories"
+    },
+    {
+     "title": "The Resentful Yes",
+     "video": "https://youtu.be/estzssgpXjU",
+     "worksheet": "/worksheet.html?w=ls-resentful-yes"
+    },
+    {
+     "title": "The Power Pause",
+     "video": "https://youtu.be/MTJQxp0r8Wo",
+     "worksheet": "/worksheet.html?w=ls-power-pause"
+    },
+    {
+     "title": "Protecting The Us",
+     "video": "https://youtu.be/ZhbfTZTdjIU",
+     "worksheet": "/worksheet.html?w=ls-protecting-us"
+    },
+    {
+     "title": "True Love",
+     "video": "https://youtu.be/80e-izk0nko",
+     "worksheet": "/worksheet.html?w=ls-true-love"
+    },
+    {
+     "title": "The Language of Love",
+     "video": "https://youtu.be/6gUIfNYHjDw",
+     "worksheet": "/worksheet.html?w=ls-language-of-love"
+    },
+    {
+     "title": "The Feeling Habit",
+     "video": "https://youtu.be/E0h1dcGzOcg",
+     "worksheet": "/worksheet.html?w=ls-feeling-habit"
+    },
+    {
+     "title": "Ask For What You Want",
+     "video": "https://youtu.be/b7ZZ1mIhufM",
+     "worksheet": "/worksheet.html?w=ls-ask-for-what-you-want"
+    },
+    {
+     "title": "Why",
+     "video": "https://youtu.be/vqHQ-PSDXMo",
+     "worksheet": "/worksheet.html?w=ls-why"
+    },
+    {
+     "title": "What We Step Over",
+     "video": "https://youtu.be/c__EngTL-nM",
+     "worksheet": "/worksheet.html?w=ls-what-we-step-over"
+    },
+    {
+     "title": "The Do-over Game",
+     "video": "https://youtu.be/_2RbqDVYSoM",
+     "worksheet": "/worksheet.html?w=ls-do-over-game"
+    },
+    {
+     "title": "Your Deepest Desire",
+     "video": "https://youtu.be/0_2H3XaLjt0",
+     "worksheet": "/worksheet.html?w=ls-deepest-desire"
+    },
+    {
+     "title": "The Mirror",
+     "video": "https://youtu.be/ZBSy7bf9xDI",
+     "worksheet": "/worksheet.html?w=ls-the-mirror"
+    },
+    {
+     "title": "Why They No Longer Tell You",
+     "video": "https://youtu.be/RcmdmJU_jYA",
+     "worksheet": "/worksheet.html?w=ls-why-they-no-longer-tell-you"
+    }
+   ]
   }
  },
  "webinars-want-company-with-what-you-lea": {
@@ -4044,7 +3755,7 @@ export const blockSchemas = {
  },
  "emotional-resolution-in-their-own-voices": {
   "label": "In their own voices.",
-  "description": "9 texts",
+  "description": "1 text, 1 list you can add to",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -4055,73 +3766,67 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f19def5": {
-    "type": "text",
-    "label": "Text: “Mark”",
+   "list-videos": {
+    "type": "list",
+    "label": "Videos",
+    "min": 0,
     "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f15e434": {
-    "type": "text",
-    "label": "Text: “Ariana”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f896c0f": {
-    "type": "text",
-    "label": "Text: “Maria”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "faea65e": {
-    "type": "text",
-    "label": "Text: “Tamie”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "faa078f": {
-    "type": "text",
-    "label": "Text: “Amelia”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f656648": {
-    "type": "text",
-    "label": "Text: “Jo Anne”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f176e0b": {
-    "type": "text",
-    "label": "Text: “Dagmar”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
-   },
-   "f50d822": {
-    "type": "text",
-    "label": "Text: “Kimberly”",
-    "max": 60,
-    "multiline": false,
-    "direct": false
+    "blank": {
+     "video": "",
+     "name": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "video": {
+       "type": "youtube",
+       "label": "YouTube link"
+      },
+      "name": {
+       "type": "text",
+       "label": "Name shown on the video",
+       "max": 60
+      }
+     }
+    }
    }
   },
   "defaults": {
    "f7c108b": "In their own voices.",
-   "f19def5": "Mark",
-   "f15e434": "Ariana",
-   "f896c0f": "Maria",
-   "faea65e": "Tamie",
-   "faa078f": "Amelia",
-   "f656648": "Jo Anne",
-   "f176e0b": "Dagmar",
-   "f50d822": "Kimberly"
+   "list-videos": [
+    {
+     "video": "https://youtu.be/wIO7P3QMsrA",
+     "name": "Mark"
+    },
+    {
+     "video": "https://youtu.be/-4Pv7rqFOTM",
+     "name": "Ariana"
+    },
+    {
+     "video": "https://youtu.be/01ba_1FLil4",
+     "name": "Maria"
+    },
+    {
+     "video": "https://youtu.be/d2tSkQ230Z8",
+     "name": "Tamie"
+    },
+    {
+     "video": "https://youtu.be/bZWiWd-tLh0",
+     "name": "Amelia"
+    },
+    {
+     "video": "https://youtu.be/2f5ZhPaX1KI",
+     "name": "Jo Anne"
+    },
+    {
+     "video": "https://youtu.be/IAI3z9ZEoig",
+     "name": "Dagmar"
+    },
+    {
+     "video": "https://youtu.be/0KFtk9xnNrM",
+     "name": "Kimberly"
+    }
+   ]
   }
  },
  "emotional-resolution-finale": {
@@ -6179,7 +5884,7 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "f6c0eb8": {
+   "fc6d848": {
     "type": "link",
     "label": "Link: “Ask Thomas about Love Bytes”",
     "labelMax": 49
@@ -6190,9 +5895,9 @@ export const blockSchemas = {
    "f3fda24": "Fifty-two cards that inspire simple but effective actions that help a couple feel closer and more intimate, with instructions for different ways to use them. Draw a card and take the action. Add a little creativity and it becomes a date night.",
    "f809115": "Love Bytes, Deck One.",
    "f482c77": "$35",
-   "f6c0eb8": {
+   "fc6d848": {
     "label": "Ask Thomas about Love Bytes",
-    "href": "contact.html"
+    "href": "/contact.html"
    }
   }
  },
@@ -6237,7 +5942,7 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
-   "fd57c77": {
+   "f67925c": {
     "type": "link",
     "label": "Button: “Ask Thomas how to get it”",
     "labelMax": 44
@@ -6254,9 +5959,9 @@ export const blockSchemas = {
    "ff66ba0": "$75",
    "ff259b0": "$99",
    "f219d67": "plus a flat $9.95 shipping anywhere in the United States",
-   "fd57c77": {
+   "f67925c": {
     "label": "Ask Thomas how to get it",
-    "href": "contact.html"
+    "href": "/contact.html"
    },
    "f4671f6": {
     "src": "/assets/photos/date-night-cards.jpg",
@@ -6563,52 +6268,52 @@ export const blockSchemas = {
   "maxCopies": 1,
   "required": true,
   "fields": {
-   "f86f8f3": {
+   "f07f237": {
     "type": "link",
     "label": "Link: “Home”",
     "labelMax": 40
    },
-   "f1c0350": {
+   "fe66aed": {
     "type": "link",
     "label": "Link: “Couples Coaching”",
     "labelMax": 40
    },
-   "f9a795e": {
+   "f47fd80": {
     "type": "link",
     "label": "Link: “About Thomas”",
     "labelMax": 40
    },
-   "f6d0e36": {
+   "f20b6ce": {
     "type": "link",
     "label": "Link: “Testimonials”",
     "labelMax": 40
    },
-   "f050264": {
+   "fb5eb9d": {
     "type": "link",
     "label": "Link: “Resources”",
     "labelMax": 40
    },
-   "fb26ba0": {
+   "f9f67fd": {
     "type": "link",
     "label": "Link: “Books”",
     "labelMax": 40
    },
-   "fac2fe7": {
+   "fcbf3b8": {
     "type": "link",
     "label": "Link: “Webinars”",
     "labelMax": 40
    },
-   "f7a65bb": {
+   "fb9a3bd": {
     "type": "link",
     "label": "Link: “The Date Night Project”",
     "labelMax": 40
    },
-   "f5a95ed": {
+   "f17ecca": {
     "type": "link",
     "label": "Link: “Contact”",
     "labelMax": 40
    },
-   "fcef914": {
+   "fed52d2": {
     "type": "link",
     "label": "Link: “Client Library”",
     "labelMax": 40
@@ -6627,45 +6332,45 @@ export const blockSchemas = {
    }
   },
   "defaults": {
-   "f86f8f3": {
+   "f07f237": {
     "label": "Home",
-    "href": "index.html"
+    "href": "/index.html"
    },
-   "f1c0350": {
+   "fe66aed": {
     "label": "Couples Coaching",
-    "href": "couples.html"
+    "href": "/couples.html"
    },
-   "f9a795e": {
+   "f47fd80": {
     "label": "About Thomas",
-    "href": "about.html"
+    "href": "/about.html"
    },
-   "f6d0e36": {
+   "f20b6ce": {
     "label": "Testimonials",
-    "href": "testimonials.html"
+    "href": "/testimonials.html"
    },
-   "f050264": {
+   "fb5eb9d": {
     "label": "Resources",
-    "href": "books.html"
+    "href": "/books.html"
    },
-   "fb26ba0": {
+   "f9f67fd": {
     "label": "Books",
-    "href": "books.html"
+    "href": "/books.html"
    },
-   "fac2fe7": {
+   "fcbf3b8": {
     "label": "Webinars",
-    "href": "webinars.html"
+    "href": "/webinars.html"
    },
-   "f7a65bb": {
+   "fb9a3bd": {
     "label": "The Date Night Project",
-    "href": "datenight.html"
+    "href": "/datenight.html"
    },
-   "f5a95ed": {
+   "f17ecca": {
     "label": "Contact",
-    "href": "contact.html"
+    "href": "/contact.html"
    },
-   "fcef914": {
+   "fed52d2": {
     "label": "Client Library",
-    "href": "members.html"
+    "href": "/members.html"
    },
    "ff3cac3": {
     "label": "Schedule a complimentary session",
@@ -6699,22 +6404,22 @@ export const blockSchemas = {
     "multiline": true,
     "direct": false
    },
-   "f00d575": {
+   "f321378": {
     "type": "link",
     "label": "Link: “Coaching for individuals”",
     "labelMax": 44
    },
-   "f7a65bb": {
+   "fb9a3bd": {
     "type": "link",
     "label": "Link: “The Date Night Project”",
     "labelMax": 40
    },
-   "fb53637": {
+   "fd9e4ae": {
     "type": "link",
     "label": "Link: “Emotional Resolution”",
     "labelMax": 40
    },
-   "fcef914": {
+   "fed52d2": {
     "type": "link",
     "label": "Link: “Client Library”",
     "labelMax": 40
@@ -6749,21 +6454,21 @@ export const blockSchemas = {
    },
    "f6a8ed5": "Online and in San Francisco.",
    "f1b5063": "Thomas is an Educator and Coach; this work is not a substitute for mental health care.",
-   "f00d575": {
+   "f321378": {
     "label": "Coaching for individuals",
-    "href": "individuals.html"
+    "href": "/individuals.html"
    },
-   "f7a65bb": {
+   "fb9a3bd": {
     "label": "The Date Night Project",
-    "href": "datenight.html"
+    "href": "/datenight.html"
    },
-   "fb53637": {
+   "fd9e4ae": {
     "label": "Emotional Resolution",
-    "href": "emotional-resolution.html"
+    "href": "/emotional-resolution.html"
    },
-   "fcef914": {
+   "fed52d2": {
     "label": "Client Library",
-    "href": "members.html"
+    "href": "/members.html"
    },
    "f0d3d36": {
     "label": "Instagram",

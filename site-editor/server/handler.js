@@ -22,6 +22,7 @@ const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILURES_PER_IP = 5;
 const MAX_FAILURES_PER_SITE = 30;
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
+const MAX_PDF_BYTES = 25 * 1024 * 1024;
 
 function send(res, status, body, headers = {}) {
   res.statusCode = status;
@@ -132,8 +133,10 @@ export function createEditorHandler({ config, adapter, schema, env }) {
     const page = draft?.data ?? published?.data ?? base;
     const unpublished =
       Boolean(draft) && JSON.stringify(draft.data) !== JSON.stringify(published?.data ?? base);
+    // A page saved before a section gained new pieces shows the site's own values for them.
+    const filled = { ...page, blocks: (page?.blocks ?? []).map((b) => ({ ...b, data: { ...registry[b.type]?.defaults, ...b.data } })) };
     return send(res, 200, {
-      page,
+      page: filled,
       source: draft ? 'draft' : published ? 'published' : 'default',
       publishedVersion: published?.versionNo ?? 0,
       unpublished,
@@ -159,14 +162,15 @@ export function createEditorHandler({ config, adapter, schema, env }) {
   }
 
   async function uploadUrl(res, body) {
-    if (body.contentType !== 'image/webp') return send(res, 400, { error: 'Images must be converted to WebP first.' });
+    const pdf = body.contentType === 'application/pdf';
+    if (!pdf && body.contentType !== 'image/webp') return send(res, 400, { error: 'Images must be converted to WebP first.' });
     const size = Number(body.size);
-    if (!Number.isFinite(size) || size <= 0 || size > MAX_UPLOAD_BYTES) {
-      return send(res, 400, { error: 'That image is too large. Please try a smaller one.' });
+    if (!Number.isFinite(size) || size <= 0 || size > (pdf ? MAX_PDF_BYTES : MAX_UPLOAD_BYTES)) {
+      return send(res, 400, { error: pdf ? 'That PDF is over 25 MB. Please try a smaller one.' : 'That image is too large. Please try a smaller one.' });
     }
     const year = new Date().getFullYear();
     const id = globalThis.crypto.randomUUID();
-    const relPath = `${config.siteId}/${year}/${id}.webp`;
+    const relPath = `${config.siteId}/${year}/${id}.${pdf ? 'pdf' : 'webp'}`;
     return send(res, 200, await adapter.signUpload(config.siteId, relPath));
   }
 
@@ -176,9 +180,9 @@ export function createEditorHandler({ config, adapter, schema, env }) {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const buffer = Buffer.concat(chunks);
-    if (buffer.length > MAX_UPLOAD_BYTES) return send(res, 413, { error: 'Too large' });
+    if (buffer.length > MAX_PDF_BYTES) return send(res, 413, { error: 'Too large' });
     const rel = String(query.path ?? '');
-    if (!rel.startsWith(`${config.siteId}/`) || !rel.endsWith('.webp') || rel.includes('..')) {
+    if (!rel.startsWith(`${config.siteId}/`) || !/\.(webp|pdf)$/.test(rel) || rel.includes('..')) {
       return send(res, 400, { error: 'Bad path' });
     }
     adapter.dev.saveMedia(rel, buffer);

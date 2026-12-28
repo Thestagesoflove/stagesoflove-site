@@ -35,7 +35,7 @@ const PAGES = [
 ];
 
 /* friendly names for sections, by page and position. Anything not listed gets a name from its heading. */
-const SECTION_NAMES = {};
+const SECTION_NAMES = { books: { 'b-list': 'Our books' } };
 
 const SKIP = new Set(['script', 'style', 'noscript', 'svg', 'template', 'dialog', 'form', 'input', 'select', 'textarea', 'iframe', 'video', 'audio', 'canvas', 'button-skip']);
 const RICH = new Set(['br', 'strong', 'em', 'b', 'i', 'a']);
@@ -124,12 +124,76 @@ function register($, el, scope, kind, value, extra) {
   return key;
 }
 
+/* relative links are written out from the site root, which is the form the editor accepts */
+const rooted = (href) => (!href || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href) ? href : '/' + href.replace(/^\.\//, ''));
+
+/* ------------------------------------------------------------------ lists Thomas can add to and remove from */
+const LISTS = [
+  ['ul.videos', 'videos', 'Videos'],
+  ['ul.shorts', 'shorts', 'Videos'],
+  ['ul.wb-grid', 'webinars', 'Webinars'],
+  ['ul.shelf5', 'books', 'Books'],
+  ['ul.shelf', 'shelf', 'Books'],
+  ['ol.reads', 'reads', 'Recommended books'],
+];
+
+function readList($, el, kind) {
+  const text = (li, sel) => trimWs(decodeHTML($(li).find(sel).last().text() || ''));
+  const picture = (li) => ({ src: rooted($(li).find('img').attr('src') || ''), alt: decodeHTML($(li).find('img').attr('alt') || '') });
+  const href = (li) => rooted(decodeHTML($(li).find('a').first().attr('href') || ''));
+  const typed = $(el).children('li[data-type]').length > 0;
+  return $(el).children('li').toArray().map((li) => {
+    if (kind === 'videos' || kind === 'shorts') {
+      const item = { video: 'https://youtu.be/' + $(li).find('.vid').attr('data-id'), name: text(li, '.vid > span') };
+      if (typed) item.audience = $(li).attr('data-type') === 'i' ? 'Individual' : 'Couple';
+      return item;
+    }
+    if (kind === 'webinars') return { video: 'https://youtu.be/' + $(li).attr('data-id'), title: decodeHTML($(li).attr('data-title') || ''), worksheet: href(li) };
+    if (kind === 'books') return { cover: picture(li), title: text(li, 'b'), words: text(li, '.bk-go'), url: href(li) };
+    if (kind === 'shelf') return { cover: picture(li), title: text(li, 'b'), url: href(li) };
+    return { title: text(li, 'b'), author: text(li, 'i'), url: href(li) };
+  });
+}
+
+function listFields(kind, sample) {
+  const t = (label, max = 120) => ({ type: 'text', label, max });
+  const videoLink = { type: 'youtube', label: 'YouTube link' };
+  const coverPic = { type: 'image', label: 'Cover picture', decorative: true };
+  const goes = { type: 'url', label: 'Where it goes' };
+  if (kind === 'videos' || kind === 'shorts') {
+    const f = { video: videoLink, name: t('Name shown on the video', 60) };
+    if (sample.audience) f.audience = { type: 'choice', label: 'Shows under', options: ['Couple', 'Individual'] };
+    return f;
+  }
+  if (kind === 'webinars') return { title: t('Title', 80), video: videoLink, worksheet: { type: 'url', label: 'Worksheet link (optional)' } };
+  if (kind === 'books') return { title: t('Title'), cover: coverPic, words: t('Button words', 40), url: goes };
+  if (kind === 'shelf') return { title: t('Title'), cover: coverPic, url: goes };
+  return { title: t('Title'), author: t('Author', 80), url: goes };
+}
+
+/* values are kept in the same order as the fields, so an untouched list compares as unchanged */
+function registerList($, el, scope, kind, label) {
+  const raw = readList($, el, kind);
+  if (!raw.length) return;
+  const fields = listFields(kind, raw[0]);
+  const items = raw.map((item) => Object.fromEntries(Object.keys(fields).map((k) => [k, item[k]])));
+  const blank = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.type === 'image' ? { src: '', alt: '' } : f.type === 'choice' ? f.options[0] : '']));
+  scope.n++;
+  const key = 'list-' + kind + (scope.fields['list-' + kind] ? '-' + scope.n : '');
+  scope.fields[key] = { type: 'list', label, min: 0, max: 60, blank, item: { type: 'group', fields } };
+  scope.defaults[key] = items;
+  $(el).attr('data-ed', key).attr('data-ed-k', 'list').attr('data-ed-list', kind);
+}
+
 function walk($, el, scope) {
   if (!el || el.type !== 'tag') return;
   const name = el.name;
   if (SKIP.has(name)) return;
   const $el = $(el);
   if ($el.is('[data-flow-slot], .bookbox, [data-ed-skip], p.powered')) return;
+
+  const found = LISTS.find(([sel]) => $el.is(sel));
+  if (found) return void registerList($, el, scope, found[1], found[2]);
 
   /* a photo: an <img> tag */
   if (name === 'img') {
@@ -170,7 +234,7 @@ function walk($, el, scope) {
       if (other.length === 0) {
         const direct = hasSvg;
         const label = direct ? raw : trimWs(decodeHTML($el.html() || ''));
-        register($, el, scope, 'link', { label: direct ? raw : trimWs(directTextOf(el)), href: decodeHTML($el.attr('href') || '') }, { direct });
+        register($, el, scope, 'link', { label: direct ? raw : trimWs(directTextOf(el)), href: rooted(decodeHTML($el.attr('href') || '')) }, { direct });
         return;
       }
     }
@@ -218,6 +282,7 @@ function describe(fields) {
   const parts = [];
   if (c.text || c.richtext) parts.push(`${(c.text || 0) + (c.richtext || 0)} text${(c.text || 0) + (c.richtext || 0) === 1 ? '' : 's'}`);
   if (c.link) parts.push(`${c.link} button${c.link === 1 ? '' : 's'} or link${c.link === 1 ? '' : 's'}`);
+  if (c.list) parts.push(`${c.list} list${c.list === 1 ? '' : 's'} you can add to`);
   if (c.image) parts.push(`${c.image} photo${c.image === 1 ? '' : 's'}`);
   return parts.join(', ');
 }

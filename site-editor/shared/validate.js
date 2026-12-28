@@ -9,6 +9,7 @@
 // mode: 'draft' (lenient: autosave) or 'publish' (strict: alt text, minimums)
 
 import { HARD_LIMIT_FACTOR, MAX_BLOCKS_PER_PAGE, safeHref } from './allowlist.js';
+import { youtubeId } from '../static/lists.js';
 import { group } from './fields.js';
 
 const hardLimit = (max) => Math.round(max * HARD_LIMIT_FACTOR);
@@ -73,6 +74,15 @@ function cleanValue(field, value, deps, mode, path) {
       return { value: Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : lo, errors };
     }
 
+    case 'youtube': {
+      const link = String(value ?? '').trim().slice(0, 300);
+      if (mode === 'publish' && !youtubeId(link)) errors.push(`${path.split('.')[0]}: one of the videos needs a YouTube link. Paste it, or remove that video.`);
+      return { value: link, errors };
+    }
+
+    case 'url':
+      return { value: safeHref(value), errors };
+
     case 'list': {
       const arr = Array.isArray(value) ? value.slice(0, field.max) : [];
       if (mode === 'publish' && arr.length < field.min) {
@@ -134,7 +144,7 @@ export function validatePage(input, registry, deps, mode, defaultsPage) {
 
     // A section stored before it became editable has no data yet: start from the site's own copy.
     const hasData = b.data && typeof b.data === 'object' && Object.keys(b.data).length > 0;
-    const cleaned = cleanValue(group(def.fields), hasData ? b.data : def.defaults, deps, mode, def.label);
+    const cleaned = cleanValue(group(def.fields), hasData ? { ...def.defaults, ...b.data } : def.defaults, deps, mode, def.label);
     errors.push(...cleaned.errors);
     blocks.push({ id, type: b.type, hidden: def.required ? false : Boolean(b.hidden), userAdded: Boolean(b.userAdded), data: cleaned.value });
   }

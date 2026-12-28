@@ -34,7 +34,7 @@ export const api = {
 export async function uploadToSignedUrl(upload, blob) {
   let init;
   if (upload.format === 'raw') {
-    init = { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'image/webp' }, body: blob };
+    init = { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': blob.type || 'image/webp' }, body: blob };
   } else {
     const form = new FormData();
     form.append('cacheControl', '31536000');

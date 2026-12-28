@@ -29,7 +29,7 @@ http
     if (p.startsWith('/dev-media/')) {
       const f = path.resolve(media, decodeURIComponent(p.slice(11)));
       if (!f.startsWith(media) || !fs.existsSync(f)) { res.statusCode = 404; return res.end(); }
-      res.setHeader('Content-Type', 'image/webp');
+      res.setHeader('Content-Type', TYPES[path.extname(f)] || 'image/webp');
       return fs.createReadStream(f).pipe(res);
     }
     if (p === '/edit/preview') { req.url = `/api/page?preview=1&page=${url.searchParams.get('page') || 'home'}`; return pageFn(req, res); }

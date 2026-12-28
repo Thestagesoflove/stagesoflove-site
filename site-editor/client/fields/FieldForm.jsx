@@ -4,6 +4,8 @@
 import { useId, useState } from 'react';
 import { getIn, blankValue } from '../store.js';
 import { safeHref } from '../../shared/allowlist.js';
+import { api, uploadToSignedUrl } from '../api.js';
+import { youtubeId } from '../../static/lists.js';
 import RichTextField from './RichTextField.jsx';
 import { IconUp, IconDown, IconTrash, IconPlus, IconImage } from '../icons.jsx';
 
@@ -67,6 +69,10 @@ function Field(props) {
       return <NumberField {...props} />;
     case 'icon':
       return <IconField {...props} />;
+    case 'youtube':
+      return <VideoField {...props} />;
+    case 'url':
+      return <UrlField {...props} />;
     case 'list':
       return <ListField {...props} />;
     case 'group':
@@ -188,6 +194,61 @@ function ImageField({ label, path, value, onChange, ctx, field }) {
   );
 }
 
+// Choose a PDF from the computer; its web address is filled in for you.
+function PdfUpload({ onDone }) {
+  const [state, setState] = useState({ busy: false, message: '' });
+  const pick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.type !== 'application/pdf') return setState({ busy: false, message: 'Please choose a PDF file.' });
+    setState({ busy: true, message: 'Uploading...' });
+    try {
+      const res = await api.uploadUrl(file.type, file.size);
+      if (!res.ok) throw new Error(res.json.error || 'The upload did not go through. Please try again.');
+      await uploadToSignedUrl(res.json, file);
+      onDone(res.json.publicUrl);
+      setState({ busy: false, message: 'Uploaded ' + file.name });
+    } catch (err) {
+      setState({ busy: false, message: err.message });
+    }
+  };
+  return (
+    <div>
+      <label className="cwd-btn cwd-upload">
+        {state.busy ? 'Uploading...' : 'Upload a PDF'}
+        <input type="file" accept="application/pdf" onChange={pick} disabled={state.busy} hidden />
+      </label>
+      {state.message && <p className="cwd-help">{state.message}</p>}
+    </div>
+  );
+}
+
+function UrlField({ field, label, path, value, onChange }) {
+  const id = useId();
+  const v = value ?? '';
+  return (
+    <div className="cwd-field-row">
+      <label htmlFor={id}>{label}</label>
+      <input id={id} className="cwd-input" type="text" value={v} placeholder="https://..." onChange={(e) => onChange(path, e.target.value)} />
+      {v && !safeHref(v) && <p className="cwd-error-inline">Start with https://, or use a page like /books.</p>}
+      <PdfUpload onDone={(href) => onChange(path, href)} />
+    </div>
+  );
+}
+
+function VideoField({ label, path, value, onChange }) {
+  const id = useId();
+  const v = value ?? '';
+  return (
+    <div className="cwd-field-row">
+      <label htmlFor={id}>{label}</label>
+      <input id={id} className="cwd-input" type="text" value={v} placeholder="Paste a YouTube link" onChange={(e) => onChange(path, e.target.value)} />
+      {!youtubeId(v) && <p className={v ? 'cwd-error-inline' : 'cwd-help'}>{v ? 'That does not look like a YouTube link.' : 'The video appears once you paste its link.'}</p>}
+    </div>
+  );
+}
+
 function LinkField({ field, label, path, value, onChange }) {
   const v = value ?? { label: '', href: '' };
   const labelId = useId();
@@ -217,6 +278,7 @@ function LinkField({ field, label, path, value, onChange }) {
           onChange={(e) => onChange(path, { ...v, href: e.target.value })}
         />
         {bad && <p className="cwd-error-inline">Start with https://, mailto:, or tel:, or use a page like /pricing.</p>}
+        <PdfUpload onDone={(href) => onChange(path, { ...v, href })} />
       </div>
     </fieldset>
   );
@@ -247,7 +309,7 @@ function ListField({ field, label, path, value, onChange, ctx }) {
     set(next);
   };
   const add = () => {
-    const starter = list.length ? structuredClone(list[list.length - 1]) : blankValue(field.item);
+    const starter = field.blank ? structuredClone(field.blank) : list.length ? structuredClone(list[list.length - 1]) : blankValue(field.item);
     set([...list, starter]);
     if (!inline) setOpen((o) => new Set(o).add(list.length));
   };
