@@ -139,3 +139,6 @@ main>section.k-band{background:var(--ink);position:relative;padding:0;min-height
 .band-track a{color:inherit;text-decoration:none}
 .band-track a:hover,.band-track a:focus-visible{text-decoration:underline;text-underline-offset:6px}
 .stages-band:hover .band-track,.stages-band:focus-within .band-track{animation-play-state:paused}
+
+/* phones and tablets: photos stay put while scrolling */
+@media (max-width:860px){.split.faqsplit>.ph{position:static}[data-parallax]{transform:none!important}}
