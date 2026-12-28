@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="depth.css">
 <link rel="stylesheet" href="datenight.css">
+<link rel="stylesheet" href="datenight-game.css">
 </head>
 <body class="datenightpage">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,13 +33,22 @@
 </header>
 
 <main id="main">
-<section class="d-hero"><div class="wrap split"><div>
-  <h1>Date night, without <em>the hard work.</em></h1>
-  <p class="d-lede">The Date Night Project is a simple game of four decks of cards. Choose one from each a few days ahead, add a dash of your own creative twists, and you are ready. Date night was never so easy.</p>
-  <div class="d-price"><span class="now">$75</span><span class="was">$99</span><span class="ship">plus a flat $9.95 shipping anywhere in the United States</span></div>
-  <div class="k-cta"><a class="btn btn-lg" href="contact.html">Ask Thomas how to get it</a><a class="textlink" href="datenight-play.html">Play the game</a><a class="textlink" href="#how">See how it works</a></div>
-  <p class="fine">Online ordering is coming to this site. For now, Thomas will take care of you directly.</p>
-</div><figure class="ph cardshot" data-parallax=".04"><img src="assets/photos/date-night-cards.jpg" alt="Four Date Night Project cards: a date, a creativity card, a conversation starter and a Love Byte" width="900" height="506" fetchpriority="high"></figure></div></section>
+
+<section class="g-top"><div class="wrap">
+  <h1>The Date Night <em>Project.</em></h1>
+  <p class="g-lede">Simply punch the buttons, almost like a slot machine, and let The Date Night Project create the possibilities. It’s simple. It’s fun. And most importantly, you do it together.</p>
+  <div class="dn-stack">
+    <div class="dn-behind" aria-hidden="true"><img class="b1" src="assets/dn/date/01.jpg" alt=""><img class="b2" src="assets/dn/conversation/01.jpg" alt=""><img class="b3" src="assets/dn/creativity/01.jpg" alt=""><img class="b4" src="assets/dn/byte/01.jpg" alt=""></div>
+    <div class="dn-wrap" id="dn-game">
+      <p class="sr" id="dn-live" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+      <div id="dn-board">
+        <div class="dn-bar"><div class="grp"><button class="dn-btn main" id="dn-all" type="button">Roll all at once</button><button class="dn-btn" id="dn-new" type="button">New game</button></div><div class="grp"><button class="dn-btn" id="dn-mute" type="button" aria-pressed="false">Sound: on</button></div></div>
+        <div class="dn-slots"></div>
+      </div>
+    </div>
+  </div>
+  <p class="g-next"><a class="textlink" href="#how">See how it works</a><a class="textlink" href="#cards">Get the printed cards</a></p>
+</div></section>
 
 <section class="d-how" id="how"><div class="wrap">
   <h2>Four decks. One card from each.</h2>
@@ -83,12 +93,14 @@
   <a class="textlink" href="contact.html">Ask Thomas about Love Bytes</a>
 </div></section>
 
-<section class="finale"><div class="wrap narrow center">
-  <h2>Ready to make date night easy?</h2>
-  <p>Ask Thomas how to get The Date Night Project, or talk with him about what your relationship needs most.</p>
-  <a class="btn btn-lg" href="contact.html">Ask Thomas how to get it</a>
-  <p class="fine">Or call 916-459-5704, or write <a href="mailto:TheStagesofLove@gmail.com">TheStagesofLove@gmail.com</a>.</p>
-</div></section>
+<section class="d-buy" id="cards"><div class="wrap split"><div>
+  <h2>Want the cards in your hands?</h2>
+  <p>The Date Night Project is a simple game of four decks of cards. Choose one from each a few days ahead, add a dash of your own creative twists, and you are ready. Date night was never so easy.</p>
+  <div class="d-price"><span class="now">$75</span><span class="was">$99</span><span class="ship">plus a flat $9.95 shipping anywhere in the United States</span></div>
+  <div class="k-cta"><a class="btn btn-lg" href="contact.html">Ask Thomas how to get it</a></div>
+  <p class="fine">Online ordering is coming to this site. For now, Thomas will take care of you directly. Call 916-459-5704, or write <a href="mailto:TheStagesofLove@gmail.com">TheStagesofLove@gmail.com</a>.</p>
+</div><figure class="ph cardshot" data-parallax=".04"><img src="assets/photos/date-night-cards.jpg" alt="Four Date Night Project cards: a date, a creativity card, a conversation starter and a Love Byte" width="900" height="506" loading="lazy"></figure></div></section>
+
 </main>
 
 <footer class="foot">
@@ -115,6 +127,8 @@
 <a class="stickybar" href="https://thestagesoflove.as.me/?appointmentType=18096655">Schedule a complimentary session</a>
 <script src="script.js"></script>
 <script src="depth.js"></script>
+<script src="datenight-cards.js"></script>
+<script src="datenight-game.js"></script>
 
 
 </body></html>

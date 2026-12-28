@@ -66,12 +66,13 @@
     stop('roll');
   }
   function show(which) {
+    if (!start) return;
     start.hidden = which !== 'start'; board.hidden = which !== 'board';
     if (which === 'board') board.querySelector('.dn-slots').scrollIntoView({ block: 'nearest' });
   }
-  root.querySelector('#dn-go').addEventListener('click', function () { play('click'); play('done'); reset(); show('board'); });
+  if (start) root.querySelector('#dn-go').addEventListener('click', function () { play('click'); play('done'); reset(); show('board'); });
   root.querySelector('#dn-all').addEventListener('click', function () { play('click'); stop('roll'); play('roll', true); slots.forEach(function (o) { draw(o, true); }); setTimeout(function () { stop('roll'); play('done'); }, SPIN); });
   root.querySelector('#dn-new').addEventListener('click', function () { play('click'); reset(); });
-  root.querySelector('#dn-quit').addEventListener('click', function () { play('punch'); reset(); show('start'); });
+  if (start) root.querySelector('#dn-quit').addEventListener('click', function () { play('punch'); reset(); show('start'); });
   var mb = root.querySelector('#dn-mute'); mb.addEventListener('click', function () { muted = !muted; if (muted) { stop('roll'); } mb.textContent = muted ? 'Sound: off' : 'Sound: on'; mb.setAttribute('aria-pressed', String(muted)); });
 }());

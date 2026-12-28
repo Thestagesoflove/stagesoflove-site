@@ -30,3 +30,29 @@ main>section.g-play{background:var(--linen);padding:clamp(2rem,5vw,3.5rem) 0 cal
 @media(max-width:460px){.dn-slots{grid-template-columns:1fr 1fr;gap:.6rem}.dn-punch{padding:.6rem 1.1rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.dn-punch,.dn-img.pop,.dn-stage.rolling .dn-img{animation:none}}
 .dn-wrap [hidden]{display:none!important}
+
+/* the game comes first, with the cards fanned out behind it */
+main>section.g-top{background:var(--cream);padding:clamp(1.75rem,3.5vw,2.75rem) 0 calc(44px + clamp(2rem,4vw,3rem));text-align:center;overflow:hidden}
+.g-top h1{font-size:clamp(2.3rem,4.6vw,3.6rem);margin:0 0 .6rem}
+.g-top .g-lede{margin:0 auto 1.5rem;max-width:66ch;font-size:1.08rem}
+.dn-stack{position:relative;max-width:880px;margin:0 auto}
+.dn-stack .dn-wrap{position:relative;z-index:1;text-align:left;padding:clamp(1rem,2vw,1.5rem)}
+.dn-stack .dn-bar{margin-bottom:1rem}
+.dn-behind img{position:absolute;width:210px;border-radius:16px;box-shadow:0 24px 36px -22px rgba(43,41,39,.55)}
+.dn-behind .b1{left:-120px;top:12%;transform:rotate(-13deg)}
+.dn-behind .b2{left:-95px;bottom:4%;transform:rotate(-5deg)}
+.dn-behind .b3{right:-120px;top:10%;transform:rotate(12deg)}
+.dn-behind .b4{right:-95px;bottom:5%;transform:rotate(5deg)}
+.g-next{display:flex;gap:1.75rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 0}
+main>section.d-buy{background:var(--cream)}
+.d-buy h2{margin-bottom:1.25rem}
+.d-buy p{max-width:52ch;margin-bottom:1.5rem;color:var(--ink-2)}
+@media(max-width:900px){
+  .dn-stack{margin-top:70px}
+  .dn-behind img{width:104px;top:-62px;bottom:auto;left:auto;right:auto}
+  .dn-behind .b1{left:4%;top:-56px}
+  .dn-behind .b2{left:27%;top:-70px}
+  .dn-behind .b3{right:27%;top:-70px}
+  .dn-behind .b4{right:4%;top:-56px;bottom:auto}
+}
+main>section.g-top:first-child{padding-top:clamp(1.75rem,3.5vw,2.75rem)}.g-top .g-next{max-width:none;width:100%;justify-content:center;margin-inline:auto}

@@ -1537,32 +1537,39 @@ export const pageDefaults = {
  "datenight": {
   "blocks": [
    {
-    "id": "date-night-without-the-hard-wo",
-    "type": "datenight-date-night-without-the-hard-wo",
+    "id": "the-date-night-project",
+    "type": "datenight-the-date-night-project",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "f09592a": "Date night, without <em>the hard work.</em>",
-     "fb760a9": "The Date Night Project is a simple game of four decks of cards. Choose one from each a few days ahead, add a dash of your own creative twists, and you are ready. Date night was never so easy.",
-     "ff66ba0": "$75",
-     "ff259b0": "$99",
-     "f219d67": "plus a flat $9.95 shipping anywhere in the United States",
-     "fd57c77": {
-      "label": "Ask Thomas how to get it",
-      "href": "contact.html"
+     "f39e9f9": "The Date Night <em>Project.</em>",
+     "f62d8b0": "Simply punch the buttons, almost like a slot machine, and let The Date Night Project create the possibilities. It’s simple. It’s fun. And most importantly, you do it together.",
+     "f8a087f": {
+      "src": "/assets/dn/date/01.jpg",
+      "alt": ""
      },
-     "f246c57": {
-      "label": "Play the game",
-      "href": "datenight-play.html"
+     "fa515f1": {
+      "src": "/assets/dn/conversation/01.jpg",
+      "alt": ""
      },
+     "f375911": {
+      "src": "/assets/dn/creativity/01.jpg",
+      "alt": ""
+     },
+     "f6c190d": {
+      "src": "/assets/dn/byte/01.jpg",
+      "alt": ""
+     },
+     "f2b1f7a": "Roll all at once",
+     "f62850d": "New game",
+     "ffc0567": "Sound: on",
      "fff3b7c": {
       "label": "See how it works",
       "href": "#how"
      },
-     "fa55bde": "Online ordering is coming to this site. For now, Thomas will take care of you directly.",
-     "f4671f6": {
-      "src": "/assets/photos/date-night-cards.jpg",
-      "alt": "Four Date Night Project cards: a date, a creativity card, a conversation starter and a Love Byte"
+     "fc88cb4": {
+      "label": "Get the printed cards",
+      "href": "#cards"
      }
     }
    },
@@ -1674,18 +1681,25 @@ export const pageDefaults = {
     }
    },
    {
-    "id": "ready-to-make-date-night-easy",
-    "type": "datenight-ready-to-make-date-night-easy",
+    "id": "cards",
+    "type": "datenight-cards",
     "hidden": false,
     "userAdded": false,
     "data": {
-     "f45693f": "Ready to make date night easy?",
-     "ffc39c7": "Ask Thomas how to get The Date Night Project, or talk with him about what your relationship needs most.",
+     "f3d4dc3": "Want the cards in your hands?",
+     "fb760a9": "The Date Night Project is a simple game of four decks of cards. Choose one from each a few days ahead, add a dash of your own creative twists, and you are ready. Date night was never so easy.",
+     "ff66ba0": "$75",
+     "ff259b0": "$99",
+     "f219d67": "plus a flat $9.95 shipping anywhere in the United States",
      "fd57c77": {
       "label": "Ask Thomas how to get it",
       "href": "contact.html"
      },
-     "f41b7a4": "Or call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>."
+     "fba583b": "Online ordering is coming to this site. For now, Thomas will take care of you directly. Call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>.",
+     "f4671f6": {
+      "src": "/assets/photos/date-night-cards.jpg",
+      "alt": "Four Date Night Project cards: a date, a creativity card, a conversation starter and a Love Byte"
+     }
     }
    }
   ]
