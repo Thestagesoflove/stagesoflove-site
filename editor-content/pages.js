@@ -41,6 +41,11 @@ export const editablePages = [
   "url": "/emotional-resolution"
  },
  {
+  "id": "seven-stages",
+  "label": "Seven Stages",
+  "url": "/seven-stages"
+ },
+ {
   "id": "datenight",
   "label": "Date Night",
   "url": "/datenight"

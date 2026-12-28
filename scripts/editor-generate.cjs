@@ -29,6 +29,7 @@ const PAGES = [
   { file: 'books.html', id: 'books', label: 'Books', url: '/books' },
   { file: 'webinars.html', id: 'webinars', label: 'Webinars', url: '/webinars' },
   { file: 'emotional-resolution.html', id: 'emotional-resolution', label: 'Emotional Resolution', url: '/emotional-resolution' },
+  { file: 'seven-stages.html', id: 'seven-stages', label: 'Seven Stages', url: '/seven-stages' },
   { file: 'datenight.html', id: 'datenight', label: 'Date Night', url: '/datenight' },
   { file: 'contact.html', id: 'contact', label: 'Contact', url: '/contact' },
 ];

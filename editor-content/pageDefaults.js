@@ -340,13 +340,38 @@ export const pageDefaults = {
     "data": {
      "f489220": "A map for what is happening between you.",
      "f96966e": "Thomas’s work is built on The Seven Stages of Love, a method for the patterns, issues and behaviors that get in the way of being happy and keeping your peace of mind. Seeing where you are is often the first relief.",
-     "f6f1001": "H.I.G.H.",
-     "f3c9d1b": "Coming Down",
-     "fbbeca8": "Reality or Choice",
-     "fa95729": "The Brain Dance",
-     "fe2fe19": "Co-Creating",
-     "f7ee1c9": "The Itch",
-     "f03f5b2": "The Awakening",
+     "fd75cbe": {
+      "label": "H.I.G.H.",
+      "href": "seven-stages.html#high"
+     },
+     "f727fe2": {
+      "label": "Coming Down",
+      "href": "seven-stages.html#coming-down"
+     },
+     "fd7f34a": {
+      "label": "Reality or Choice",
+      "href": "seven-stages.html#reality-or-choice"
+     },
+     "fe8cbeb": {
+      "label": "The Brain Dance",
+      "href": "seven-stages.html#brain-dance"
+     },
+     "fa9c6e4": {
+      "label": "Co-Creating",
+      "href": "seven-stages.html#co-creating"
+     },
+     "fa30f70": {
+      "label": "The Itch",
+      "href": "seven-stages.html#the-itch"
+     },
+     "fc05d72": {
+      "label": "The Awakening",
+      "href": "seven-stages.html#awakening"
+     },
+     "f472617": {
+      "label": "Read about all seven stages",
+      "href": "seven-stages.html"
+     },
      "f967420": "Thomas has coached couples since 1995. <a href=\"about.html\">More about Thomas</a>",
      "f9a7bd0": {
       "src": "/assets/photos/thomas-garden.jpg",
@@ -1159,6 +1184,350 @@ export const pageDefaults = {
     "data": {
      "f79ffaa": {
       "label": "Book a Consultation",
+      "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
+     }
+    }
+   }
+  ]
+ },
+ "seven-stages": {
+  "blocks": [
+   {
+    "id": "where-are-you-right-now",
+    "type": "seven-stages-where-are-you-right-now",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f7f8df8": "The Seven Stages of Love",
+     "f6c8452": "Where are you <em>right now?</em>",
+     "f72d837": "Every relationship moves through stages. Seeing where you are is often the first relief. Choose a stage to read about it.",
+     "fe9c0ec": {
+      "label": "H.I.G.H.",
+      "href": "#high"
+     },
+     "f221c0c": {
+      "label": "Coming Down",
+      "href": "#coming-down"
+     },
+     "f93d95d": {
+      "label": "Reality or Choice",
+      "href": "#reality-or-choice"
+     },
+     "ff67870": {
+      "label": "The Brain Dance",
+      "href": "#brain-dance"
+     },
+     "f896707": {
+      "label": "Co-Creating",
+      "href": "#co-creating"
+     },
+     "f3e8c5d": {
+      "label": "The Itch",
+      "href": "#the-itch"
+     },
+     "f3f07be": {
+      "label": "The Awakening",
+      "href": "#awakening"
+     },
+     "fed4d32": {
+      "src": "/assets/photos/couple-beach-sunset.jpg",
+      "alt": "A couple walking hand in hand on a beach at sunset"
+     }
+    }
+   },
+   {
+    "id": "why-relationships",
+    "type": "seven-stages-why-relationships",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f49536a": "Why relationships?",
+     "f770148": "There is one thing that we all have in common in this relationship road of life, and that is all of us, every one of us has a past. This includes for most of us, a past of relationships, intimate relationships. In our culture, those past relationships, that are “past”, not current, are regarded as failures. It doesn’t matter the circumstances, in our culture when there is a break-up it is regarded as, and related to as, a failure.",
+     "f602f3c": "The intention here, in THE STAGES OF LOVE, is to alter the relationship you have to your past. Specifically the relationship you have to your past about “past” relationships. Those that, for one reason or another are “not” the relationship you are in now. Consider for a moment that no relationship you have ever had is a failure.",
+     "f494958": "For some, this isn’t easy to try on. It isn’t easy to relate to it this way. You might see one of the relationship break ups “not” a failure, while others you will see “only” as failures.",
+     "fb8fa69": "Consider this, there is a failure, the failure however, is not the relationship. If it’s not the relationship what might I be pointing to as the failure?",
+     "f00c99b": "Every relationship, especially the intimate ones, the ones where you fall in love, creates an opportunity, a possibility to shift, to transform and to expand who you really are, the true “SELF “. They each had something that served you, the right thing at the right time. It isn’t ours to understand or even know at the time, but simply “to be” and “to get” that that is so.",
+     "f7af51d": "The failure then, was the lack of awareness, or the where with-all, the distinction to use it (the opportunity) to its fullest capacity, to be a bigger, brighter, extraordinary you. Better, simply because you walked down that path with another human being.",
+     "f03287b": "Think back to past relationships you’ve been in, and look in your mind’s eye to see, what did you take away, or what did you “miss ” that would have served you or given you more of yourself, had you just had the where with all to be present?",
+     "fcbc608": "When we leave a break-up of some sort , if we are upset and leave mad we hang onto that tightly, and then we start to build strategies so as to never have to experience that again.",
+     "ffd60c2": "If we look at the past without pretense we will see we missed an opportunity to be who we really could be. Authentic, straight communication, in most relationships is displaced by distancing, withholding communication, and pretending that everything is ok. While it may very well be ok, not practicing communication is a huge loss and has a huge impact on everyone involved. And, IN OUR CULTURE this is how we play relationship. It is a defensive game, a competition. To be authentic, real, inside a relationship, could look like, where can I not blame you, for me being the child over here, upset, like I was when I was 6 yrs. old.",
+     "fa34c9d": "There are more single people now than ever in history. It is simply the culture; more couples live together longer and many never marry. They aren’t accounted for in our statistics. The statistics read as though relationships are less important than they once were while in fact this couldn’t be further from the truth. It is so important that we no longer want to risk the failure divorce can bring, splitting up as a couple unmarried is failure enough.",
+     "f5785bc": "So why then, why relationships?",
+     "fdc7ee7": "There is the obvious responses, companionship, intimacy and raising a family. But then consider the not so obvious answer, most probably overlooked by most, hidden in the background. It’s a set-up; a set-up by nature, and the set-up is a provision of the opportunity, the possibility, of altering ones’ self in relationship to his/her childhood.",
+     "f192115": "It’s not that the childhood was “good ” or “bad “, we all had a childhood, and there are aspects and characteristics of our personality that got developed as that child in that childhood. Some of those aspects you probably would hope is either gone or at least way behind you.",
+     "f5154d1": "These are aspects of our personality that clearly don’t serve us. So naturally as we move through a relationship, those old aspects start to show up and now they are a little brighter and louder and bigger than we remember them ‘ever’ being before.",
+     "f2b2096": "We are not going to be a very happy with the other person who seems to be reason all of this stuff showing up now.",
+     "f26cbf6": "Adaptation and growth is the plan of nature. For adaptation and growth the relationship becomes the necessary friction to drive up all aspects of our personality, our childhood that should we heal, the true YOU, the biggest, brightest, most powerful you, the who we really are, that was suppressed over time through life, gets to show up. Who wouldn’t want that? We all want that but as well we all resist and avoid friction.",
+     "f66ac2a": "So nature took care of that dichotomy. Consider that you and I are attracted to; we desire and want the most incompatible person on the planet for us. And once the attraction happens we don’t realize that he/she is the most incompatible person. Because by the time we are attracted, and infatuated when we have ” fallen in love ” it’s not obvious to us, in that moment, that our brains have drugged us. It drugged us to get us through the process. That brings about STAGE 1."
+    }
+   },
+   {
+    "id": "high",
+    "type": "seven-stages-high",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "fc3f530": "Stage 1 of 7",
+     "f6f1001": "H.I.G.H.",
+     "f0dd8d1": {
+      "src": "/assets/photos/couple-dancing-woods.jpg",
+      "alt": "A couple dancing together in the woods"
+     },
+     "f7edb29": "This is a very important stage, not only because it starts a romantic surge but it’s also the stage where loves seems to be the most potent. It seems the most real, there is a bonding taking place. The brain releases OXYTOCIN and DOPAMINE in large doses so I call this stage “H.I.G.H.” as an acronym standing for: Highly Intoxicated Giddy and Happy. Stage 1 is pretty much all biology, all hormones. It’s a euphoric period filled with romance and intimacy.",
+     "fb0add7": "You play up the similarities in the relationship with each other",
+     "f47adde": "You play down any of the differences",
+     "f8b992e": "80% of your thought in this stage is on the other person, missing them and desiring them",
+     "f1a97f7": "Your inhibitions are lowered (later on you may even be embarrassed about the things you said or did as a result of those lowered inhibitions).",
+     "f0d7f6f": "You have more energy",
+     "f46ae5e": "You need less sleep",
+     "f3e63df": "This is a beautiful period and a period where making big decisions for the relationship make no sense, like moving into together, getting married, making babies, burning bridges with other people in your life. During this stage it’s not uncommon to cut other people out of your life for a while. It’s a very hormone driven stage and as long as it’s distinguished, you will have power. People in this stage tend to think this is the real deal and in our culture we call it “falling in love”. We don’t relate to it as driven by biology, and the euphoric experiences feel like it’s never going to end, it’s going to last forever. It’s a beautiful experience as long you know you are H.I.G.H. This stage is a “kind” of regression, meaning when we were babies bonding with our mothers oxytocin was released by our brains. Oxytocin is a bonding hormone, the cuddling hormone. When we were babies the experience is that “I am” all there is in fact there is no “I am”.",
+     "f09c4e5": "There is no experience of me versus mother, me versus world, me versus others, there’s just me (and not even “me”) and everything that is happening. Everything is connected. Then the baby develops, he/she starts to experience itself as separate, there is mother and there is me, there are other things impacting me. There becomes this identity that has got boundaries and separateness. We continue growing up and there is this sense of loneliness and we want to fill that. We are anxious to experience the ONENESS again. And we fall in love; the oxytocin gets released in our systems (as it did when we were infants) and we begin to bond, we regress to the experience of being united and one with everything just as we did when we were babies.",
+     "fa1a26a": "As well, during this period the brain adds a dose of dopamine, creating rose colored glasses and fire in the loins. It’s a beautiful experience that we crave. The regression as an adult falling in love is comforting, but you can’t stay there for a very long time, not if a nurturing and loving, lasting relationship is to develop. It must be moved through and it must be distinguished from. During this stage create truthfulness and togetherness.",
+     "ff39d0e": {
+      "label": "Next: Coming Down",
+      "href": "#coming-down"
+     }
+    }
+   },
+   {
+    "id": "coming-down",
+    "type": "seven-stages-coming-down",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "faa520d": "Stage 2 of 7",
+     "f3c9d1b": "Coming Down",
+     "f3e59b7": {
+      "src": "/assets/photos/couple-window-coffee.jpg",
+      "alt": "A couple laughing together over coffee by a window"
+     },
+     "fbc3b1f": "By the time you get to stage 2, also referred to as “the coming down stage “, the dopamine and oxytocin are subsiding a little in our bodies and reality is showing up. In this stage you start to ask the questions:",
+     "f030306": "Who are we?",
+     "f1e0f34": "Who are you?",
+     "ff5251c": "Who am I?",
+     "f9b72e0": "You are bonded and now you are beginning to see glimpses of the “SELF IMAGE” shadowed against the “PROJECTED IMAGE”. You experience oneness, but just as the baby had to distinguish itself from Mother it comes time to distinguish yourself from the OTHER.",
+     "ff6ca83": "In order to distinguish the “we” in the equation, a new IMAGE begins to develop, an IMAGE of “WE”. And for that to get done fully there has to be a healing of me. In childhood we deal with stuff and we create personalities and characteristics to protect us. This creation doesn’t always work in human interactions and mostly backfires in “love” relationships. This especially shows up when you connect intimately with another person, one that you are choosing to love. In this new realm that arises in stage 2 we start to deal with that personality of ours, those characteristics we developed that get in the way.",
+     "fb62822": "We all understand what I am pointing to here. These seem to be the stumbling blocks in a lot of relationships. In stage 1 we think things are going to be great forever, we forget that who we think we are in love with is an image we created in our own mind, a “fantasy dance” supported by the brain. Perhaps forgetting is inaccurate, it is more closely that we simply do not know.",
+     "f90951a": "When reality sets in and we have to reconcile what we “thought” versus what is “so” it can be challenging. Who we are in relationship with is not “me”. They don’t see things our way, perhaps don’t agree with our perceptions. It brings up being right and defending ourselves.",
+     "fa7c0b4": "A relationship is the friction that gives one the opportunity to heal the bruises of the emotional body. Undistinguished this can come as a surprise and get the couple stuck in a positional stance, dug in to their view unable and unwilling to budge.",
+     "f5e56a7": {
+      "label": "Back: H.I.G.H.",
+      "href": "#high"
+     },
+     "f1d8910": {
+      "label": "Next: Reality or Choice",
+      "href": "#reality-or-choice"
+     }
+    }
+   },
+   {
+    "id": "reality-or-choice",
+    "type": "seven-stages-reality-or-choice",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f034c64": "Stage 3 of 7",
+     "fbbeca8": "Reality or Choice",
+     "f200562": "Also called the “Reality” Stage or the “Power Struggle” Stage.",
+     "f96f2d4": {
+      "src": "/assets/photos/couple-stairs-talking.jpg",
+      "alt": "A couple talking on the stairs"
+     },
+     "f5028fe": "This stage is LOADED. There are numerous emotions and experiences of the relationship. Biologically you may feel chemically depleted, an exhaustion likened to a “hang over”. The hormones have subsided and reality shows up. This can be confusing; it’s a very awkward stage.",
+     "fe76cc9": "Annoyances start showing up; what once may have been “cute” is now crazy making.",
+     "fd28f56": "The differences are now being played up.",
+     "f0d174f": "The similarities are now being played down.",
+     "ffcb01e": "If resentments weren’t dealt with powerfully and forgiven when they originated then this is the stage where they take root and cause issues in the couple.",
+     "f7e6f51": "There might be some embarrassment from stage 1, when you were fully uninhibited. You may have fed the ego of the other and now see an egotistical side. You may wish you had not done or said some of what you did in that early stage.",
+     "f53c1d7": "Real disagreements can turn into big fights if your demeanor is one that tends to argue, this is where it will show up.",
+     "f7a62e7": "Half of all relationships will end in stage 3. Of the remainder some will be well grounded, continuing through the future stages and cycles. The rest will become STUCK undistinguished creating a future of some or all of the following:",
+     "ff42d07": "Distance",
+     "f38259c": "Arguing/Make up sex",
+     "f1340c3": "A build-up of regret and resentment",
+     "f64391f": "Broken agreements and promises",
+     "f33951d": "This stage is in fact a very positive stage unless all the signs were ignored or misinterpreted along the way. Some will try to fight for what was never wanted to begin with. Sometimes people fight for it because they want the connection so bad. Generally speaking no one wants to be alone; however the interpretation of loneliness due to not being coupled is a disempowering one. If distinguished, this can be overcome by loving, accepting and healing oneself. This opens the opportunity for many connections, one being a contribution within their families and communities. Creating friendships that last a lifetime in this capacity is satisfying and fulfilling.",
+     "f335258": "Stages 1 through 3 are the period of determination. The friction provided by the couple has you ask yourself, what can I tolerate? What will I tolerate within myself or the couple? What will I heal within my own emotional body? Looking for ANY change in the other is a sure sign that unless I clearly CHOOSE him/her exactly as they are (and how they are not) then our future will be turbulent or silent, both killers of self-expression.",
+     "fc7f2c7": "A true acceptance of your own and the others individuality and separateness is critical. When this comes to pass, then the real foundation upon which a mature loving relationship can be based materializes.",
+     "f407344": {
+      "label": "Back: Coming Down",
+      "href": "#coming-down"
+     },
+     "fd70e73": {
+      "label": "Next: The Brain Dance",
+      "href": "#brain-dance"
+     }
+    }
+   },
+   {
+    "id": "brain-dance",
+    "type": "seven-stages-brain-dance",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f4c700c": "Stage 4 of 7",
+     "fa95729": "The Brain Dance",
+     "f39f4a1": {
+      "src": "/assets/photos/couple-cooking.jpg",
+      "alt": "A couple cooking together"
+     },
+     "f51d3c6": "This is a magnificent stage for a relationship and lives in the background for the life of the relationship. You cannot have the beauty of this stage without powerfully moving through stage 3. When you are stuck in stage 3 stage 4 cannot come alive. By now you’ve chosen the partner, you’ve chosen the relationship and stages 1-3 are complete in this cycle.",
+     "f79447d": "The brain dance is a brain syncing. You start to think alike, the couple has a mind of its own. It does not minimize individuality; on the contrary it thrives on individuality. Thinking alike doesn’t mean always agreeing, it means though honoring your differences of opinion. You are in sync, a harmony of rhythm to the dance. Team players, playmates and during the brain dance we never want one partner against the other. If one partner tries to control the dance, he destroys it, think of it this way, two different views of the same reality adds a level of depth and dimension to that reality and by the same token two different rhythms of the heart add depth and dimension to the brain dance. There are 6-rhythms of the heart adapted from THE FIVE LOVE LANGUAGES written by Gary Chapman.",
+     "f2b944c": "Learning your partner’s rhythm of the heart is an access to a long lasting experience of love. Teach your partner the rhythm of your heart by learning and playing his/hers.",
+     "f5e7c6c": "Most everyone will relate to all rhythms, but ONE will stand out as the ONE that really makes your brain dance. It’s the one you cannot live without. If you aren’t sure right off, ask yourself the question “What do I most complain about not getting enough of?” That will likely be the one. What does your partner complain about not getting enough of? That’s likely theirs. And you can also go down the list and ask yourself, which, can I do without. Yours is the one you can’t do without.",
+     "f02616b": "The good news is you don’t have to give any rhythms up; in fact you will want to practice them all in your relationships. But if want a peaceful, fulfilling, satisfying and lasting love you better learn your partners number 1 and give it everything you got. When times get rough it’s how much of the rhythm got played over the years that will help you to powerfully sustain.",
+     "f6f8713": "The rhythm to the heart brings about the brain dance and the brain dance brings about intimacy.",
+     "f362c42": "Intimacy means to be vulnerable; to feel neither superior, nor inferior; to be authentically present.",
+     "f895af8": "Deepak Choprah says “when you are truly being intimate, you enter a state of timelessness – an orgasmic, ecstatic state of oneness.”",
+     "f7d8b1d": "“To have intimacy, there is an unfoldment of surrender – where you have no desire to manipulate/cajole/seduce the other person.”",
+     "f3c0b8b": "IN-TO-ME-SEE. If you lack harmony in the brain dance or you are holding onto resentments or regrets intimacy is LOST.",
+     "f846ff0": {
+      "label": "Back: Reality or Choice",
+      "href": "#reality-or-choice"
+     },
+     "fa3f0f4": {
+      "label": "Next: Co-Creating",
+      "href": "#co-creating"
+     }
+    }
+   },
+   {
+    "id": "co-creating",
+    "type": "seven-stages-co-creating",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "fb5c048": "Stage 5 of 7",
+     "fe2fe19": "Co-Creating",
+     "f58c063": {
+      "src": "/assets/photos/couple-bench.jpg",
+      "alt": "A couple sitting together on a bench"
+     },
+     "f1dd56b": "Look at your past relationships, you may see that you have rushed into this stage at one time or another, trying to save it or make it work. This stage, when it occurs naturally, happens around year 5 or year 6. It will make itself evident and will grow from a deep and meaningful foundation. When ignored, the couple will experience boredom, insignificance and a lack of real passion.",
+     "fde5e8e": "This is where the “lights” come on, and you are looking for your unique contribution to be expressed in the world, beyond just being a couple. People who have meaning and purpose in their lives are happier, feel more in control and get more out of what they do. They also experience less stress, anxiety and depression.",
+     "f9d3b4a": "Scientific research shows that having a connection to something bigger than ourselves, a religious belief, or a spiritual side to our lives makes us happier and healthier.",
+     "f36b00e": "Martin Seligman – the founder of positive psychology – describes meaning as a vital component of happiness and well-being. Studies of couples who believe their lives ‘have meaning’ show big benefits for well-being.",
+     "f1e1f86": "There lives within us a passion, a passion for something, a motivation to make some kind of difference, to leave a mark, a legacy. Although finding meaning is about connecting to something beyond ourselves, it also seems to tap into to something fundamental within all of us. For some people this becomes obvious early on – for example a calling to teach or become a doctor or to follow a particular faith, raising a family. For many however it is a search that can take a lifetime. Sometimes a practice, such as meditation, can help us become more in touch with our feelings and deepest selves. The following statements will begin to ring within you as stage 5 evolves:",
+     "f729f15": "Life is precious. The benefit we have over all other life on earth is the conscious awareness of our ‘self”, our “life”. We don’t just breath, eat, and sleep. We have the ability to use our talents and desires in fantastic ways. We need-we want to accomplish something. We may not be sure what that something is, but it exists and we want to investigate.",
+     "f45efb3": "Life, as we know it is short. When we are young, time has little meaning to us. Through our adult years, life fills up with the process of living. Time for reflection has to be “taken”, it’s rarely available otherwise. And at some point, mortality stares us in the face. The time to accomplish is “now”.",
+     "fc2acfd": "Something bigger. We are a very small part of a very large universe. When we die, most of the other 7-billion plus people on earth won’t notice. We are part of a larger cosmic existence and are connected. We want our connection to account for something that contributes in some way.",
+     "fae5e7f": "We are unique. We are part of a larger whole and yet we are still unique. Everything on earth is unique in some way or another. There is no one else who has the exact makeup that we do, and no one ever will. We have a unique contribution to this planet (to this universe?), one that makes a difference.",
+     "f1b39f4": "Being truthful and loving matters. Loving me teaches those around me to love me. Loving “me” authentically has love experienced, expressed and expanded around me. The couple we are, is that expression, experience and expansion in reality.",
+     "fd325ac": "Some couples said this about their “couple purpose”:",
+     "f80710f": "“The answer to this question has changed over the years. In the past, we have done animal rescue. At one point we worked to raise awareness about the rise in antibiotic resistant infections in mainstream society.”",
+     "f3a36f1": "“Last year, my husband and I donated some weeping willow trees to a local park that had lost some over the winter. I think that I feel like my life has meaning when I am able to act in accordance with my beliefs.”",
+     "f0a9784": "“Living in integrity gives my life meaning. Being able to help steer my kids in the right direction, knowing that they are able to talk to me about anything and know I won’t judge them.”",
+     "f522898": "“Knowing that we will soon be teaching people the science of happiness through our 12-step program and change not only where we live but hopefully the whole culture of the UK and eventually the world.”",
+     "f69c90d": "“We were brought up in religious families and, although we don’t follow any religion now, we are spiritual people. We’re all part of a bigger web of life and much more inter-connected than we realize. For us meaning and purpose come from doing a job that we feel makes a positive contribution, trying to be great parents – and doing what we can to care for the world around us – the environment, other people and so on.”",
+     "f13da68": "“My wife and I write music together and perform. Our children are grown. This keeps us close and gives us a sense of purpose. Our lives are happy and full.”",
+     "f18fdf8": "“My partner and I tried starting a business together, but it wasn’t as fulfilling as we had hoped. It didn’t make the kind of difference we needed. But that lead to coaching others in starting their businesses and getting off on the right foot. We’ve now been doing this for 6-years and have found it to be an extraordinary expression of our talents and our contribution.”",
+     "f375839": {
+      "label": "Back: The Brain Dance",
+      "href": "#brain-dance"
+     },
+     "f55a15e": {
+      "label": "Next: The Itch",
+      "href": "#the-itch"
+     }
+    }
+   },
+   {
+    "id": "the-itch",
+    "type": "seven-stages-the-itch",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "fa4f39e": "Stage 6 of 7",
+     "f7ee1c9": "The Itch",
+     "f582c88": {
+      "src": "/assets/photos/alone-window.jpg",
+      "alt": "A person looking out of a window, thinking"
+     },
+     "fb6c8a0": "There’s no consensus among experts as to why the itch may occur. Perhaps it’s a matter of timing; some couples will have successfully raised one or two children, only to realize that they don’t really want to be together any longer. Or, some couples may have spent enough time together that the relationship is no longer exciting and all of those pesky habits and traits that were tolerable through the first few years of the relationship are now like nails on a chalkboard (a.k.a. intolerable).",
+     "f14a87f": "At the gym someone catches “your” eye. And they are funny or think you are funny. There’s a glint in their eye as they flirt and flatter in a way your partner hasn’t for quite some time, and for parents it may be since before the kids were born. Meanwhile, your partner is getting to know the 24-year-old in marketing, who still has the fresh, dewy optimism of youth. Not to mention a firm, tight youthful body.",
+     "f10f3bc": "The seven-year itch, they used to call it, timing those years from the start of the romance. Except that it’s not really an itch. More like a vivid, festering sore. Still, possibly dreaming of better things bored by his/her increasingly dull, lifeless, sexless partner. While the other is wondering whether there isn’t just enough time for one last shot at something hotter and better.",
+     "ff78a63": "Suddenly the couple is plunged into a hell of furious arguments. For parents they are conducted in a whisper in the hope that the children won’t hear. Accusations and counter-accusations, denials and rebuttals, lies and half-truths fly back and forth, while their love lay bleeding on the kitchen floor. From here, there are not too many ways for the couple to go.",
+     "fdb5c4f": "Some theories suggest that our bodies and minds develop and change every seven years. Austrian philosopher and teacher Rudolf Steiner created a theory of human development based on seven-year cycles that were associated with astrology. According to his theories, humans experience changes physically and mentally every seven years. It makes some sense that if we experience large changes in personal growth, experience, knowledge and goals every seven years, that these changes will make a couple less stable and increase the probability of infidelity. A cooperative relationship involving co-parenting can potentially suffer from the commitment problem, which means that when the costs of being in a relationship outweigh its benefits for one of the partners, this person may be tempted to call it quits. Economist Robert Frank has suggested—in a book titled Passions Within Reason: The Strategic Role of the Emotions—that romantic love evolved to provide the ultimate solution to the commitment problem, the only one that can ensure that two people stay together. Love is an irrational force that makes people want to be together no matter what the circumstances are, no matter how bad the cost-benefits ratios are. Frank argued that relationships motivated by irrational love are more successful than those motivated by material self-interest or exchange and cooperation.",
+     "ffcf694": "The three key ingredients in any lasting relationship are truthfulness, forgiveness and commitment. The couple hangs on through the tough times and reaps the rewards. Their jobs are going well. They’re as cash-rich as they ever have been and the possibility of Stage 7, the Awakening stage becomes available and offers the couple more than they ever dreamed.",
+     "f0e5708": "It’s hard to imagine that after all the time, energy, and work that goes into finding the right long term relationship, things could ever go south. But with statistics pointing to over half of all unions ending, and the itch scratching at many a long term relationship’s door, how can couples fail-safe their chances of happily ever after? The following 7-strategies may hold the answer to that very question.",
+     "f7bfcc4": "Strategy #1: Break relationship patterns that don’t work",
+     "fab0831": "Strategy #2: Carve out quality time for each other",
+     "fe0b067": "Strategy #3: Maintain your own identity",
+     "f1081c5": "Strategy #4: Keep the lines of communication open",
+     "f695869": "Strategy #5: Rebuild intimacy ongoing",
+     "f17f403": "Strategy #6: Express your needs",
+     "fd7b38d": "Strategy #7: Choose happiness over your need to be right",
+     "f8a87f3": "The key to experiencing a successful relationship future lies in one simple question: Would you rather be right, or would you rather be happy? Chances are, you know those people in relationships who would much rather be right than happy. They’re the ones who constantly nag, belittle and fight with their partner over every little thing. Do you want to be that person or the kind of person whose relationship is blissful because they’ve let go of the need to always have the last word, the right answer, or prove their partner wrong? By letting go of the desire to always be right at any cost, you give yourself and your partner permission to enjoy life again. Happier relationship, more love and less stress? Sounds like a win-win!",
+     "fd1cbb7": "Couples who stay together and/or married for seven years are likely to be together for good, experts say. A study found that by the time a couple has been together that long their union is increasingly likely to last. After ten years their chance of separating has diminished to half what it was when they committed.",
+     "f18175d": "A couple is at the greatest risk of separating after they have been together for four or five years, the report said, and after that their chances of a lifetime together improve. After ten years, the chance of divorce is down to 20%, and only one in 100-couples who have been married for 40-years will be parted by anything but death.",
+     "fb08318": {
+      "label": "Back: Co-Creating",
+      "href": "#co-creating"
+     },
+     "f07a0f6": {
+      "label": "Next: The Awakening",
+      "href": "#awakening"
+     }
+    }
+   },
+   {
+    "id": "awakening",
+    "type": "seven-stages-awakening",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f2de781": "Stage 7 of 7",
+     "f03f5b2": "The Awakening",
+     "f28c144": {
+      "src": "/assets/photos/older-couple-laughing.jpg",
+      "alt": "An older couple laughing together"
+     },
+     "fd197db": "Awakening for a couple can be described as a realization that there is a higher dimension of reality. Such a realization is inevitably accompanied with a heightened positive emotional state. Feelings of joy, appreciation, an outpouring of love and frequently intense ecstasy.",
+     "fecfa5a": "The couple after having traveled through many of life's tribulations arrive at this place. A space that equals accomplishment while offering a future. A future where the common conflicts between two people have no power. The first cycle enters this stage around year ten. This couple stands out, the partnership is unique, extraordinary and yet very common.",
+     "ffb1a73": "Couples rediscover each other. The lessons are in the journey",
+     "fb225a7": "the flat refusal to ever give up on each other, on the couple.",
+     "f00e841": "Love is expressed and experienced in the simple, small gestures each day. Grateful to be here in this part of our journey, as it gets better with the passing of the years; if you have cultivated and communicated it grows to be stronger than steel and your safe haven.",
+     "f8dd806": "My motto for our marriage is we are not perfect just perfect for each other",
+     "f4fe2f5": "always assume that his intention is for whatever is in your best interest even if the intent somehow gets lost in the translation of his actions. 9 times out of 10, there is a misunderstanding that needs to be clarified",
+     "fc89a48": "Key characteristics of the AWAKE stage.",
+     "f943038": "Both partners attention is focused on the present moment.",
+     "fbbe0fb": "There is a heightened sense of reality.",
+     "f64a7f1": "An enhanced visual appreciation. (of surroundings, art, nature etc.)",
+     "f46d724": "Ultimate experiences of the common in everyday life.",
+     "f3186ea": "Enhanced empathy.",
+     "fec4b30": "Nonjudgemental attitude.",
+     "f554a99": "Increased creativity and joy.",
+     "fbe6fde": "Awareness of a benevolent presence.",
+     "f50d7f0": "Powerful methods of dealing with conflict.",
+     "f626531": "Dreams are more coherent.",
+     "fc77ce9": "Authentic, accessible, sense of humor, tolerant, perceptive and wise.",
+     "fe6a4d7": "Perception that every moment is new.",
+     "f2cb3c3": "Modest and content with the ordinary while a viewpoint of extraordinary.",
+     "f4e6716": "Impartial, detached, peaceful and objective.",
+     "fa6a8ca": "Ability to adapt and experience any viewpoint from the viewers perspective.",
+     "fc55a19": "Perhaps consciousness is always awake and enlightened, but the amount of awake, or aware consciousness, that is present in any moment will vary. This definition acknowledges that there's a difference in the amount of awakeness, or enlightened consciousness, that different people experience or that one person experiences at different times but still suggests that the potential for full awareness or becoming enlightened is the same for everybody. If every apparent individual consciousness is infinite in its potential, then each can also be infinite both in its capacity to expand or awaken and in its capacity to contract or identify with a narrow or limited experience...",
+     "f87885e": "a spiritual awakening is a sudden expansion or shift in consciousness, especially a more dramatic one (we don't usually refer to a minor realization as a spiritual awakening). Enlightenment, on the other hand can be used to mark a particular level of realization or awakeness, even if the exact definition varies depending on who is using the word, as it does with every word.",
+     "f9d4689": "What really matters is what your awareness is doing right now. How is your consciousness appearing or shifting in this moment? Are you realizing more of your experience and Essence right now? Or are you contracting and limiting your awareness with thoughts and identification? Is any shifting happening from reading these words?",
+     "f8a9a49": "Enlightenment or awakening is a profound mystery, and the best definition may be found in the actual experience of your own shifts in consciousness. Just as it's more nourishing to eat an apple than read about one, so it can be more rewarding to explore the movements of your own awareness than to try to understand these things mentally. While definitions of such things can be helpful, it can also be beneficial to not have too many concepts, which could interfere with your actual experience. It's a good thing that language isn't so fixed or defined when it comes to spiritual unfoldment. Maybe the best definition of enlightenment is no definition. Then there is only what is found in your own direct experience of awareness.",
+     "f7b17fc": {
+      "label": "Back: The Itch",
+      "href": "#the-itch"
+     },
+     "f9a8f0f": {
+      "label": "Back to the top",
+      "href": "#top"
+     }
+    }
+   },
+   {
+    "id": "start-with-a-conversation",
+    "type": "seven-stages-start-with-a-conversation",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "fca16c1": "Start with a conversation.",
+     "f624031": "It is free, and you will know more afterward than you do now.",
+     "ff3cac3": {
+      "label": "Schedule a complimentary session",
       "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
      }
     }
