@@ -123,7 +123,6 @@ blockquote{font:italic 400 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);margin:1.
 .shelf{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
 .shelf li{display:grid;gap:1rem;align-content:start}
 .cover{width:100%;aspect-ratio:5/8;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:-3px 0 0 rgba(0,0,0,.18) inset,0 18px 30px -16px rgba(43,41,39,.5)}
-.cover.rr{object-position:68% 50%}
 .cover.blank{display:grid;place-items:center;background:var(--cream);border:1px dashed rgba(43,41,39,.3);box-shadow:none;color:var(--ink-2);font-size:.85rem}
 .shelf b{font:400 1.2rem/1.25 var(--serif)}
 
