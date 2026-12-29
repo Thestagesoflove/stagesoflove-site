@@ -3,6 +3,7 @@
 // save_item, delete_item, reorder, upload_url, save_client, delete_client, regen_code, ws_overview, ws_view.
 // Worksheet answers (client): ws_get, ws_all, ws_save. Worksheets Thomas builds: ws_defs (public), wsdef_save, wsdef_delete (admin).
 import { cors, db, sign, verify, safeEqual, normCode, newCode, signedDownload, signedUpload, removeFile, DEMO } from './_members.js';
+import { sendWelcome, libraryUrl } from './_welcome.js';
 
 const fail = (res, code, error) => res.status(code).json({ ok: false, error });
 const KINDS = ['video', 'file', 'audio', 'text', 'link'];
@@ -227,6 +228,10 @@ export default async function handler(req, res) {
       case 'save_client': {
         const name = str(b.name, 160); if (!name) return fail(res, 400, 'Please add a name.');
         const row = { name, note: str(b.note, 1000), active: b.active !== false };
+        if (b.email !== undefined) {
+          row.email = str(b.email, 200);
+          if (row.email && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(row.email)) return fail(res, 400, 'Please check the email address. Use one address only.');
+        }
         let id = b.id, code;
         if (id) await db.update('clients', { id }, row);
         else { code = await newCode(); const c = await db.insert('clients', { ...row, code }); id = c.id; }
@@ -235,6 +240,19 @@ export default async function handler(req, res) {
           for (const pid of b.program_ids) await db.insert('client_programs', { client_id: id, program_id: pid });
         }
         return res.json({ ok: true, id, code });
+      }
+      case 'send_welcome': {
+        const [c] = await db.select('clients', { id: b.id });
+        if (!c) return fail(res, 404, 'That client could not be found.');
+        if (!c.email) return fail(res, 400, 'Add an email address for this client first.');
+        if (!c.active) return fail(res, 400, 'Turn their access on before sending.');
+        const [programs, links] = await Promise.all([db.select('programs', {}, 'sort'), db.select('client_programs', { client_id: c.id })]);
+        const names = programs.filter(p => links.some(l => l.program_id === p.id)).map(p => p.title.trim());
+        if (!names.length) return fail(res, 400, 'Give them a program before sending.');
+        try { await sendWelcome(c.email, { name: c.name, code: c.code, programs: names, url: libraryUrl(req) }); }
+        catch (e) { console.error('welcome email', e.message); return fail(res, 502, e.message); }
+        await db.update('clients', { id: c.id }, { welcome_sent_at: new Date().toISOString() });
+        return res.json({ ok: true });
       }
       case 'regen_code': {
         const code = await newCode(); await db.update('clients', { id: b.id }, { code }); return res.json({ ok: true, code });

@@ -309,27 +309,53 @@
       const names = data.programs.filter(p => c.program_ids.includes(p.id)).map(p => p.title);
       in_.append(el('p', 'a-help', names.length ? 'Sees: ' + names.join(', ') : 'Not given any programs yet.'));
       if (c.note) in_.append(el('p', 'a-help', 'Note: ' + c.note));
+      in_.append(el('p', 'a-help', !c.email ? 'No email yet. Click Edit to add one.' : c.email + (c.welcome_sent_at ? ' · Welcome email sent ' + when(c.welcome_sent_at) : ' · Welcome email not sent yet')));
       const row = el('div', 'a-row');
+      if (c.email && c.active) row.append(btn(c.welcome_sent_at ? 'Send again' : 'Send welcome email', 'ghost sm', () => { if (confirm(`Email ${c.name} their access code at ${c.email}?`)) sendTo([c]); }));
       row.append(btn('Edit', 'ghost sm', () => clientDialog(c)),
         btn(c.active ? 'Turn access off' : 'Turn access on', 'ghost sm', () => act({ action: 'save_client', id: c.id, name: c.name, note: c.note, active: !c.active }, c.active ? 'Access turned off' : 'Access turned on')),
         btn('Delete', 'danger sm', () => { if (confirm(`Delete ${c.name} and their progress? This cannot be undone.`)) act({ action: 'delete_client', id: c.id }, 'Deleted'); }));
       in_.append(row); d.append(in_); box.append(d);
     });
   }
+  const waiting = () => data.clients.filter(c => c.active && c.email && !c.welcome_sent_at && c.program_ids.length);
+  async function sendTo(list) {
+    let sent = 0; const failed = [];
+    for (const c of list) {
+      if (sent || failed.length) await new Promise(r => setTimeout(r, 700)); // Resend allows about two a second
+      const j = await call({ action: 'send_welcome', id: c.id });
+      if (j.ok) sent++; else failed.push(`${c.name}: ${j.error}`);
+    }
+    await refresh();
+    if (failed.length) alert(`Sent ${sent}. Not sent:\n` + failed.join('\n')); else toast(sent === 1 ? 'Welcome email sent' : `${sent} welcome emails sent`);
+  }
+  $('sendall').addEventListener('click', () => {
+    const list = waiting();
+    if (!list.length) return toast('Nobody is waiting for a welcome email');
+    if (confirm(`Send a welcome email to these ${list.length}?\n\n` + list.map(c => `${c.name} (${c.email})`).join('\n'))) sendTo(list);
+  });
   function clientDialog(c) {
-    let name, note, checks;
+    let name, note, checks, mail, send;
     ask(c ? 'Edit client' : 'Add a client', b => {
       name = field(b, 'Name', input(c?.name), 'A person or a couple, like "Jim and Cathy".');
+      mail = field(b, 'Email', input(c?.email), 'Where their welcome email and access code go.'); mail.type = 'email';
       note = field(b, 'Private note', area(c?.note, 2), 'Only you see this. Optional.');
       checks = el('div', 'checks');
       data.programs.forEach(p => { const l = el('label'); const i = document.createElement('input'); i.type = 'checkbox'; i.value = p.id; i.checked = c ? c.program_ids.includes(p.id) : false; l.append(i, document.createTextNode(p.title)); checks.append(l); });
       if (!data.programs.length) checks.append(el('p', 'empty', 'Add a program first, then you can give it to a client.'));
       field(b, 'Which programs can they see?', checks);
+      const l = el('label'); send = document.createElement('input'); send.type = 'checkbox'; send.checked = !c; l.append(send, document.createTextNode('Send welcome email with their access code'));
+      const wrap = el('div', 'checks'); wrap.append(l); b.append(wrap);
     }, async () => {
       const ids = [...checks.querySelectorAll('input:checked')].map(i => i.value);
-      const j = await call({ action: 'save_client', id: c?.id, name: name.value, note: note.value, active: c ? c.active : true, program_ids: ids });
+      const j = await call({ action: 'save_client', id: c?.id, name: name.value, email: mail.value.trim(), note: note.value, active: c ? c.active : true, program_ids: ids });
       if (!j.ok) return j.error;
-      toast(j.code ? `Their code is ${j.code}` : 'Saved'); return '';
+      let msg = j.code ? `Their code is ${j.code}` : 'Saved';
+      if (send.checked && mail.value.trim()) {
+        const s = await call({ action: 'send_welcome', id: j.id });
+        if (s.ok) msg = 'Saved and welcome email sent'; else alert('Saved, but the email was not sent: ' + s.error);
+      }
+      toast(msg); return '';
     });
   }
 
