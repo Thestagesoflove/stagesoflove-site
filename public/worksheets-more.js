@@ -919,84 +919,68 @@ Object.assign(window.TK_WORKSHEETS = window.TK_WORKSHEETS || {}, {
  },
  "ls-ask-for-what-you-want": {
   "id": "ls-ask-for-what-you-want",
-  "eyebrow": "Love Sparks · Ask for What You Want",
+  "eyebrow": "Love Sparks · Chapter 4",
   "title": "Ask for What You Want",
-  "sub": "Move from complaint to a clear invitation.",
+  "sub": "Complaints tell people what is wrong. A clear request tells them what could happen next.",
   "sections": [
    {
-    "title": "Part one: from complaint to request",
-    "intro": "Think of a real relationship frustration. Not the worst argument. Choose one ordinary thing you wish were different.",
+    "title": "The three-move practice",
+    "intro": "Pick one relationship that matters. This exercise is about your request, not diagnosing the other person.",
     "fields": [
      {
       "kind": "long",
-      "label": "What I keep saying",
-      "hint": "Write your complaint exactly as it sounds in your head or out loud.",
+      "label": "Name the complaint",
+      "hint": "What have you been saying about what you DON’T want? Say it as you usually do.",
       "id": "q1"
      },
      {
       "kind": "long",
-      "label": "What I actually want",
-      "hint": "Underneath the complaint, what experience am I longing for? More attention? Affection? Time together? Cooperation? Being heard?",
+      "label": "Find the desired experience",
+      "hint": "What would you really like to feel or experience with this person instead?",
       "id": "q2"
      },
      {
       "kind": "long",
-      "label": "What would help?",
-      "hint": "Name one specific thing the other person could do this week. Who? What action? When? Make it small enough to answer.",
+      "label": "Make a clear request",
+      "hint": "What could they actually DO? Make it specific, doable, and time-bound.",
       "id": "q3"
-     },
-     {
-      "kind": "long",
-      "label": "My clear request",
-      "hint": "\"Would you be willing to ...\" A clear request is an invitation, not a test of whether someone loves you.",
-      "id": "q4"
      }
     ]
    },
    {
-    "title": "Part two: ask honestly",
-    "intro": "A request is not a demand wearing better clothes. A yes, a no, or another suggestion provides real information.",
+    "title": "Test your request",
+    "intro": "Can the other person say yes, no, suggest another time, or propose an alternative? If not, make your request more specific. Example: “You’re always on your phone” → “I miss having your attention” → “Could we put our phones away for 15 minutes after dinner tonight?”",
+    "fields": []
+   },
+   {
+    "title": "Make the ask",
+    "intro": "For seven days, notice what you catch yourself complaining about. Refine the want underneath it and make at least three specific requests this week.",
     "fields": [
      {
-      "kind": "long",
-      "label": "Check your intention",
-      "hint": "Am I inviting a conversation, or trying to make the person pass a test? What could I leave out: \"you never,\" \"if you loved me,\" or an old scorecard?",
-      "id": "q5"
-     },
-     {
-      "kind": "long",
-      "label": "Leave room for their answer",
-      "hint": "What will I say if their answer is \"not now,\" \"no,\" or \"what about ...\"? A genuine request can open negotiation. It does not cancel boundaries.",
-      "id": "q6"
-     },
-     {
-      "kind": "long",
-      "label": "After the conversation",
-      "hint": "What did I ask? What was their actual response? What did I learn?",
-      "id": "q7"
+      "kind": "grid",
+      "id": "week",
+      "label": "Seven-day practice",
+      "rowLabel": "Day",
+      "rows": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      "cols": [
+       "What I want instead",
+       "My request / what I learned"
+      ]
      }
     ]
    },
    {
-    "title": "Your seven-day Love Spark",
-    "intro": "Notice the complaint. Find the want. Make the ask. Hear the answer. Make at least three real, specific requests this week. Clarity is yours to offer. Their answer is theirs to give.",
-    "fields": [
-     {
-      "kind": "long",
-      "label": "Request 1",
-      "id": "q8"
-     },
-     {
-      "kind": "long",
-      "label": "Request 2",
-      "id": "q9"
-     },
-     {
-      "kind": "long",
-      "label": "Request 3",
-      "id": "q10"
-     }
-    ]
+    "title": "If asking feels risky",
+    "intro": "“This is a little uncomfortable for me to ask, but it matters.” / “I’m not criticizing. I want to tell you what would help.” A request opens a conversation; it does not guarantee a yes. For safety, coercion, or serious boundary violations, prioritize appropriate support and boundaries rather than relying on micro-requests.",
+    "fields": []
    }
   ]
  },
