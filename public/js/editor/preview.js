@@ -1938,7 +1938,10 @@ var k = {
 		defaults: {
 			f5e4420: "A word from Thomas.",
 			f5c1ae6: "Thomas’ video is coming soon.",
-			"list-videos": []
+			"list-videos": [{
+				video: "https://youtu.be/wqcw67O685o",
+				name: "In the Beginning"
+			}]
 		}
 	},
 	"new-couples-shift": {
