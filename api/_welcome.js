@@ -3,6 +3,8 @@
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const listed = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 
+export const emailList = s => String(s || '').split(/[,;]/).map(a => a.trim()).filter(Boolean);
+
 export function libraryUrl(req) {
   const base = process.env.TK_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || req.headers.host || '';
   return 'https://' + base.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '') + '/members';
@@ -33,6 +35,6 @@ export async function sendWelcome(to, details) {
   if (!key || !from) throw new Error('Email is not set up yet (missing ' + (!key ? 'RESEND_API_KEY' : 'TK_FROM_EMAIL') + ').');
   const { Resend } = await import('resend');
   const reply = process.env.TK_NOTIFY_EMAIL;
-  const out = await new Resend(key).emails.send({ from, to, ...(reply ? { replyTo: reply } : {}), ...welcomeEmail(details) });
+  const out = await new Resend(key).emails.send({ from, to: emailList(to), ...(reply ? { replyTo: reply } : {}), ...welcomeEmail(details) });
   if (out.error) throw new Error(out.error.message || 'The email could not be sent.');
 }

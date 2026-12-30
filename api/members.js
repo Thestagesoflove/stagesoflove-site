@@ -3,7 +3,7 @@
 // save_item, delete_item, reorder, upload_url, save_client, delete_client, regen_code, ws_overview, ws_view.
 // Worksheet answers (client): ws_get, ws_all, ws_save. Worksheets Thomas builds: ws_defs (public), wsdef_save, wsdef_delete (admin).
 import { cors, db, sign, verify, safeEqual, normCode, newCode, signedDownload, signedUpload, removeFile, DEMO } from './_members.js';
-import { sendWelcome, libraryUrl } from './_welcome.js';
+import { sendWelcome, libraryUrl, emailList } from './_welcome.js';
 
 const fail = (res, code, error) => res.status(code).json({ ok: false, error });
 const KINDS = ['video', 'file', 'audio', 'text', 'link'];
@@ -229,8 +229,11 @@ export default async function handler(req, res) {
         const name = str(b.name, 160); if (!name) return fail(res, 400, 'Please add a name.');
         const row = { name, note: str(b.note, 1000), active: b.active !== false };
         if (b.email !== undefined) {
-          row.email = str(b.email, 200);
-          if (row.email && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(row.email)) return fail(res, 400, 'Please check the email address. Use one address only.');
+          // A couple can have two addresses, typed with a comma between them.
+          const list = emailList(str(b.email, 400));
+          if (list.length > 2) return fail(res, 400, 'Use no more than two email addresses.');
+          if (list.some(a => !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(a))) return fail(res, 400, 'Please check the email address. For two, put a comma between them.');
+          row.email = list.join(', ');
         }
         let id = b.id, code;
         if (id) await db.update('clients', { id }, row);

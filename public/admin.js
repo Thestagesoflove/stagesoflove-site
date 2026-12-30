@@ -338,7 +338,7 @@
     let name, note, checks, mail, send;
     ask(c ? 'Edit client' : 'Add a client', b => {
       name = field(b, 'Name', input(c?.name), 'A person or a couple, like "Jim and Cathy".');
-      mail = field(b, 'Email', input(c?.email), 'Where their welcome email and access code go.'); mail.type = 'email';
+      mail = field(b, 'Email', input(c?.email), 'Where their welcome email and access code go. For a couple, type both with a comma between them.'); mail.inputMode = 'email';
       note = field(b, 'Private note', area(c?.note, 2), 'Only you see this. Optional.');
       checks = el('div', 'checks');
       data.programs.forEach(p => { const l = el('label'); const i = document.createElement('input'); i.type = 'checkbox'; i.value = p.id; i.checked = c ? c.program_ids.includes(p.id) : false; l.append(i, document.createTextNode(p.title)); checks.append(l); });
