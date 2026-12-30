@@ -3,6 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": false },
     { "source": "/single-post/partners-for-life", "destination": "/members", "permanent": false },
     { "source": "/single-post/the-ritual-book", "destination": "/members", "permanent": false },
     { "source": "/date-night-project", "destination": "/datenight", "permanent": false }

@@ -272,3 +272,20 @@ blockquote{font:italic 400 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);margin:1.
 
 /* keeps wide decorations from making the page slide sideways */
 main{overflow-x:clip}
+
+/* legal pages, footer links and notices */
+.policy{width:min(46rem,100% - 2.5rem);margin-inline:auto;padding:clamp(2.5rem,6vw,4.5rem) 0}
+.policy h1{font:400 clamp(2.4rem,7vw,3.6rem)/1.05 var(--serif);margin-bottom:.5rem}
+.policy h2{font:400 1.6rem/1.2 var(--serif);margin:2rem 0 .6rem}
+.policy p,.policy ul{margin-bottom:.9rem}
+.policy ul{padding-left:1.25rem}
+.policy li{margin-bottom:.4rem}
+.policy a{text-decoration:underline}
+.policy-date{color:var(--ink-2);font-size:.95rem}
+.policy-lede{font-size:1.15rem}
+p.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.25rem;padding:1rem 1.25rem 0;font-size:.9rem;text-align:center}
+p.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.affil,.form-note{font-size:.9rem;color:var(--ink-2)}
+.affil{text-align:center;padding:1.5rem 1.25rem}
+.affil a,.form-note a,.policy-link{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.policy-link{display:inline-block;margin:.6rem 0 0 .25rem;font-size:.9rem}
