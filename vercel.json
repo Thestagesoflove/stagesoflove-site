@@ -2,6 +2,11 @@
   "crons": [{ "path": "/api/keepalive", "schedule": "0 12 */3 * *" }],
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/single-post/partners-for-life", "destination": "/members", "permanent": false },
+    { "source": "/single-post/the-ritual-book", "destination": "/members", "permanent": false },
+    { "source": "/date-night-project", "destination": "/datenight", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/edit(.*)",

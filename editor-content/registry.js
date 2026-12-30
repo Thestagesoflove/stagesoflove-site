@@ -3149,7 +3149,7 @@ export const blockSchemas = {
     {
      "title": "The Surrender Experiment",
      "author": "Michael Singer",
-     "url": "https://www.amazon.com/dp/0804141118?tag=TKuster104-20"
+     "url": "https://www.amazon.com/dp/080414110X?tag=TKuster104-20"
     },
     {
      "title": "The Eye of the I",
