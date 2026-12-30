@@ -11,6 +11,11 @@ export const editablePages = [
   "url": "/couples"
  },
  {
+  "id": "new-couples",
+  "label": "New Couples",
+  "url": "/new-couples"
+ },
+ {
   "id": "individuals",
   "label": "Coaching for Individuals",
   "url": "/individuals"

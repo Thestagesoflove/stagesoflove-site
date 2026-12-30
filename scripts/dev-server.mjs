@@ -9,7 +9,7 @@ process.env.EDITOR_DEV_DIR ||= '.editor-dev';
 const pageFn = (await import('../api/page.js')).default;
 const editorFn = (await import('../api/editor/[...path].js')).default;
 const PAGES = { '/': 'home', '/index': 'home', '/index.html': 'home' };
-for (const id of ['couples', 'individuals', 'about', 'testimonials', 'books', 'webinars', 'emotional-resolution', 'seven-stages', 'datenight', 'contact']) { PAGES['/' + id] = id; PAGES['/' + id + '.html'] = id; }
+for (const id of ['couples', 'new-couples', 'individuals', 'about', 'testimonials', 'books', 'webinars', 'emotional-resolution', 'seven-stages', 'datenight', 'contact']) { PAGES['/' + id] = id; PAGES['/' + id + '.html'] = id; }
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
 const PUBLIC = path.resolve('public');
 const media = path.resolve(process.env.EDITOR_DEV_DIR, 'media');

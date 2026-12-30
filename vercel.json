@@ -45,6 +45,14 @@
       "destination": "/api/page?p=couples"
     },
     {
+      "source": "/new-couples",
+      "destination": "/api/page?p=new-couples"
+    },
+    {
+      "source": "/new-couples.html",
+      "destination": "/api/page?p=new-couples"
+    },
+    {
       "source": "/individuals",
       "destination": "/api/page?p=individuals"
     },

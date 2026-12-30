@@ -23,6 +23,7 @@ const OUT = path.join(ROOT, 'editor-content');
 const PAGES = [
   { file: 'index.html', id: 'home', label: 'Home', url: '/' },
   { file: 'couples.html', id: 'couples', label: 'Couples Coaching', url: '/couples' },
+  { file: 'new-couples.html', id: 'new-couples', label: 'New Couples', url: '/new-couples' },
   { file: 'individuals.html', id: 'individuals', label: 'Coaching for Individuals', url: '/individuals' },
   { file: 'about.html', id: 'about', label: 'About Thomas', url: '/about' },
   { file: 'testimonials.html', id: 'testimonials', label: 'Testimonials', url: '/testimonials' },
@@ -174,8 +175,8 @@ function listFields(kind, sample) {
 /* values are kept in the same order as the fields, so an untouched list compares as unchanged */
 function registerList($, el, scope, kind, label) {
   const raw = readList($, el, kind);
-  if (!raw.length) return;
-  const fields = listFields(kind, raw[0]);
+  if (!raw.length && kind !== 'videos') return; // an empty video spot can be filled from the editor
+  const fields = listFields(kind, raw[0] || {});
   const items = raw.map((item) => Object.fromEntries(Object.keys(fields).map((k) => [k, item[k]])));
   const blank = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.type === 'image' ? { src: '', alt: '' } : f.type === 'choice' ? f.options[0] : '']));
   scope.n++;

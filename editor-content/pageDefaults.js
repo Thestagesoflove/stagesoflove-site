@@ -15,6 +15,8 @@ export const pageDefaults = {
      "f9087c4": "Start together",
      "fa520e7": "I am on my own",
      "fea5b64": "Start with Thomas, one on one",
+     "fcc9dba": "We’re just getting started",
+     "f3ff484": "Together less than 5 years",
      "f6fa73c": {
       "label": "Or schedule a complimentary session now",
       "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
@@ -450,6 +452,107 @@ export const pageDefaults = {
       "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
      },
      "f1c62ff": "Or call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>. Thomas replies within 24 hours."
+    }
+   }
+  ]
+ },
+ "new-couples": {
+  "blocks": [
+   {
+    "id": "in-the-beginning",
+    "type": "new-couples-in-the-beginning",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f794054": "In the Beginning",
+     "fd8414b": "After the Love Cocktail",
+     "fa42512": "Falling in love may happen naturally. Creating a love that lasts is something we can learn.",
+     "ff3cac3": {
+      "label": "Schedule a complimentary session",
+      "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
+     },
+     "f0dd8d1": {
+      "src": "/assets/photos/couple-dancing-woods.jpg",
+      "alt": "A young couple dancing on a path in the woods"
+     }
+    }
+   },
+   {
+    "id": "video",
+    "type": "new-couples-video",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f5e4420": "A word from Thomas.",
+     "f5c1ae6": "Thomas’ video is coming soon.",
+     "list-videos": []
+    }
+   },
+   {
+    "id": "shift",
+    "type": "new-couples-shift",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f0249f6": "Then something begins to shift.",
+     "fdd2cf6": "In the beginning, everything seems effortless. You’re fascinated by each other, differences are intriguing, and finding time to be together is rarely a problem.",
+     "f58a8bb": "As the honeymoon phase gives way to everyday life, differences become more apparent, expectations emerge, and some of the very things that once attracted you to each other may begin to irritate you.",
+     "f3b3ffa": "This doesn’t necessarily mean something is wrong with your relationship. It may mean you’re entering a new stage of love.",
+     "f8a77be": {
+      "src": "/assets/photos/couple-breakfast.jpg",
+      "alt": "A couple talking in their kitchen over breakfast"
+     }
+    }
+   },
+   {
+    "id": "program",
+    "type": "new-couples-program",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f55f6ed": "IN THE BEGINNING",
+     "f0e17d2": "IN THE BEGINNING is a ten-chapter transformational program designed for couples who want to consciously create their relationship while it’s still young, rather than waiting until it needs repairing.",
+     "fedeaf1": "Together, you will discover how to:",
+     "f221b56": "Understand each other’s Deepest Desire.",
+     "fdbed65": "Become a WE without losing the ME.",
+     "fd20413": "Appreciate your differences rather than trying to change each other.",
+     "ff47c05": "Communicate honestly before little things become big things.",
+     "fae93dc": "Become each other’s safe place for self-expression.",
+     "f991b0e": "Recover quickly when things go sideways.",
+     "fa29e66": "Create something meaningful together.",
+     "fb94f55": "Keep discovering, courting and choosing each other.",
+     "f06462f": "Each chapter includes an approximately 15-minute video with Thomas Kuster, accompanied by a reflection worksheet and practical opportunities to apply what you’re discovering together.",
+     "fb6a3a0": "The intention is not to hang on to the honeymoon phase. It is to discover what’s possible beyond it."
+    }
+   },
+   {
+    "id": "k-band",
+    "type": "new-couples-k-band",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "fed4d32": {
+      "src": "/assets/photos/couple-beach-sunset.jpg",
+      "alt": "A couple holding hands on the beach at sunset"
+     },
+     "f3be039": "Don’t just fall in love. Learn how to create it."
+    }
+   },
+   {
+    "id": "start",
+    "type": "new-couples-start",
+    "hidden": false,
+    "userAdded": false,
+    "data": {
+     "f161fa3": "Ready when you are.",
+     "ff3cac3": {
+      "label": "Schedule a complimentary session",
+      "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
+     },
+     "f038e5b": {
+      "label": "Already enrolled? Open the Client Library",
+      "href": "/members.html"
+     }
     }
    }
   ]
@@ -1881,6 +1984,10 @@ export const pageDefaults = {
      "f583b14": {
       "label": "Buy Love Bytes",
       "href": "https://square.link/u/5Ut8QH03"
+     },
+     "fe4398e": {
+      "label": "Refunds & shipping",
+      "href": "/refunds"
      }
     }
    },
@@ -1898,6 +2005,10 @@ export const pageDefaults = {
      "f438c8d": {
       "label": "Buy the Date Night Cards",
       "href": "https://square.link/u/mZmEEWm6"
+     },
+     "fe4398e": {
+      "label": "Refunds & shipping",
+      "href": "/refunds"
      },
      "f4671f6": {
       "src": "/assets/photos/date-night-cards.jpg",
@@ -2011,6 +2122,10 @@ export const pageDefaults = {
       "label": "Couples Coaching",
       "href": "/couples.html"
      },
+     "f09b5b5": {
+      "label": "New Couples",
+      "href": "/new-couples.html"
+     },
      "f47fd80": {
       "label": "About Thomas",
       "href": "/about.html"
@@ -2089,6 +2204,22 @@ export const pageDefaults = {
      "f010f9c": {
       "label": "TikTok",
       "href": "https://www.tiktok.com/@thestagesoflove"
+     },
+     "f4c7d13": {
+      "label": "Privacy Policy",
+      "href": "/privacy"
+     },
+     "f478ed8": {
+      "label": "Terms of Use",
+      "href": "/terms"
+     },
+     "fd396af": {
+      "label": "Refunds & Shipping",
+      "href": "/refunds"
+     },
+     "f40d47e": {
+      "label": "Affiliate Disclosure",
+      "href": "/affiliate-disclosure"
      },
      "f775f8c": "© 2026 The Stages of Love"
     }

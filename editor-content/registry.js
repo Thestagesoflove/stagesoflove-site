@@ -2,7 +2,7 @@
 export const blockSchemas = {
  "home-you-can-love-each-other-and-st": {
   "label": "Top banner",
-  "description": "10 texts, 1 button or link, 1 photo",
+  "description": "12 texts, 1 button or link, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -53,6 +53,20 @@ export const blockSchemas = {
     "multiline": false,
     "direct": false
    },
+   "fcc9dba": {
+    "type": "text",
+    "label": "Text: “We’re just getting started”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "f3ff484": {
+    "type": "text",
+    "label": "Text: “Together less than 5 years”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
    "f6fa73c": {
     "type": "link",
     "label": "Link: “Or schedule a complimentary…”",
@@ -93,6 +107,8 @@ export const blockSchemas = {
    "f9087c4": "Start together",
    "fa520e7": "I am on my own",
    "fea5b64": "Start with Thomas, one on one",
+   "fcc9dba": "We’re just getting started",
+   "f3ff484": "Together less than 5 years",
    "f6fa73c": {
     "label": "Or schedule a complimentary session now",
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
@@ -1441,6 +1457,337 @@ export const blockSchemas = {
     "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
    },
    "f1c62ff": "Or call 916-459-5704, or write <a href=\"mailto:TheStagesofLove@gmail.com\">TheStagesofLove@gmail.com</a>. Thomas replies within 24 hours."
+  }
+ },
+ "new-couples-in-the-beginning": {
+  "label": "Top banner",
+  "description": "3 texts, 1 button or link, 1 photo",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f794054": {
+    "type": "text",
+    "label": "Main heading: “In the Beginning”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "fd8414b": {
+    "type": "text",
+    "label": "Paragraph: “After the Love Cocktail”",
+    "max": 60,
+    "multiline": true,
+    "direct": false
+   },
+   "fa42512": {
+    "type": "text",
+    "label": "Paragraph: “Falling in love may happen…”",
+    "max": 155,
+    "multiline": true,
+    "direct": false
+   },
+   "ff3cac3": {
+    "type": "link",
+    "label": "Button: “Schedule a complimentary session”",
+    "labelMax": 58
+   },
+   "f0dd8d1": {
+    "type": "image",
+    "label": "Photo: A young couple dancing on a…",
+    "decorative": false
+   }
+  },
+  "defaults": {
+   "f794054": "In the Beginning",
+   "fd8414b": "After the Love Cocktail",
+   "fa42512": "Falling in love may happen naturally. Creating a love that lasts is something we can learn.",
+   "ff3cac3": {
+    "label": "Schedule a complimentary session",
+    "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
+   },
+   "f0dd8d1": {
+    "src": "/assets/photos/couple-dancing-woods.jpg",
+    "alt": "A young couple dancing on a path in the woods"
+   }
+  }
+ },
+ "new-couples-video": {
+  "label": "A word from Thomas.",
+  "description": "2 texts, 1 list you can add to",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f5e4420": {
+    "type": "text",
+    "label": "Section heading: “A word from Thomas.”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "f5c1ae6": {
+    "type": "text",
+    "label": "Paragraph: “Thomas’ video is coming soon.”",
+    "max": 60,
+    "multiline": true,
+    "direct": false
+   },
+   "list-videos": {
+    "type": "list",
+    "label": "Videos",
+    "min": 0,
+    "max": 60,
+    "blank": {
+     "video": "",
+     "name": ""
+    },
+    "item": {
+     "type": "group",
+     "fields": {
+      "video": {
+       "type": "youtube",
+       "label": "YouTube link"
+      },
+      "name": {
+       "type": "text",
+       "label": "Name shown on the video",
+       "max": 60
+      }
+     }
+    }
+   }
+  },
+  "defaults": {
+   "f5e4420": "A word from Thomas.",
+   "f5c1ae6": "Thomas’ video is coming soon.",
+   "list-videos": []
+  }
+ },
+ "new-couples-shift": {
+  "label": "Then something begins to shift.",
+  "description": "4 texts, 1 photo",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f0249f6": {
+    "type": "text",
+    "label": "Section heading: “Then something begins to shift.”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "fdd2cf6": {
+    "type": "text",
+    "label": "Paragraph: “In the beginning, everything…”",
+    "max": 272,
+    "multiline": true,
+    "direct": false
+   },
+   "f58a8bb": {
+    "type": "text",
+    "label": "Paragraph: “As the honeymoon phase gives…”",
+    "max": 337,
+    "multiline": true,
+    "direct": false
+   },
+   "f3b3ffa": {
+    "type": "text",
+    "label": "Paragraph: “This doesn’t necessarily mean…”",
+    "max": 206,
+    "multiline": true,
+    "direct": false
+   },
+   "f8a77be": {
+    "type": "image",
+    "label": "Photo: A couple talking in their…",
+    "decorative": false
+   }
+  },
+  "defaults": {
+   "f0249f6": "Then something begins to shift.",
+   "fdd2cf6": "In the beginning, everything seems effortless. You’re fascinated by each other, differences are intriguing, and finding time to be together is rarely a problem.",
+   "f58a8bb": "As the honeymoon phase gives way to everyday life, differences become more apparent, expectations emerge, and some of the very things that once attracted you to each other may begin to irritate you.",
+   "f3b3ffa": "This doesn’t necessarily mean something is wrong with your relationship. It may mean you’re entering a new stage of love.",
+   "f8a77be": {
+    "src": "/assets/photos/couple-breakfast.jpg",
+    "alt": "A couple talking in their kitchen over breakfast"
+   }
+  }
+ },
+ "new-couples-program": {
+  "label": "IN THE BEGINNING",
+  "description": "13 texts",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f55f6ed": {
+    "type": "text",
+    "label": "Section heading: “IN THE BEGINNING”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "f0e17d2": {
+    "type": "text",
+    "label": "Paragraph: “IN THE BEGINNING is a…”",
+    "max": 339,
+    "multiline": true,
+    "direct": false
+   },
+   "fedeaf1": {
+    "type": "text",
+    "label": "Sub-heading: “Together, you will discover how…”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "f221b56": {
+    "type": "text",
+    "label": "List item: “Understand each other’s Deepest…”",
+    "max": 67,
+    "multiline": false,
+    "direct": false
+   },
+   "fdbed65": {
+    "type": "text",
+    "label": "List item: “Become a WE without losing the ME.”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "fd20413": {
+    "type": "text",
+    "label": "List item: “Appreciate your differences…”",
+    "max": 116,
+    "multiline": false,
+    "direct": false
+   },
+   "ff47c05": {
+    "type": "text",
+    "label": "List item: “Communicate honestly before…”",
+    "max": 102,
+    "multiline": false,
+    "direct": false
+   },
+   "fae93dc": {
+    "type": "text",
+    "label": "List item: “Become each other’s safe place…”",
+    "max": 87,
+    "multiline": false,
+    "direct": false
+   },
+   "f991b0e": {
+    "type": "text",
+    "label": "List item: “Recover quickly when things go…”",
+    "max": 68,
+    "multiline": false,
+    "direct": false
+   },
+   "fa29e66": {
+    "type": "text",
+    "label": "List item: “Create something meaningful…”",
+    "max": 63,
+    "multiline": false,
+    "direct": false
+   },
+   "fb94f55": {
+    "type": "text",
+    "label": "List item: “Keep discovering, courting and…”",
+    "max": 87,
+    "multiline": false,
+    "direct": false
+   },
+   "f06462f": {
+    "type": "text",
+    "label": "Paragraph: “Each chapter includes an…”",
+    "max": 312,
+    "multiline": true,
+    "direct": false
+   },
+   "fb6a3a0": {
+    "type": "text",
+    "label": "Paragraph: “The intention is not to hang on…”",
+    "max": 170,
+    "multiline": true,
+    "direct": false
+   }
+  },
+  "defaults": {
+   "f55f6ed": "IN THE BEGINNING",
+   "f0e17d2": "IN THE BEGINNING is a ten-chapter transformational program designed for couples who want to consciously create their relationship while it’s still young, rather than waiting until it needs repairing.",
+   "fedeaf1": "Together, you will discover how to:",
+   "f221b56": "Understand each other’s Deepest Desire.",
+   "fdbed65": "Become a WE without losing the ME.",
+   "fd20413": "Appreciate your differences rather than trying to change each other.",
+   "ff47c05": "Communicate honestly before little things become big things.",
+   "fae93dc": "Become each other’s safe place for self-expression.",
+   "f991b0e": "Recover quickly when things go sideways.",
+   "fa29e66": "Create something meaningful together.",
+   "fb94f55": "Keep discovering, courting and choosing each other.",
+   "f06462f": "Each chapter includes an approximately 15-minute video with Thomas Kuster, accompanied by a reflection worksheet and practical opportunities to apply what you’re discovering together.",
+   "fb6a3a0": "The intention is not to hang on to the honeymoon phase. It is to discover what’s possible beyond it."
+  }
+ },
+ "new-couples-k-band": {
+  "label": "Section",
+  "description": "1 text, 1 photo",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "fed4d32": {
+    "type": "image",
+    "label": "Photo: A couple holding hands on the…",
+    "decorative": false
+   },
+   "f3be039": {
+    "type": "text",
+    "label": "Quote: “Don’t just fall in love. Learn…”",
+    "max": 82,
+    "multiline": false,
+    "direct": false
+   }
+  },
+  "defaults": {
+   "fed4d32": {
+    "src": "/assets/photos/couple-beach-sunset.jpg",
+    "alt": "A couple holding hands on the beach at sunset"
+   },
+   "f3be039": "Don’t just fall in love. Learn how to create it."
+  }
+ },
+ "new-couples-start": {
+  "label": "Ready when you are.",
+  "description": "1 text, 2 buttons or links",
+  "maxCopies": 1,
+  "required": false,
+  "fields": {
+   "f161fa3": {
+    "type": "text",
+    "label": "Section heading: “Ready when you are.”",
+    "max": 60,
+    "multiline": false,
+    "direct": false
+   },
+   "ff3cac3": {
+    "type": "link",
+    "label": "Button: “Schedule a complimentary session”",
+    "labelMax": 58
+   },
+   "f038e5b": {
+    "type": "link",
+    "label": "Link: “Already enrolled? Open the…”",
+    "labelMax": 74
+   }
+  },
+  "defaults": {
+   "f161fa3": "Ready when you are.",
+   "ff3cac3": {
+    "label": "Schedule a complimentary session",
+    "href": "https://thestagesoflove.as.me/?appointmentType=18096655"
+   },
+   "f038e5b": {
+    "label": "Already enrolled? Open the Client Library",
+    "href": "/members.html"
+   }
   }
  },
  "individuals-you-do-not-need-a-partner-in-t": {
@@ -5852,7 +6199,7 @@ export const blockSchemas = {
  },
  "datenight-want-something-smaller-to-star": {
   "label": "Want something smaller to start?",
-  "description": "4 texts, 1 button or link",
+  "description": "4 texts, 2 buttons or links",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -5888,6 +6235,11 @@ export const blockSchemas = {
     "type": "link",
     "label": "Link: “Buy Love Bytes”",
     "labelMax": 40
+   },
+   "fe4398e": {
+    "type": "link",
+    "label": "Link: “Refunds & shipping”",
+    "labelMax": 40
    }
   },
   "defaults": {
@@ -5898,12 +6250,16 @@ export const blockSchemas = {
    "f583b14": {
     "label": "Buy Love Bytes",
     "href": "https://square.link/u/5Ut8QH03"
+   },
+   "fe4398e": {
+    "label": "Refunds & shipping",
+    "href": "/refunds"
    }
   }
  },
  "datenight-cards": {
   "label": "Want the cards in your hands?",
-  "description": "5 texts, 1 button or link, 1 photo",
+  "description": "5 texts, 2 buttons or links, 1 photo",
   "maxCopies": 1,
   "required": false,
   "fields": {
@@ -5947,6 +6303,11 @@ export const blockSchemas = {
     "label": "Button: “Buy the Date Night Cards”",
     "labelMax": 44
    },
+   "fe4398e": {
+    "type": "link",
+    "label": "Link: “Refunds & shipping”",
+    "labelMax": 40
+   },
    "f4671f6": {
     "type": "image",
     "label": "Photo: Four Date Night Project cards:…",
@@ -5962,6 +6323,10 @@ export const blockSchemas = {
    "f438c8d": {
     "label": "Buy the Date Night Cards",
     "href": "https://square.link/u/mZmEEWm6"
+   },
+   "fe4398e": {
+    "label": "Refunds & shipping",
+    "href": "/refunds"
    },
    "f4671f6": {
     "src": "/assets/photos/date-night-cards.jpg",
@@ -6278,6 +6643,11 @@ export const blockSchemas = {
     "label": "Link: “Couples Coaching”",
     "labelMax": 40
    },
+   "f09b5b5": {
+    "type": "link",
+    "label": "Link: “New Couples”",
+    "labelMax": 40
+   },
    "f47fd80": {
     "type": "link",
     "label": "Link: “About Thomas”",
@@ -6339,6 +6709,10 @@ export const blockSchemas = {
    "fe66aed": {
     "label": "Couples Coaching",
     "href": "/couples.html"
+   },
+   "f09b5b5": {
+    "label": "New Couples",
+    "href": "/new-couples.html"
    },
    "f47fd80": {
     "label": "About Thomas",
@@ -6439,6 +6813,26 @@ export const blockSchemas = {
     "label": "Link: “TikTok”",
     "labelMax": 40
    },
+   "f4c7d13": {
+    "type": "link",
+    "label": "Link: “Privacy Policy”",
+    "labelMax": 40
+   },
+   "f478ed8": {
+    "type": "link",
+    "label": "Link: “Terms of Use”",
+    "labelMax": 40
+   },
+   "fd396af": {
+    "type": "link",
+    "label": "Link: “Refunds & Shipping”",
+    "labelMax": 40
+   },
+   "f40d47e": {
+    "type": "link",
+    "label": "Link: “Affiliate Disclosure”",
+    "labelMax": 40
+   },
    "f775f8c": {
     "type": "text",
     "label": "Paragraph: “© 2026 The Stages of Love”",
@@ -6481,6 +6875,22 @@ export const blockSchemas = {
    "f010f9c": {
     "label": "TikTok",
     "href": "https://www.tiktok.com/@thestagesoflove"
+   },
+   "f4c7d13": {
+    "label": "Privacy Policy",
+    "href": "/privacy"
+   },
+   "f478ed8": {
+    "label": "Terms of Use",
+    "href": "/terms"
+   },
+   "fd396af": {
+    "label": "Refunds & Shipping",
+    "href": "/refunds"
+   },
+   "f40d47e": {
+    "label": "Affiliate Disclosure",
+    "href": "/affiliate-disclosure"
    },
    "f775f8c": "© 2026 The Stages of Love"
   }

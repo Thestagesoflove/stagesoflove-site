@@ -289,3 +289,6 @@ p.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .affil{text-align:center;padding:1.5rem 1.25rem}
 .affil a,.form-note a,.policy-link{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .policy-link{display:inline-block;margin:.6rem 0 0 .25rem;font-size:.9rem}
+
+/* third home button: newer couples */
+.choose a[href$="new-couples.html"],.choose a[href="/new-couples"]{grid-column:1/-1}
